@@ -84,6 +84,17 @@ Microsoft Money exports one account at a time, so make a checklist:
 
 > **Important for Investment Accounts:** Each investment account requires TWO exports -- one as "Investment" type (for securities transactions) and one as "Regular" type (for cash transactions). Mark both on your checklist.
 
+### 1.4 Create export folders
+
+Monize supports bulk-upload of .QIF files. We suggest you create the following folders to store your exported QIFs:
+- 1-Assets
+- 2-NativeAccounts
+- 3-ForeignAccounts
+- 4-Investments-Cash
+- 5-Investments-Brokerage
+
+This makes it easy to select all the files a certain type for bulk-import.
+
 ---
 
 ## Part 2: Exporting from Microsoft Money
