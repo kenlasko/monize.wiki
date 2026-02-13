@@ -10,10 +10,6 @@ Save all screenshots as PNG files in this `images/` directory with the exact fil
 
 | Filename | Page | What to Capture |
 |----------|------|-----------------|
-| `monize-logo.png` | Home | The Monize logo (can copy from frontend/public/icons/) |
-| `login-page.png` | Getting Started | Login page with email/password fields and Register link |
-| `registration-page.png` | Getting Started | Registration form with first name, email, password fields |
-| `navigation-bar.png` | Getting Started | Top nav bar showing Transactions, Accounts, Investments, Bills & Deposits, Reports |
 | `tools-dropdown.png` | Getting Started | Tools dropdown expanded showing Categories, Payees, Securities, Currencies, Import |
 | `settings-page.png` | Getting Started | Settings page with currency, date format, and theme options |
 
