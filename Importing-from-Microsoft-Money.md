@@ -64,7 +64,8 @@ Create a spreadsheet or list with the following for each account:
 
 ### 1.2 Open Closed Accounts (if needed)
 
-If you have closed accounts in Microsoft Money that you want to import, you may need to temporarily reopen them -- Microsoft Money may not allow exporting closed accounts.
+If you have closed accounts in Microsoft Money that you want to import, you may need to temporarily reopen them -- Microsoft Money does not allow exporting closed accounts. The easiest way to do this is to go to **Tools - Settings - Account settings (global) - Close or Reopen Accounts**
+
 
 ### 1.3 Make a List of All Accounts
 
