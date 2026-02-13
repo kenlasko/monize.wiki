@@ -6,13 +6,6 @@ Save all screenshots as PNG files in this `images/` directory with the exact fil
 
 ---
 
-## General Application
-
-| Filename | Page | What to Capture |
-|----------|------|-----------------|
-| `tools-dropdown.png` | Getting Started | Tools dropdown expanded showing Categories, Payees, Securities, Currencies, Import |
-| `settings-page.png` | Getting Started | Settings page with currency, date format, and theme options |
-
 ## Dashboard
 
 | Filename | Page | What to Capture |
@@ -29,7 +22,6 @@ Save all screenshots as PNG files in this `images/` directory with the exact fil
 
 | Filename | Page | What to Capture |
 |----------|------|-----------------|
-| `create-account-form.png` | Accounts | Account creation form with all fields visible |
 | `accounts-list.png` | Accounts | Accounts list page grouped by type with balances |
 | `account-reconciliation.png` | Accounts | Reconciliation screen with cleared/unreconciled transactions |
 
@@ -64,25 +56,11 @@ Save all screenshots as PNG files in this `images/` directory with the exact fil
 
 | Filename | Page | What to Capture |
 |----------|------|-----------------|
-| `reports-page.png` | Reports | Reports list page showing built-in and custom reports |
 | `report-spending-category.png` | Reports | Spending by Category report with pie chart |
 | `report-income-expenses.png` | Reports | Income vs Expenses report with bar chart |
 | `report-net-worth.png` | Reports | Net Worth report with trend line |
 | `custom-report-builder.png` | Reports | Custom report builder configuration form |
 | `report-chart-table.png` | Reports | A report displayed in table format |
-
-## Categories and Payees
-
-| Filename | Page | What to Capture |
-|----------|------|-----------------|
-| `categories-page.png` | Categories & Payees | Category management page with hierarchical list |
-| `payees-page.png` | Categories & Payees | Payee management page with list and default categories |
-
-## Currency Management
-
-| Filename | Page | What to Capture |
-|----------|------|-----------------|
-| `currencies-page.png` | Currency Management | Currencies page with exchange rates |
 
 ## Settings and Security
 
@@ -98,7 +76,6 @@ Save all screenshots as PNG files in this `images/` directory with the exact fil
 
 | Filename | Page | What to Capture |
 |----------|------|-----------------|
-| `import-upload-step.png` | Importing from MS Money | Upload step with drag-drop area |
 | `import-select-account.png` | Importing from MS Money | Select account step with file info and dropdown |
 | `import-create-account.png` | Importing from MS Money | Inline account creation form during import |
 | `import-map-categories.png` | Importing from MS Money | Map categories step with unmatched (amber) and matched (green) |
