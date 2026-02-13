@@ -84,17 +84,6 @@ Save all screenshots as PNG files in this `images/` directory with the exact fil
 | `import-review-step.png` | Importing from MS Money | Review step with full summary |
 | `import-complete-step.png` | Importing from MS Money | Import complete with green checkmark and statistics |
 
-## Microsoft Money Screenshots (Optional)
-
-These are screenshots of Microsoft Money itself. If you have access to Microsoft Money, capture these to help users who are exporting:
-
-| Filename | Page | What to Capture |
-|----------|------|-----------------|
-| `ms-money-categories.png` | Importing from MS Money | MS Money category list/editor |
-| `ms-money-file-export.png` | Importing from MS Money | MS Money File menu with Export option |
-| `ms-money-export-format.png` | Importing from MS Money | MS Money export dialog - format selection (Loose QIF) |
-| `ms-money-account-type-regular.png` | Importing from MS Money | MS Money export dialog - Regular type selected |
-| `ms-money-export-investment.png` | Importing from MS Money | MS Money export dialog - Investment type selected |
 
 ---
 

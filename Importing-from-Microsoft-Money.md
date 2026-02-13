@@ -61,23 +61,12 @@ Create a spreadsheet or list with the following for each account:
 
 > **Why this matters:** The opening balance and date are critical. For imported accounts to show the correct current balance, the opening balance must be set to the balance as of the first transaction date in the QIF file. Microsoft Money often includes an "Opening Balance" transaction in the QIF export, which Monize detects automatically. However, having this information written down gives you a fallback if the auto-detection does not match.
 
-### 1.2 Clean Up Special Characters
 
-Microsoft Money allows emoji-like icons in category names, payee names, and account names. These icons export as garbled characters in QIF format.
-
-**Before exporting:**
-1. Go through your **Categories** and remove any icons or special characters from names
-2. Go through your **Payees** and clean up names
-3. Go through your **Account** names and ensure they use only standard characters
-
-![Microsoft Money Categories](images/ms-money-categories.png)
-<!-- Screenshot: Microsoft Money category list - if you have a screenshot of MS Money's category editor, place it here -->
-
-### 1.3 Open Closed Accounts (if needed)
+### 1.2 Open Closed Accounts (if needed)
 
 If you have closed accounts in Microsoft Money that you want to import, you may need to temporarily reopen them -- Microsoft Money may not allow exporting closed accounts.
 
-### 1.4 Make a List of All Accounts
+### 1.3 Make a List of All Accounts
 
 Microsoft Money exports one account at a time, so make a checklist:
 
