@@ -6,18 +6,6 @@ Save all screenshots as PNG files in this `images/` directory with the exact fil
 
 ---
 
-## Dashboard
-
-| Filename | Page | What to Capture |
-|----------|------|-----------------|
-| `dashboard-overview.png` | Dashboard | Full dashboard page with all widgets visible |
-| `dashboard-favourite-accounts.png` | Dashboard | Favourite account cards showing names and balances |
-| `dashboard-upcoming-bills.png` | Dashboard | Upcoming bills widget with dates and amounts |
-| `dashboard-top-movers.png` | Dashboard | Top movers widget with securities and daily changes |
-| `dashboard-expenses-pie.png` | Dashboard | Expense breakdown pie chart by category |
-| `dashboard-income-expenses-bar.png` | Dashboard | Monthly income vs expenses bar chart |
-| `dashboard-net-worth.png` | Dashboard | Net worth trend line chart |
-
 ## Accounts
 
 | Filename | Page | What to Capture |
@@ -25,14 +13,6 @@ Save all screenshots as PNG files in this `images/` directory with the exact fil
 | `accounts-list.png` | Accounts | Accounts list page grouped by type with balances |
 | `account-reconciliation.png` | Accounts | Reconciliation screen with cleared/unreconciled transactions |
 
-## Transactions
-
-| Filename | Page | What to Capture |
-|----------|------|-----------------|
-| `transactions-page.png` | Transactions | Full transactions page with list, filters, and summary |
-| `transaction-form.png` | Transactions | Transaction creation form with all fields |
-| `transaction-filters.png` | Transactions | Filter panel with account, category, payee, date, search |
-| `split-transaction.png` | Transactions | Split transaction interface with multiple category/amount rows |
 
 ## Investments
 
@@ -42,15 +22,6 @@ Save all screenshots as PNG files in this `images/` directory with the exact fil
 | `portfolio-holdings.png` | Investments | Holdings list grouped by account with values and gains |
 | `investment-transaction-form.png` | Investments | Investment transaction form (Buy/Sell) with fields |
 | `securities-list.png` | Investments | Securities management page with list of securities |
-
-## Bills and Deposits
-
-| Filename | Page | What to Capture |
-|----------|------|-----------------|
-| `bills-deposits-page.png` | Bills & Deposits | Bills page with list of scheduled transactions |
-| `scheduled-transaction-form.png` | Bills & Deposits | Scheduled transaction creation form |
-| `bills-list.png` | Bills & Deposits | Bills list showing frequencies and next due dates |
-| `cash-flow-forecast.png` | Bills & Deposits | Cash flow forecast projection |
 
 ## Reports
 
@@ -76,8 +47,6 @@ Save all screenshots as PNG files in this `images/` directory with the exact fil
 
 | Filename | Page | What to Capture |
 |----------|------|-----------------|
-| `import-select-account.png` | Importing from MS Money | Select account step with file info and dropdown |
-| `import-create-account.png` | Importing from MS Money | Inline account creation form during import |
 | `import-map-categories.png` | Importing from MS Money | Map categories step with unmatched (amber) and matched (green) |
 | `import-map-securities.png` | Importing from MS Money | Map securities step with lookup and creation fields |
 | `import-map-accounts.png` | Importing from MS Money | Map transfer accounts step |
