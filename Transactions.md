@@ -13,6 +13,7 @@ Transactions are the core of your financial data in Monize. This page covers cre
 - [Split Transactions](#split-transactions)
 - [Transfers Between Accounts](#transfers-between-accounts)
 - [Editing and Deleting Transactions](#editing-and-deleting-transactions)
+- [Bulk Update](#bulk-update)
 - [Transaction Status](#transaction-status)
 
 ---
@@ -161,6 +162,40 @@ Voiding a transaction reverses its effect on the account balance but preserves t
 Deleting permanently removes a transaction. This action cannot be undone. The account balance is adjusted accordingly.
 
 > **Caution:** If the transaction is part of a linked transfer, deleting it will also affect the linked transaction in the other account.
+
+---
+
+## Bulk Update
+
+Bulk Update allows you to modify multiple transactions at once, such as changing the category, payee, or status for a batch of transactions.
+
+### Entering Bulk Update Mode
+
+1. Open the **Filters** panel on the Transactions page
+2. Click the **Bulk Update** button (located next to the "Show accounts" controls on desktop, or at the bottom of the filter panel on mobile)
+3. Checkboxes will appear next to each transaction in the list
+
+### Selecting Transactions
+
+- Click the checkbox next to individual transactions to select them
+- Use the **select all** checkbox in the table header to select all transactions on the current page
+- If all transactions on the page are selected, a banner will offer to **select all matching transactions** across all pages (useful when filters are applied)
+
+### Applying Changes
+
+1. After selecting transactions, click **Bulk Update** in the selection banner
+2. In the Bulk Update dialog, choose which fields to update:
+   - **Category** -- Assign a new category to all selected transactions
+   - **Payee** -- Change the payee for all selected transactions
+   - **Status** -- Update the reconciliation status (Unreconciled, Cleared, Reconciled, or Void)
+3. Only fields you modify will be updated; other fields are left unchanged
+4. Click **Apply** to save the changes
+
+### Exiting Bulk Update Mode
+
+- Click **Cancel Bulk** in the filter panel to exit without making changes
+- Completing a bulk update automatically exits bulk mode
+- Clicking **Clear selection** in the selection banner also exits bulk mode
 
 ---
 
