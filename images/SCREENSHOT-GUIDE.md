@@ -6,15 +6,6 @@ Save all screenshots as PNG files in this `images/` directory with the exact fil
 
 ---
 
-## Investments
-
-| Filename | Page | What to Capture |
-|----------|------|-----------------|
-
-| `investment-transaction-form.png` | Investments | Investment transaction form (Buy/Sell) with fields |
-| `securities-list.png` | Investments | Securities management page with list of securities |
-
-
 ## Settings and Security
 
 | Filename | Page | What to Capture |
