@@ -203,7 +203,7 @@ When all shares of a security are sold, the holding is removed from your portfol
 
 ## Importing Investment Data
 
-Importing investment data from Microsoft Money requires special handling. See the [Importing from Microsoft Money](Importing-from-Microsoft-Money.md) guide for complete details.
+Importing investment data from Microsoft Money requires special handling. See the [Importing from Microsoft Money](Importing-from-Microsoft-Money) guide for complete details.
 
 ### Key Points
 

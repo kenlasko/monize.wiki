@@ -164,4 +164,4 @@ For loan and mortgage accounts, scheduled transactions can be set up to track re
 
 This ensures each payment is recorded as a transfer to the loan account, properly reducing the outstanding balance.
 
-> **Note:** When importing from Microsoft Money, loan payment categories are automatically detected and mapped to the corresponding loan accounts. See [Importing from Microsoft Money](Importing-from-Microsoft-Money.md) for details.
+> **Note:** When importing from Microsoft Money, loan payment categories are automatically detected and mapped to the corresponding loan accounts. See [Importing from Microsoft Money](Importing-from-Microsoft-Money) for details.

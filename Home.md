@@ -10,23 +10,23 @@ Welcome to the Monize wiki -- your comprehensive guide to managing personal fina
 ## Table of Contents
 
 ### Getting Started
-- [Getting Started](Getting-Started.md) -- Installation, first-time setup, and initial configuration
-- [Importing from Microsoft Money](Importing-from-Microsoft-Money.md) -- Complete migration guide from Microsoft Money
+- [Getting Started](Getting-Started) -- Installation, first-time setup, and initial configuration
+- [Importing from Microsoft Money](Importing-from-Microsoft-Money) -- Complete migration guide from Microsoft Money
 
 ### Core Features
-- [Dashboard](Dashboard.md) -- Your financial overview at a glance
-- [Accounts](Accounts.md) -- Managing bank accounts, credit cards, loans, and assets
-- [Transactions](Transactions.md) -- Recording, searching, and managing transactions
-- [Investments](Investments.md) -- Portfolio tracking, securities, and investment transactions
-- [Bills and Deposits](Bills-and-Deposits.md) -- Scheduled and recurring transactions
+- [Dashboard](Dashboard) -- Your financial overview at a glance
+- [Accounts](Accounts) -- Managing bank accounts, credit cards, loans, and assets
+- [Transactions](Transactions) -- Recording, searching, and managing transactions
+- [Investments](Investments) -- Portfolio tracking, securities, and investment transactions
+- [Bills and Deposits](Bills-and-Deposits) -- Scheduled and recurring transactions
 
 ### Organization and Reporting
-- [Categories and Payees](Categories-and-Payees.md) -- Organizing your financial data
-- [Reports](Reports.md) -- Built-in and custom financial reports
-- [Currency Management](Currency-Management.md) -- Multi-currency support and exchange rates
+- [Categories and Payees](Categories-and-Payees) -- Organizing your financial data
+- [Reports](Reports) -- Built-in and custom financial reports
+- [Currency Management](Currency-Management) -- Multi-currency support and exchange rates
 
 ### Administration
-- [Settings and Security](Settings-and-Security.md) -- User preferences, two-factor authentication, and security
+- [Settings and Security](Settings-and-Security) -- User preferences, two-factor authentication, and security
 
 ---
 
@@ -61,11 +61,11 @@ Monize is a self-hosted, web-based personal finance management application. It p
 
 | I want to... | Go to... |
 |--------------|----------|
-| Set up Monize for the first time | [Getting Started](Getting-Started.md) |
-| Migrate from Microsoft Money | [Importing from Microsoft Money](Importing-from-Microsoft-Money.md) |
-| Understand the dashboard | [Dashboard](Dashboard.md) |
-| Create and manage accounts | [Accounts](Accounts.md) |
-| Track my investments | [Investments](Investments.md) |
-| Set up recurring bills | [Bills and Deposits](Bills-and-Deposits.md) |
-| Run financial reports | [Reports](Reports.md) |
-| Configure security settings | [Settings and Security](Settings-and-Security.md) |
+| Set up Monize for the first time | [Getting Started](Getting-Started) |
+| Migrate from Microsoft Money | [Importing from Microsoft Money](Importing-from-Microsoft-Money) |
+| Understand the dashboard | [Dashboard](Dashboard) |
+| Create and manage accounts | [Accounts](Accounts) |
+| Track my investments | [Investments](Investments) |
+| Set up recurring bills | [Bills and Deposits](Bills-and-Deposits) |
+| Run financial reports | [Reports](Reports) |
+| Configure security settings | [Settings and Security](Settings-and-Security) |

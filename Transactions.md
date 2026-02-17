@@ -143,7 +143,7 @@ Monize creates two linked transactions -- one in each account. The source accoun
 
 ### Cross-Currency Transfers
 
-If the source and destination accounts are in different currencies, you may need to adjust the exchange rate or amounts after import. See [Currency Management](Currency-Management.md) for details.
+If the source and destination accounts are in different currencies, you may need to adjust the exchange rate or amounts after import. See [Currency Management](Currency-Management) for details.
 
 ---
 

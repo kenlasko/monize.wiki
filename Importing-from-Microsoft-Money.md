@@ -491,7 +491,7 @@ QIF export from Microsoft Money does **not** include scheduled/recurring transac
 
 1. Navigate to **Bills & Deposits**
 2. Create each recurring bill and deposit
-3. See [Bills and Deposits](Bills-and-Deposits.md) for details
+3. See [Bills and Deposits](Bills-and-Deposits) for details
 
 ### 5.7 Check for Uncategorized Transactions
 

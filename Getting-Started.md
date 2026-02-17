@@ -102,7 +102,7 @@ After registration, navigate to **Settings** (gear icon in the top-right corner)
 2. Click **Create Account**
 3. Fill in the account details:
    - **Account Name** -- A descriptive name (e.g., "Main Chequing")
-   - **Account Type** -- Select from the available types (see [Accounts](Accounts.md) for details)
+   - **Account Type** -- Select from the available types (see [Accounts](Accounts) for details)
    - **Currency** -- The currency this account operates in
    - **Opening Balance** -- The starting balance as of a specific date
 4. Click **Save**
@@ -157,8 +157,8 @@ The top-right corner shows your name and provides access to:
 
 Once you have Monize installed and your first account created, here are recommended next steps:
 
-1. **Migrating from Microsoft Money?** Follow the detailed [Importing from Microsoft Money](Importing-from-Microsoft-Money.md) guide
-2. **Set up your categories** -- Customize the default categories in [Categories and Payees](Categories-and-Payees.md)
-3. **Add your accounts** -- Create all your financial accounts in [Accounts](Accounts.md)
-4. **Schedule recurring transactions** -- Set up your bills and regular deposits in [Bills and Deposits](Bills-and-Deposits.md)
-5. **Explore reports** -- Check out the [Reports](Reports.md) section to see what insights are available
+1. **Migrating from Microsoft Money?** Follow the detailed [Importing from Microsoft Money](Importing-from-Microsoft-Money) guide
+2. **Set up your categories** -- Customize the default categories in [Categories and Payees](Categories-and-Payees)
+3. **Add your accounts** -- Create all your financial accounts in [Accounts](Accounts)
+4. **Schedule recurring transactions** -- Set up your bills and regular deposits in [Bills and Deposits](Bills-and-Deposits)
+5. **Explore reports** -- Check out the [Reports](Reports) section to see what insights are available
