@@ -6,32 +6,14 @@ Save all screenshots as PNG files in this `images/` directory with the exact fil
 
 ---
 
-## Accounts
-
-| Filename | Page | What to Capture |
-|----------|------|-----------------|
-| `accounts-list.png` | Accounts | Accounts list page grouped by type with balances |
-| `account-reconciliation.png` | Accounts | Reconciliation screen with cleared/unreconciled transactions |
-
-
 ## Investments
 
 | Filename | Page | What to Capture |
 |----------|------|-----------------|
-| `investments-page.png` | Investments | Full investments page with portfolio summary and holdings |
-| `portfolio-holdings.png` | Investments | Holdings list grouped by account with values and gains |
+
 | `investment-transaction-form.png` | Investments | Investment transaction form (Buy/Sell) with fields |
 | `securities-list.png` | Investments | Securities management page with list of securities |
 
-## Reports
-
-| Filename | Page | What to Capture |
-|----------|------|-----------------|
-| `report-spending-category.png` | Reports | Spending by Category report with pie chart |
-| `report-income-expenses.png` | Reports | Income vs Expenses report with bar chart |
-| `report-net-worth.png` | Reports | Net Worth report with trend line |
-| `custom-report-builder.png` | Reports | Custom report builder configuration form |
-| `report-chart-table.png` | Reports | A report displayed in table format |
 
 ## Settings and Security
 
