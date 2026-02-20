@@ -85,6 +85,16 @@ Navigate to **Reports** from the top navigation bar to access the reporting syst
 ![Net Worth Report](images/report-net-worth.png)
 <!-- Screenshot: The net worth report showing a line chart with assets, liabilities, and net worth over time -->
 
+### Budget Reports
+
+| Report | Description |
+|--------|-------------|
+| **Budget vs Actual** | Bar chart comparing budgeted amounts vs actual spending per category over multiple months, with a variance line showing over/under |
+| **Health Score History** | Line chart tracking your monthly budget health score (0--100) over time |
+| **Seasonal Spending Patterns** | Bar chart highlighting months with historically high spending per category, to help plan ahead |
+
+> **Note:** These reports only appear if you have an active budget. For more details, see [Budgets](Budgets#budget-reports).
+
 ---
 
 ## Custom Report Builder
@@ -106,7 +116,7 @@ Create your own reports with flexible filtering, grouping, and visualization opt
 | **Timeframe** | Date range for the report data |
 | **Group By** | Category, Payee, Month, Week, or Day |
 | **Direction** | Income only, Expenses only, or Both |
-| **Metric** | Total amount, Transaction count, or Average amount |
+| **Metric** | Total amount, Transaction count, Average amount, or Budget Variance |
 | **Chart Type** | Table, Line, Bar, Pie, or Area chart |
 | **Sorting** | Sort by name, amount, count, or date |
 

@@ -17,6 +17,7 @@ Welcome to the Monize wiki -- your comprehensive guide to managing personal fina
 - [Dashboard](Dashboard) -- Your financial overview at a glance
 - [Accounts](Accounts) -- Managing bank accounts, credit cards, loans, and assets
 - [Transactions](Transactions) -- Recording, searching, and managing transactions
+- [Budgets](Budgets) -- Smart budget planning with auto-generation, velocity tracking, and alerts
 - [Investments](Investments) -- Portfolio tracking, securities, and investment transactions
 - [Bills and Deposits](Bills-and-Deposits) -- Scheduled and recurring transactions
 
@@ -39,6 +40,7 @@ Monize is a self-hosted, web-based personal finance management application. It p
 - **Multi-Account Support** -- Track chequing, savings, credit cards, loans, mortgages, investments, cash, lines of credit, and assets
 - **Investment Portfolio Tracking** -- Full brokerage account support with automatic price updates from Yahoo Finance
 - **Recurring Transactions** -- Schedule bills, deposits, and transfers with flexible recurrence options
+- **Smart Budgets** -- Auto-generated budgets from spending history with velocity tracking and proactive alerts
 - **Comprehensive Reporting** -- 15+ built-in reports plus a custom report builder with charts
 - **Multi-Currency** -- Support for 8+ currencies with automatic exchange rate updates
 - **QIF Import** -- Import your data from Microsoft Money, Quicken, and other QIF-compatible software
@@ -66,6 +68,7 @@ Monize is a self-hosted, web-based personal finance management application. It p
 | Understand the dashboard | [Dashboard](Dashboard) |
 | Create and manage accounts | [Accounts](Accounts) |
 | Track my investments | [Investments](Investments) |
+| Create a budget from my spending history | [Budgets](Budgets) |
 | Set up recurring bills | [Bills and Deposits](Bills-and-Deposits) |
 | Run financial reports | [Reports](Reports) |
 | Configure security settings | [Settings and Security](Settings-and-Security) |

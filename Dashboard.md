@@ -9,6 +9,7 @@ The Dashboard is your financial command center -- a single-page overview of your
 - [Overview](#overview)
 - [Favourite Accounts](#favourite-accounts)
 - [Upcoming Bills](#upcoming-bills)
+- [Budget Status](#budget-status)
 - [Getting Started Widget](#getting-started-widget)
 - [Top Movers](#top-movers)
 - [Expenses Pie Chart](#expenses-pie-chart)
@@ -54,6 +55,23 @@ This helps you anticipate upcoming cash flow needs and ensure sufficient funds a
 
 ![Upcoming Bills](images/dashboard-upcoming-bills.png)
 <!-- Screenshot: The upcoming bills widget showing a list of bills with dates, amounts, and accounts -->
+
+---
+
+## Budget Status
+
+If you have an active budget, the Budget Status widget provides a quick summary of your current budget period:
+
+- **Top 3 categories** closest to their budget limits, with progress bars
+- **Safe to spend today** -- How much you can spend per day and stay on track
+- **Days remaining** in the current budget period
+
+Click the widget to navigate to the full [Budget Dashboard](Budgets#budget-dashboard).
+
+![Budget Status Widget](images/dashboard-budget-status.png)
+<!-- Screenshot: The budget status dashboard widget showing top categories with progress bars and safe daily spend -->
+
+> **Note:** This widget only appears if you have an active budget.
 
 ---
 
