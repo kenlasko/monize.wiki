@@ -26,6 +26,9 @@ Welcome to the Monize wiki -- your comprehensive guide to managing personal fina
 - [Reports](Reports) -- Built-in and custom financial reports
 - [Currency Management](Currency-Management) -- Multi-currency support and exchange rates
 
+### AI
+- [AI](AI) -- AI assistant, financial insights, and MCP integration
+
 ### Administration
 - [Settings and Security](Settings-and-Security) -- User preferences, two-factor authentication, and security
 
@@ -44,6 +47,8 @@ Monize is a self-hosted, web-based personal finance management application. It p
 - **Comprehensive Reporting** -- 15+ built-in reports plus a custom report builder with charts
 - **Multi-Currency** -- Support for 8+ currencies with automatic exchange rate updates
 - **QIF Import** -- Import your data from Microsoft Money, Quicken, and other QIF-compatible software
+- **AI Assistant** -- Ask questions about your finances in plain language and get spending insights
+- **MCP Integration** -- Connect Claude Desktop or other MCP clients directly to your financial data
 - **Security** -- Two-factor authentication, refresh token rotation, rate limiting, and comprehensive security headers
 - **Self-Hosted** -- Your financial data stays on your own server
 - **Progressive Web App** -- Installable on mobile devices for native app-like experience
@@ -71,4 +76,7 @@ Monize is a self-hosted, web-based personal finance management application. It p
 | Create a budget from my spending history | [Budgets](Budgets) |
 | Set up recurring bills | [Bills and Deposits](Bills-and-Deposits) |
 | Run financial reports | [Reports](Reports) |
+| Ask AI about my finances | [AI](AI) |
+| Get spending insights | [AI](AI) |
+| Connect Claude Desktop to Monize | [AI](AI) |
 | Configure security settings | [Settings and Security](Settings-and-Security) |
