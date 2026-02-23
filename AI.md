@@ -8,6 +8,7 @@ Monize includes an AI assistant that can answer natural language questions about
 
 - [Overview](#overview)
 - [Setting Up AI](#setting-up-ai)
+  - [Central AI Provider](#central-ai-provider)
   - [Adding a Provider](#adding-a-provider)
   - [Supported Providers](#supported-providers)
   - [Testing Your Connection](#testing-your-connection)
@@ -31,7 +32,7 @@ Monize includes an AI assistant that can answer natural language questions about
 
 ## Overview
 
-Navigate to **AI** from the top navigation bar to access the AI assistant. The AI features require at least one configured provider with a valid API key.
+Navigate to **AI** from the top navigation bar to access the AI assistant. The AI features require at least one configured provider -- either a central provider set up by the administrator or a personal provider you configure yourself.
 
 ![AI Assistant Page](images/ai-assistant.png)
 <!-- Screenshot: The AI assistant page showing the chat interface with suggested queries -->
@@ -40,7 +41,27 @@ Navigate to **AI** from the top navigation bar to access the AI assistant. The A
 
 ## Setting Up AI
 
-Before using AI features, you need to configure at least one AI provider.
+Before using AI features, you need at least one configured AI provider -- either a central provider set up by the administrator, or a personal provider you configure yourself.
+
+### Central AI Provider
+
+An administrator can configure a shared AI provider at the server level so that all users have access to AI features without needing their own API keys. This is done by setting environment variables on the server.
+
+| Variable | Description |
+|----------|-------------|
+| `AI_DEFAULT_PROVIDER` | Provider type: `anthropic`, `openai`, `ollama`, or `openai-compatible` |
+| `AI_DEFAULT_API_KEY` | API key for the provider |
+| `AI_DEFAULT_MODEL` | Optional -- specific model to use (falls back to the provider's default) |
+| `AI_DEFAULT_BASE_URL` | Optional -- custom base URL for OpenAI-compatible or Ollama providers |
+
+For example, in your `.env` file:
+
+```
+AI_DEFAULT_PROVIDER=anthropic
+AI_DEFAULT_API_KEY=sk-ant-...
+```
+
+When a central provider is configured, all users can use the AI assistant and financial insights immediately. Users who configure their own provider will use their personal provider instead of the central one.
 
 ### Adding a Provider
 
