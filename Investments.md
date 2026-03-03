@@ -201,6 +201,28 @@ When all shares of a security are sold, the holding is removed from your portfol
 
 ---
 
+## Investment Reports
+
+Monize includes 13 dedicated investment reports for comprehensive portfolio analysis. Navigate to **Reports** and filter by the **Investment** category to access them.
+
+| Report | Description |
+|--------|-------------|
+| **Investment Performance** | Portfolio returns, gains/losses, and asset allocation |
+| **Dividend & Interest Income** | Passive income tracking with monthly breakdowns |
+| **Sector Weightings** | Portfolio sector exposure from stocks and ETFs |
+| **Realized Gains & Losses** | Tax planning with proceeds and cost basis analysis |
+| **Portfolio Value Over Time** | Historical portfolio value trends and period returns |
+| **Investment Transaction History** | Complete transaction log with action-type filtering |
+| **Security Type Allocation** | Allocation by asset type (stocks, ETFs, bonds, etc.) |
+| **Geographic/Exchange Allocation** | Geographic exposure by exchange and region |
+| **Dividend Yield & Growth** | Yield tracking, per-security yields, and growth analysis |
+| **Individual Security Performance** | Deep dive into a single security with price chart and trade markers |
+| **Currency Exposure** | Currency risk analysis across your portfolio |
+
+For full details, see [Reports](Reports#investment-reports).
+
+---
+
 ## Importing Investment Data
 
 Importing investment data from Microsoft Money requires special handling. See the [Importing from Microsoft Money](Importing-from-Microsoft-Money) guide for complete details.

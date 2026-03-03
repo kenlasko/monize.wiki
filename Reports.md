@@ -1,12 +1,13 @@
 # Reports
 
-Monize includes 15+ built-in reports and a custom report builder for analyzing your financial data in depth.
+Monize includes 40+ built-in reports across 10 categories, plus a custom report builder for analyzing your financial data in depth.
 
 ---
 
 ## Table of Contents
 
 - [Overview](#overview)
+- [Report Categories](#report-categories)
 - [Built-In Reports](#built-in-reports)
 - [Custom Report Builder](#custom-report-builder)
 - [Chart Types](#chart-types)
@@ -24,6 +25,27 @@ Navigate to **Reports** from the top navigation bar to access the reporting syst
 
 ---
 
+## Report Categories
+
+Reports are organized into categories. Use the category filter bar at the top of the Reports page to show all reports or filter by a specific category:
+
+| Category | Description |
+|----------|-------------|
+| **Spending** | Expense breakdowns by category, payee, and time |
+| **Income** | Income analysis and cash flow |
+| **Net Worth** | Net worth trends and account balance history |
+| **Tax** | Tax-relevant transaction summaries |
+| **Debt & Loans** | Debt payoff projections and amortization schedules |
+| **Investment** | Portfolio performance, allocation, and transaction history |
+| **Insights** | Behavioural patterns, anomalies, and comparisons |
+| **Maintenance** | Data quality and cleanup tools |
+| **Budget** | Budget tracking, health scores, and trend analysis |
+| **Bills** | Scheduled transaction calendars and payment history |
+
+The Reports page also supports three display density modes (Normal, Compact, Dense) for viewing the report list.
+
+---
+
 ## Built-In Reports
 
 ### Spending Reports
@@ -33,9 +55,7 @@ Navigate to **Reports** from the top navigation bar to access the reporting syst
 | **Spending by Category** | Breaks down your expenses by category for a selected time period |
 | **Spending by Payee** | Shows your top spending recipients |
 | **Monthly Spending Trend** | Tracks how your spending changes month over month |
-| **Weekend vs Weekday** | Compares spending patterns between weekdays and weekends |
-| **Spending Anomalies** | Identifies unusual transactions that deviate from normal patterns |
-| **Recurring Expenses** | Analyzes your regular, repeating expenses |
+| **Year over Year Comparison** | Compares spending and income across different years |
 
 ![Spending by Category Report](images/report-spending-category.png)
 <!-- Screenshot: The spending by category report showing a pie chart and table breakdown of expenses -->
@@ -44,56 +64,94 @@ Navigate to **Reports** from the top navigation bar to access the reporting syst
 
 | Report | Description |
 |--------|-------------|
-| **Income by Source** | Categorizes your income streams |
-| **Income vs Expenses** | Monthly comparison of income and expenses |
-| **Cash Flow** | Shows net money flow (income minus expenses) by period |
+| **Income vs Expenses** | Compare your income to expenses and track your savings rate over time |
+| **Income by Source** | Break down your income streams to understand where your money comes from |
+| **Cash Flow Statement** | Detailed view of money coming in and going out across all accounts |
 
 ![Income vs Expenses Report](images/report-income-expenses.png)
 <!-- Screenshot: The income vs expenses report showing monthly bars with totals -->
 
-### Comparison Reports
+### Net Worth Reports
 
 | Report | Description |
 |--------|-------------|
-| **Year over Year** | Compares spending and income across different years |
-
-### Tax and Compliance
-
-| Report | Description |
-|--------|-------------|
-| **Tax Summary** | Groups transactions by tax-relevant categories |
-
-### Data Quality
-
-| Report | Description |
-|--------|-------------|
-| **Uncategorized Transactions** | Lists transactions without a category assigned |
-| **Duplicate Transaction Finder** | Identifies potential duplicate entries |
-
-### Billing and Payment
-
-| Report | Description |
-|--------|-------------|
-| **Bill Payment History** | Tracks your scheduled transaction payment patterns |
-
-### Net Worth
-
-| Report | Description |
-|--------|-------------|
-| **Net Worth Report** | Historical monthly snapshots of your assets, liabilities, and net worth |
+| **Net Worth Over Time** | Track your total net worth including all accounts, assets, and liabilities |
+| **Account Balances** | View balance history for all your accounts over a selected time period |
 
 ![Net Worth Report](images/report-net-worth.png)
 <!-- Screenshot: The net worth report showing a line chart with assets, liabilities, and net worth over time -->
+
+### Tax Reports
+
+| Report | Description |
+|--------|-------------|
+| **Tax Summary** | Annual summary of tax-deductible expenses and taxable income |
+
+### Debt & Loans Reports
+
+| Report | Description |
+|--------|-------------|
+| **Debt Payoff Timeline** | Visualize your debt reduction progress with projections for payoff dates. Shows balance over time with historical payments and projected payoff, payment breakdowns (principal vs interest), and summary metrics including estimated payoff date. Supports multiple payment frequencies and Canadian mortgage calculations. |
+| **Loan Amortization Schedule** | Detailed payment schedules for mortgages and loans with principal vs interest breakdown for each payment period |
+
+> **Note:** These reports are available for Loan, Mortgage, and Line of Credit account types.
+
+### Investment Reports
+
+Monize includes 13 investment reports for comprehensive portfolio analysis. These reports are available when you have at least one investment account.
+
+| Report | Description |
+|--------|-------------|
+| **Investment Performance** | Track portfolio returns, gains/losses, and asset allocation over time. Shows current portfolio value, cost basis, total gain/loss, and return percentage with holdings and allocation views. |
+| **Dividend & Interest Income** | Track passive income from dividends, interest, and other investment returns with monthly breakdowns by security |
+| **Sector Weightings** | Analyze portfolio sector exposure from individual stocks and ETFs, with drill-down showing direct stock vs ETF exposure per sector |
+| **Realized Gains & Losses** | Track realized gains and losses from sold securities for tax planning and performance review, with proceeds, cost basis, and transaction counts |
+| **Portfolio Value Over Time** | Visualize total investment portfolio value with historical trends, period returns, and portfolio breakdown |
+| **Investment Transaction History** | Complete history of all investment transactions with filtering by action type (buy, sell, dividend, etc.), account, and date |
+| **Security Type Allocation** | View portfolio allocation by asset type (stocks, ETFs, mutual funds, bonds) with drill-down into individual holdings |
+| **Geographic/Exchange Allocation** | Analyze portfolio geographic exposure by exchange and region for diversification insights, with bar chart and pie chart views |
+| **Dividend Yield & Growth** | Track portfolio dividend yield, per-security yields, year-over-year growth, and payment frequency analysis |
+| **Individual Security Performance** | Deep dive into a single security with price history chart (including buy/sell markers), transaction history, and dividend history |
+| **Currency Exposure** | Understand currency risk with portfolio allocation by currency, showing native and converted values with exchange rate details |
+
+### Insights Reports
+
+| Report | Description |
+|--------|-------------|
+| **Recurring Expenses Tracker** | Identify and monitor subscriptions, memberships, and recurring charges |
+| **Spending Anomalies** | Detect unusually large transactions and spending spikes that need attention |
+| **Weekend vs Weekday Spending** | Analyze your spending patterns based on day of week to understand habits |
+| **Monthly Comparison** | Compare any month to the previous month across income, expenses, net worth, and investments |
+
+### Maintenance Reports
+
+| Report | Description |
+|--------|-------------|
+| **Uncategorized Transactions** | Find and categorize transactions that are missing categories |
+| **Duplicate Transaction Finder** | Identify potential duplicate entries that may need review or deletion |
 
 ### Budget Reports
 
 | Report | Description |
 |--------|-------------|
-| **Budget vs Actual** | Bar chart comparing budgeted amounts vs actual spending per category over multiple months, with a variance line showing over/under |
-| **Health Score History** | Line chart tracking your monthly budget health score (0--100) over time |
-| **Seasonal Spending Patterns** | Bar chart highlighting months with historically high spending per category, to help plan ahead |
+| **Budget vs Actual** | Compare your budgeted amounts to actual spending over time across all categories |
+| **Budget Health Score** | Get a 0--100 health score for your budget with detailed per-category impact analysis |
+| **Seasonal Spending Patterns** | Discover seasonal trends and high-spending months across your budget categories |
+| **Budget Trend** | Line chart showing total budgeted vs total actual spending over 6--12 months to track improvement |
+| **Category Performance** | Table showing each category's budget performance over multiple months with trend indicators |
+| **Savings Rate** | Track your savings rate (income minus expenses divided by income) over time vs your target |
+| **Health Score History** | Line chart of monthly budget health scores showing your financial trajectory over time |
+| **Flex Group Analysis** | Stacked bar chart for each flex group showing component categories with group limit reference |
+| **Seasonal Spending Map** | Heatmap grid showing 12 months across all categories to identify seasonal spending patterns |
 
-> **Note:** These reports only appear if you have an active budget. For more details, see [Budgets](Budgets#budget-reports).
+> **Note:** Budget reports only appear if you have an active budget. For more details, see [Budgets](Budgets#budget-reports).
+
+### Bills Reports
+
+| Report | Description |
+|--------|-------------|
+| **Upcoming Bills Calendar** | Visual calendar of scheduled transactions and upcoming bill due dates |
+| **Bill Payment History** | Track payment patterns and history for recurring bills and scheduled transactions |
 
 ---
 

@@ -10,7 +10,10 @@ Monize provides comprehensive security features and configurable user preference
 - [Two-Factor Authentication (2FA)](#two-factor-authentication-2fa)
 - [Trusted Devices](#trusted-devices)
 - [Password Management](#password-management)
+- [Account Lockout](#account-lockout)
 - [Single Sign-On (OIDC)](#single-sign-on-oidc)
+- [Personal Access Tokens (PATs)](#personal-access-tokens-pats)
+- [Backend Connectivity](#backend-connectivity)
 - [Security Architecture](#security-architecture)
 - [Admin Features](#admin-features)
 
@@ -45,7 +48,7 @@ Monize supports Time-based One-Time Password (TOTP) authentication for an additi
 2. Click **Enable Two-Factor Authentication**
 3. Scan the QR code with your authenticator app (Google Authenticator, Authy, 1Password, etc.)
 4. Enter the 6-digit verification code to confirm setup
-5. **Save your backup codes** in a secure location
+5. **Save your backup codes** in a secure location (see [Backup Codes](#backup-codes) below)
 
 ![2FA Setup](images/2fa-setup.png)
 <!-- Screenshot: The 2FA setup page showing the QR code and verification input -->
@@ -58,6 +61,18 @@ After enabling 2FA:
 2. You will be prompted for a 6-digit TOTP code
 3. Enter the code from your authenticator app
 4. Optionally check "Trust this device" to skip 2FA on this device for future logins
+
+### Backup Codes
+
+When you enable 2FA, Monize generates **12 single-use backup codes**. These are your fallback if you lose access to your authenticator app.
+
+- Each code is an 8-character hexadecimal string (e.g., `a1b2c3d4`)
+- Codes are displayed **only once** at generation time -- save them in a secure location
+- Each code can only be used once; after use, it is permanently removed
+- During 2FA verification, you can enter a backup code instead of a TOTP code
+- To regenerate backup codes, navigate to **Settings** and click **Generate Backup Codes**
+
+> **Security Note:** Backup codes are hashed with bcrypt before being stored in the database. The plain-text codes are never stored on the server.
 
 ### Disabling 2FA
 
@@ -95,6 +110,15 @@ When logging in with 2FA, you can mark a device as "trusted" to skip the TOTP pr
 
 Password changes immediately revoke all existing refresh tokens, logging you out of all other sessions.
 
+### Password Breach Checking
+
+Monize checks new passwords against the [Have I Been Pwned](https://haveibeenpwned.com/) database to prevent you from using passwords that have appeared in known data breaches.
+
+- Checked during **registration** and **password reset**
+- Uses the HIBP k-anonymity API -- only the first 5 characters of the password hash are sent, so your full password is never transmitted
+- If the password has been found in a breach, you will see: *"This password has been found in a data breach. Please choose a different password."*
+- If the HIBP service is unavailable, the password is allowed (availability over security)
+
 ### Forgot Password
 
 1. On the login page, click **Forgot Password**
@@ -103,6 +127,30 @@ Password changes immediately revoke all existing refresh tokens, logging you out
 4. Click the link and set a new password
 
 > **Security Note:** Password reset tokens are hashed with SHA-256 before being stored in the database. The token expires after a set time period.
+
+---
+
+## Account Lockout
+
+Monize protects against brute-force login attacks with automatic account lockout.
+
+| Setting | Value |
+|---------|-------|
+| **Max failed attempts** | 5 consecutive failures |
+| **Base lockout duration** | 30 minutes |
+| **Escalation** | Exponential backoff (30 min, 60 min, 120 min, etc.) |
+
+### How It Works
+
+1. After **5 consecutive failed login attempts**, the account is locked
+2. The lockout duration doubles with each subsequent lockout cycle:
+   - 1st lockout (5 failures): 30 minutes
+   - 2nd lockout (10 failures): 60 minutes
+   - 3rd lockout (15 failures): 120 minutes
+3. If email is configured, a lockout notification is sent to the account owner
+4. A successful login resets the failure counter and clears any lockout
+
+> **Note:** Login attempts for non-existent accounts return a generic "Invalid credentials" message and do not reveal whether the account exists.
 
 ---
 
@@ -135,6 +183,50 @@ When OIDC is configured, a "Sign in with SSO" button appears on the login page.
 
 ---
 
+## Personal Access Tokens (PATs)
+
+Personal Access Tokens provide API access for external integrations such as MCP clients. Tokens are managed in **Settings > AI** under the **MCP / Personal Access Tokens** section.
+
+### Token Scopes
+
+Each token is created with one or more scopes that control what operations it can perform:
+
+| Scope | Description |
+|-------|-------------|
+| **read** | Read access to accounts, transactions, categories, payees, and other resources |
+| **write** | Create, update, and delete resources |
+| **reports** | Access to report generation endpoints |
+
+Scopes are enforced server-side via a scope guard. Endpoints decorated with required scopes will reject tokens that lack the necessary permissions.
+
+### Token Lifecycle
+
+- Tokens are prefixed with `pat_` for easy identification
+- The full token is displayed **only once** at creation time
+- Tokens are stored as SHA-256 hashes in the database
+- Tokens can have an optional expiration date
+- Revoke a token at any time from the settings page
+- Tokens are rejected if the owning user account is locked or disabled
+
+For MCP integration details, see [AI > MCP Server](AI#mcp-server).
+
+---
+
+## Backend Connectivity
+
+If the Monize backend becomes unavailable (e.g., during a server restart or network issue), the frontend automatically detects the outage and displays a notification banner.
+
+### How It Works
+
+1. When any API call receives a **502 status** or **no response** (network error), the frontend enters "backend down" mode
+2. A red banner appears at the top of the page: *"Connection Lost -- Unable to reach the server. Retrying automatically..."*
+3. The frontend polls the backend health endpoint (`/health/live`) every **5 seconds**
+4. When the backend responds successfully, the page reloads automatically to restore normal operation
+
+This prevents false logouts during temporary backend outages -- instead of being redirected to the login page, you see a clear status message and automatic recovery.
+
+---
+
 ## Security Architecture
 
 Monize implements comprehensive security measures:
@@ -144,9 +236,13 @@ Monize implements comprehensive security measures:
 | Feature | Implementation |
 |---------|---------------|
 | **Password Hashing** | bcrypt with salt rounds |
+| **Password Breach Check** | HaveIBeenPwned k-anonymity API on registration and password reset |
+| **Account Lockout** | 5 failed attempts triggers lockout with exponential backoff |
 | **Access Tokens** | JWT with 15-minute expiry |
 | **Refresh Tokens** | 7-day rotating tokens with family-based replay detection |
 | **TOTP Encryption** | Per-user unique salt (not shared secret) |
+| **2FA Backup Codes** | 12 single-use codes, bcrypt-hashed, generated on 2FA setup |
+| **Personal Access Tokens** | Scoped (read/write/reports), SHA-256 hashed, revocable |
 | **Rate Limiting** | 100 req/min global, 3-5 per 15 min on auth endpoints |
 
 ### Data Protection

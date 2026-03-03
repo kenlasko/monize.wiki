@@ -337,13 +337,19 @@ Use the **Period Selector** dropdown on the budget dashboard to switch between t
 
 ## Budget Reports
 
-Three budget-specific reports are available in the **Reports** section:
+Nine budget-specific reports are available in the **Reports** section:
 
 | Report | Description |
 |--------|-------------|
-| **Budget vs Actual** | Bar chart comparing budgeted amounts (outline) vs actual spending (filled) per category over multiple months. Includes a variance line showing over/under. |
-| **Health Score History** | Line chart tracking your monthly health score over time. Shows whether you're improving. |
-| **Seasonal Spending Patterns** | Bar chart highlighting months with historically high spending per category. Helps you plan ahead for expensive months. |
+| **Budget vs Actual** | Compare your budgeted amounts to actual spending over time across all categories |
+| **Budget Health Score** | Get a 0--100 health score for your budget with detailed per-category impact analysis |
+| **Seasonal Spending Patterns** | Discover seasonal trends and high-spending months across your budget categories |
+| **Budget Trend** | Line chart showing total budgeted vs total actual spending over 6--12 months to track improvement |
+| **Category Performance** | Table showing each category's budget performance over multiple months with trend indicators |
+| **Savings Rate** | Track your savings rate (income minus expenses divided by income) over time vs your target |
+| **Health Score History** | Line chart of monthly budget health scores showing your financial trajectory over time |
+| **Flex Group Analysis** | Stacked bar chart for each flex group showing component categories with group limit reference |
+| **Seasonal Spending Map** | Heatmap grid showing 12 months across all categories to identify seasonal spending patterns |
 
 Additionally, a **Budget Variance** metric is available in the custom report builder, so you can create your own budget-related reports with flexible filters and groupings.
 

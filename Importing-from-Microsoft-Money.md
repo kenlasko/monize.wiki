@@ -593,7 +593,7 @@ The QIF format and Microsoft Money export have limitations. The following data m
 | **Payees** | Imported | Created automatically from QIF data |
 | **Securities** | Imported | Created during import mapping |
 | **Scheduled transactions** | Not exported | Must be recreated in Bills & Deposits |
-| **Budgets** | Not exported | Monize does not currently have a budget feature |
+| **Budgets** | Not exported | Must be recreated using [Budgets](Budgets) -- Monize can auto-generate budgets from your imported spending history |
 | **Reports** | Not applicable | Monize has its own reporting system |
 | **Loan amortization** | Not exported | Loan payment transactions are imported, but amortization schedules must be set up manually |
 | **Account numbers** | Not in QIF | QIF format does not include account numbers |

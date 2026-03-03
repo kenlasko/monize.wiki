@@ -44,12 +44,13 @@ Monize is a self-hosted, web-based personal finance management application. It p
 - **Investment Portfolio Tracking** -- Full brokerage account support with automatic price updates from Yahoo Finance
 - **Recurring Transactions** -- Schedule bills, deposits, and transfers with flexible recurrence options
 - **Smart Budgets** -- Auto-generated budgets from spending history with velocity tracking and proactive alerts
-- **Comprehensive Reporting** -- 15+ built-in reports plus a custom report builder with charts
+- **Comprehensive Reporting** -- 40+ built-in reports across 10 categories plus a custom report builder with charts
 - **Multi-Currency** -- Support for 8+ currencies with automatic exchange rate updates
 - **QIF Import** -- Import your data from Microsoft Money, Quicken, and other QIF-compatible software
 - **AI Assistant** -- Ask questions about your finances in plain language and get spending insights
 - **MCP Integration** -- Connect Claude Desktop or other MCP clients directly to your financial data
-- **Security** -- Two-factor authentication, refresh token rotation, rate limiting, and comprehensive security headers
+- **Debt Tracking** -- Debt payoff timeline projections, loan amortization schedules, and payment analysis for loans and mortgages
+- **Security** -- Two-factor authentication with backup codes, password breach checking, account lockout, refresh token rotation, rate limiting, and comprehensive security headers
 - **Self-Hosted** -- Your financial data stays on your own server
 - **Progressive Web App** -- Installable on mobile devices for native app-like experience
 
@@ -76,6 +77,7 @@ Monize is a self-hosted, web-based personal finance management application. It p
 | Create a budget from my spending history | [Budgets](Budgets) |
 | Set up recurring bills | [Bills and Deposits](Bills-and-Deposits) |
 | Run financial reports | [Reports](Reports) |
+| View debt payoff projections | [Reports](Reports) |
 | Ask AI about my finances | [AI](AI) |
 | Get spending insights | [AI](AI) |
 | Connect Claude Desktop to Monize | [AI](AI) |
