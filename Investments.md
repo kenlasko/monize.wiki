@@ -235,3 +235,13 @@ Importing investment data from Microsoft Money requires special handling. See th
 - Monize automatically creates the linked cash transactions when importing investment QIF files
 
 For the recommended import order, see [Recommended Import Order](Importing-from-Microsoft-Money.md#recommended-import-order).
+
+# Issues
+## Backfilling historical security price info does not complete
+You may encounter an issue where backfilling historical security price info doesn't work, possibly because of Yahoo Finance rate limits. To trigger a manual re-load, press F12 to open up Browser Developer Tools while logged in as a Monize administrator. Go to the console and run:
+```
+fetch('/api/v1/securities/prices/backfill', {
+  method: 'POST',
+  headers: { 'x-csrf-token': decodeURIComponent(document.cookie.match(/csrf_token=([^;]+)/)?.[1]) }
+}).then(r => r.json()).then(console.log)
+```
