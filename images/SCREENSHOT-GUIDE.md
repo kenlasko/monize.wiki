@@ -13,7 +13,6 @@ Save all screenshots as PNG files in this `images/` directory with the exact fil
 | `settings-overview.png` | Settings & Security | Settings page with all preference sections |
 | `2fa-setup.png` | Settings & Security | 2FA setup page with QR code |
 | `trusted-devices.png` | Settings & Security | Trusted devices list with remove buttons |
-| `oidc-login.png` | Settings & Security | Login page with SSO button (requires OIDC config) |
 | `admin-user-management.png` | Settings & Security | Admin user management page |
 
 ## Import Process (Most Important!)
