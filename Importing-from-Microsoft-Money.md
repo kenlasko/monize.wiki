@@ -1,6 +1,6 @@
 # Importing from Microsoft Money
 
-This is the complete guide to migrating your financial data from Microsoft Money to Monize. It covers exporting from Microsoft Money, preparing your data, and importing into Monize with the recommended order to ensure transfers and investment data are handled correctly.
+This is the complete guide to migrating your financial data from Microsoft Money to Monize. It covers exporting from Microsoft Money, preparing your data, and importing into Monize with the recommended order to ensure transfers and investment data are handled correctly. For importing from other sources using CSV or OFX/QFX files, see [Importing Transactions](Importing-Transactions).
 
 ---
 
