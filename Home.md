@@ -11,6 +11,7 @@ Welcome to the Monize wiki -- your comprehensive guide to managing personal fina
 
 ### Getting Started
 - [Getting Started](Getting-Started) -- Installation, first-time setup, and initial configuration
+- [Importing Transactions](Importing-Transactions) -- Importing CSV and OFX/QFX files from your bank
 - [Importing from Microsoft Money](Importing-from-Microsoft-Money) -- Complete migration guide from Microsoft Money
 
 ### Core Features
@@ -46,7 +47,7 @@ Monize is a self-hosted, web-based personal finance management application. It p
 - **Smart Budgets** -- Auto-generated budgets from spending history with velocity tracking and proactive alerts
 - **Comprehensive Reporting** -- 40+ built-in reports across 10 categories plus a custom report builder with charts
 - **Multi-Currency** -- Support for 8+ currencies with automatic exchange rate updates
-- **QIF Import** -- Import your data from Microsoft Money, Quicken, and other QIF-compatible software
+- **Transaction Import** -- Import CSV, OFX/QFX, and QIF files from banks and financial software with flexible column mapping, saved presets, and automatic payee matching
 - **AI Assistant** -- Ask questions about your finances in plain language and get spending insights
 - **MCP Integration** -- Connect Claude Desktop or other MCP clients directly to your financial data
 - **Debt Tracking** -- Debt payoff timeline projections, loan amortization schedules, and payment analysis for loans and mortgages
@@ -70,6 +71,7 @@ Monize is a self-hosted, web-based personal finance management application. It p
 | I want to... | Go to... |
 |--------------|----------|
 | Set up Monize for the first time | [Getting Started](Getting-Started) |
+| Import transactions from my bank | [Importing Transactions](Importing-Transactions) |
 | Migrate from Microsoft Money | [Importing from Microsoft Money](Importing-from-Microsoft-Money) |
 | Understand the dashboard | [Dashboard](Dashboard) |
 | Create and manage accounts | [Accounts](Accounts) |
