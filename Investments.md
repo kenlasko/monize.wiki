@@ -245,3 +245,11 @@ fetch('/api/v1/securities/prices/backfill', {
   headers: { 'x-csrf-token': decodeURIComponent(document.cookie.match(/csrf_token=([^;]+)/)?.[1]) }
 }).then(r => r.json()).then(console.log)
 ```
+## Backfilling historical price info from transaction info
+Similarly, a new feature in 1.5.8 uses security transaction history to populate the security prices. This doesn't trigger on existing datasources, but can be manually triggered from the browser console:
+```
+fetch('/api/v1/securities/prices/backfill-transactions', {
+  method: 'POST',
+  headers: { 'x-csrf-token': decodeURIComponent(document.cookie.match(/csrf_token=([^;]+)/)?.[1]) }
+}).then(r => r.json()).then(console.log) 
+```
