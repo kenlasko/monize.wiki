@@ -47,6 +47,7 @@ Bills & Deposits manages your recurring financial obligations and expected incom
 | **Start Date** | Yes | When the recurring schedule begins |
 | **End Date** | No | When to stop recurring (optional) |
 | **Total Occurrences** | No | Maximum number of occurrences (alternative to end date) |
+| **Tags** | No | One or more [tags](Tags) applied when the transaction is posted |
 | **Reminder Days** | No | How many days before due date to show a reminder |
 | **Auto-Post** | No | Whether to automatically create the transaction on the due date |
 | **Memo** | No | Additional notes |

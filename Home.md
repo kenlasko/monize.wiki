@@ -24,6 +24,7 @@ Welcome to the Monize wiki -- your comprehensive guide to managing personal fina
 
 ### Organization and Reporting
 - [Categories and Payees](Categories-and-Payees) -- Organizing your financial data
+- [Tags](Tags) -- Flexible cross-category labelling for transactions
 - [Reports](Reports) -- Built-in and custom financial reports
 - [Currency Management](Currency-Management) -- Multi-currency support and exchange rates
 
@@ -47,6 +48,7 @@ Monize is a self-hosted, web-based personal finance management application. It p
 - **Smart Budgets** -- Auto-generated budgets from spending history with velocity tracking and proactive alerts
 - **Comprehensive Reporting** -- 40+ built-in reports across 10 categories plus a custom report builder with charts
 - **Multi-Currency** -- Support for 8+ currencies with automatic exchange rate updates
+- **Tags** -- Flexible cross-category labels for transactions (e.g., "Vacation 2026", "Tax Deductible", "Reimbursable")
 - **Transaction Import** -- Import CSV, OFX/QFX, and QIF files from banks and financial software with flexible column mapping, saved presets, and automatic payee matching
 - **AI Assistant** -- Ask questions about your finances in plain language and get spending insights
 - **MCP Integration** -- Connect Claude Desktop or other MCP clients directly to your financial data
@@ -78,6 +80,7 @@ Monize is a self-hosted, web-based personal finance management application. It p
 | Track my investments | [Investments](Investments) |
 | Create a budget from my spending history | [Budgets](Budgets) |
 | Set up recurring bills | [Bills and Deposits](Bills-and-Deposits) |
+| Label transactions with tags | [Tags](Tags) |
 | Run financial reports | [Reports](Reports) |
 | View debt payoff projections | [Reports](Reports) |
 | Ask AI about my finances | [AI](AI) |

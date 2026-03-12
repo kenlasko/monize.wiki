@@ -46,6 +46,7 @@ The Transactions page provides a comprehensive view of all your financial transa
 | **Amount** | Yes | The transaction amount (negative for expenses, positive for income) |
 | **Category** | No | The expense or income category |
 | **Memo** | No | Additional notes or description |
+| **Tags** | No | One or more [tags](Tags) for flexible labelling |
 | **Reference** | No | Cheque number or reference code |
 | **Status** | No | Unreconciled, Cleared, or Reconciled |
 
@@ -99,6 +100,7 @@ The filter panel provides powerful options for finding specific transactions.
 | **Account Status** | Show active or archived accounts |
 | **Categories** | Filter by one or more categories |
 | **Payees** | Filter by one or more payees |
+| **Tags** | Filter by one or more [tags](Tags) |
 | **Date Range** | Set start and end dates |
 | **Search** | Free-text search across payee, memo, and reference fields |
 
@@ -116,7 +118,7 @@ A split transaction distributes a single payment across multiple categories. For
 
 1. In the transaction form, click **Split**
 2. Add multiple category/amount rows
-3. Each row has its own category, amount, and optional memo
+3. Each row has its own category, amount, optional memo, and optional [tags](Tags)
 4. The split amounts must total the transaction amount
 5. Click **Save**
 
