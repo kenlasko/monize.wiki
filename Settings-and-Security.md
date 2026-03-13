@@ -7,6 +7,7 @@ Monize provides comprehensive security features and configurable user preference
 ## Table of Contents
 
 - [User Settings](#user-settings)
+- [Remember Me](#remember-me)
 - [Two-Factor Authentication (2FA)](#two-factor-authentication-2fa)
 - [Trusted Devices](#trusted-devices)
 - [Password Management](#password-management)
@@ -35,6 +36,38 @@ Navigate to **Settings** (gear icon in the top-right corner) to configure your p
 | **Number Format** | Decimal and thousands separator preferences |
 | **Theme** | Light or dark mode |
 | **Email Notifications** | Toggle email notifications for bills and reminders |
+
+---
+
+## Remember Me
+
+The login page includes a "Remember Me" checkbox that extends your session duration from the default 1 day to a configurable period (default 30 days).
+
+### How It Works
+
+| Setting | Without Remember Me | With Remember Me |
+|---------|--------------------|--------------------|
+| **Access token** | 15 minutes | 15 minutes |
+| **Refresh token** | 1 day | 30 days (configurable) |
+
+- When "Remember Me" is checked, the refresh token cookie is set with a longer expiry
+- The access token still expires every 15 minutes and is silently refreshed using the refresh token
+- Both tokens rotate on refresh (old tokens are revoked)
+- Tokens are stored as httpOnly cookies and are never accessible to JavaScript
+
+### Configuration
+
+The duration can be configured via the `REMEMBER_ME_DAYS` environment variable:
+
+```bash
+REMEMBER_ME_DAYS=14  # 14-day sessions instead of the default 30
+```
+
+If not set or set to an invalid value, the default is 30 days.
+
+### 2FA Integration
+
+When two-factor authentication is enabled, the "Remember Me" preference is preserved through the 2FA verification step. After entering your TOTP code, the extended session duration is applied as expected.
 
 ---
 
@@ -267,6 +300,22 @@ Monize implements comprehensive security measures:
 | **Cross-Origin-Opener-Policy** | same-origin |
 | **Cross-Origin-Resource-Policy** | same-origin |
 | **Permissions-Policy** | Restrictive policy |
+
+#### Plain HTTP Deployments
+
+If you are running Monize over plain HTTP without a reverse proxy such as Traefik, set the `DISABLE_HTTPS_HEADERS` environment variable to `true`:
+
+```bash
+DISABLE_HTTPS_HEADERS=true
+```
+
+This disables two headers that require HTTPS to function correctly:
+- **Strict-Transport-Security (HSTS)** -- Forces browsers to use HTTPS; invalid over HTTP
+- **Cross-Origin-Opener-Policy (COOP)** -- Can cause issues with HTTP-only deployments
+
+It also disables the `Secure` flag on authentication cookies so they work over plain HTTP.
+
+> **Do not use in production with HTTPS.** Only set this when HTTPS is not available at the application level.
 
 ---
 

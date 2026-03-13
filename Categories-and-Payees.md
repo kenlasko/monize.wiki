@@ -109,9 +109,12 @@ Navigate to **Tools > Payees** to access the payee management page.
 |-------|-------------|
 | **Name** | Payee name (e.g., "Amazon", "City Hydro") |
 | **Default Category** | Auto-assigned category for new transactions with this payee |
+| **Aliases** | Wildcard patterns for matching imported transaction names (can be added during creation) |
 | **Notes** | Optional notes about the payee |
 
 3. Click **Save**
+
+You can add aliases directly during payee creation -- there is no need to save the payee first and then edit it to add aliases.
 
 Payees can also be created inline when creating a transaction -- if you type a name that does not exist, you can create it on the fly.
 
@@ -253,5 +256,11 @@ The payee system tracks usage statistics to improve the auto-complete experience
 
 - **Most Used** -- Payees with the highest transaction count appear first in suggestions
 - **Recently Used** -- Payees from recent transactions are prioritized for quick access
+
+The payee list includes a **Last Used** column showing the date of each payee's most recent transaction, making it easy to identify stale payees.
+
+### Sort Preferences
+
+Sort preferences on the Payees, Categories, Currencies, and Securities pages are saved to your browser's local storage. Your chosen sort column and direction persist between sessions so you do not need to re-sort each time you visit the page.
 
 These statistics are computed efficiently using a single database query that includes the default category information.

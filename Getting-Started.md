@@ -137,9 +137,10 @@ Click the **Tools** dropdown to access additional features:
 |------|-------------|
 | **Categories** | Manage income and expense categories |
 | **Payees** | Manage payee records |
+| **Tags** | Manage transaction tags for flexible labelling |
 | **Securities** | Manage investment securities |
 | **Currencies** | View and manage currencies and exchange rates |
-| **Import Transactions** | Import QIF files from Microsoft Money or other software |
+| **Import Transactions** | Import CSV, OFX/QFX, and QIF files from banks and financial software |
 
 ![Tools Dropdown](images/tools-dropdown.png)
 <!-- Screenshot: The Tools dropdown menu showing Categories, Payees, Securities, Currencies, and Import Transactions -->

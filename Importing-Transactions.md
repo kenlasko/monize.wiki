@@ -1,6 +1,6 @@
 # Importing Transactions
 
-This guide covers importing transactions from bank-exported CSV files and OFX/QFX files. For migrating from Microsoft Money using QIF files, see [Importing from Microsoft Money](Importing-from-Microsoft-Money).
+This guide covers importing transactions from bank-exported CSV files, OFX/QFX files, and Quicken QIF files. For migrating from Microsoft Money using QIF files, see [Importing from Microsoft Money](Importing-from-Microsoft-Money).
 
 ---
 
@@ -21,6 +21,7 @@ This guide covers importing transactions from bank-exported CSV files and OFX/QF
   - [What is OFX/QFX?](#what-is-ofxqfx)
   - [How OFX/QFX Import Differs from CSV](#how-ofxqfx-import-differs-from-csv)
   - [OFX Import Steps](#ofx-import-steps)
+- [Importing Quicken QIF Files](#importing-quicken-qif-files)
 - [CSV vs OFX/QFX Comparison](#csv-vs-ofxqfx-comparison)
 - [Transfer Detection](#transfer-detection)
   - [CSV Transfer Rules](#csv-transfer-rules)
@@ -51,7 +52,7 @@ The import process uses a step-by-step wizard that guides you through file uploa
 | **CSV** | `.csv` | Comma-separated values. Flexible format -- requires column mapping. |
 | **OFX** | `.ofx` | Open Financial Exchange. Standardized format used by most banks. |
 | **QFX** | `.qfx` | Quicken Financial Exchange. Identical to OFX with a Quicken-specific wrapper. |
-| **QIF** | `.qif` | Quicken Interchange Format. See [Importing from Microsoft Money](Importing-from-Microsoft-Money). |
+| **QIF** | `.qif` | Quicken Interchange Format. Supports both Microsoft Money and Quicken exports. See [Importing Quicken QIF Files](#importing-quicken-qif-files) and [Importing from Microsoft Money](Importing-from-Microsoft-Money). |
 
 ---
 
@@ -108,6 +109,10 @@ Monize auto-detects the date format from sample data. If dates appear wrong, sel
 
 A table shows the first 5 rows of your CSV file with column headers. Use this to verify the delimiter and header settings are correct, and to identify which columns contain which data.
 
+#### Auto-Column Matching
+
+Monize automatically detects and suggests column mappings based on your CSV headers. The system matches common header names like "Date", "Amount", "Description", "Payee", "Category", "Memo", and "Reference" to the appropriate fields. You can review and adjust the suggested mappings before proceeding.
+
 #### Column Mapping
 
 Map your CSV columns to transaction fields using dropdowns. Each dropdown lists the columns found in your file.
@@ -120,6 +125,7 @@ Map your CSV columns to transaction fields using dropdowns. Each dropdown lists 
 | **Credit** | Yes (if split) | The deposit/credit column |
 | **Payee** | No | The payee or description column |
 | **Category** | No | A category column (if your bank provides one) |
+| **Subcategory** | No | A subcategory column for two-level category hierarchy |
 | **Memo** | No | Additional notes or description |
 | **Reference Number** | No | Cheque number or reference ID |
 
@@ -131,6 +137,16 @@ Select the amount type based on how your CSV represents transaction amounts:
 - **Sign** option: Choose "As-is (positive = deposit)" or "Reverse (positive = withdrawal)". Use Reverse for credit card statements where charges appear as positive numbers.
 
 **Separate debit/credit** -- Two columns: one for withdrawals (debit) and one for deposits (credit). Common in some bank exports.
+
+**Transaction type column** -- Use a dedicated column in the CSV to determine transaction direction instead of relying on amount sign. When selected:
+- Choose which column contains the type indicator
+- Define keywords for each type:
+  - **Income keywords:** e.g., "Income", "Deposit", "Credit" (treated as positive amounts)
+  - **Expense keywords:** e.g., "Expense", "Debit", "Payment" (treated as negative amounts)
+  - **Transfer-out keywords:** e.g., "Transfer-Out" (money leaving account)
+  - **Transfer-in keywords:** e.g., "Transfer-In" (money entering account)
+- Optionally specify a **Transfer account column** to identify which account transfers go to/from
+- Keyword matching is case-insensitive
 
 > **Amount Parsing:** Monize handles currency symbols ($, EUR, etc.), thousands separators (commas), and parenthesized negatives -- e.g., `($50.00)` is treated as `-$50.00`.
 
@@ -257,6 +273,47 @@ Monize recognizes the following OFX transaction types:
 | SRVCHG | Service charge |
 | PAYMENT | Payment |
 | OTHER | Other transaction |
+
+---
+
+## Importing Quicken QIF Files
+
+Monize supports QIF files exported from Quicken (in addition to Microsoft Money). The import process is the same step-by-step wizard used for Microsoft Money QIF files.
+
+### Key Differences from Microsoft Money QIF
+
+| Aspect | Microsoft Money | Quicken |
+|--------|----------------|---------|
+| **Category hierarchy** | Flat or `/`-separated | Colon-separated (e.g., `Food:Groceries`) |
+| **Date padding** | Standard | May pad single-digit days with spaces (e.g., `2/ 4/19`) |
+| **Format** | "Loose QIF" export option | Standard QIF export |
+
+Both formats are handled automatically by the parser -- no manual configuration is needed.
+
+### Category Hierarchy Creation
+
+Quicken QIF files commonly use colon-separated category paths (e.g., `Fees & Charges:Bank Fee`, `Food:Groceries`). During import, Monize:
+
+1. Detects the parent-child relationship from the colon separator
+2. Creates the parent category if it does not exist
+3. Creates the child category under the correct parent
+4. Deduplicates parent categories across multiple children
+
+This means importing a Quicken file with categories like `Food:Groceries`, `Food:Restaurants`, and `Food:Coffee` will create one "Food" parent with three children.
+
+### Import Steps
+
+The Quicken QIF import follows the same wizard as Microsoft Money:
+
+1. **Upload** -- Select your `.qif` file(s)
+2. **Select Account** -- Choose the destination account
+3. **Map Categories** -- Map Quicken categories to Monize categories (with automatic hierarchy detection)
+4. **Map Securities** -- For investment files only
+5. **Map Transfer Accounts** -- Map transfer references to Monize accounts
+6. **Review and Import** -- Confirm and execute
+7. **Complete** -- View results
+
+For a detailed walkthrough of each step, see [Importing from Microsoft Money](Importing-from-Microsoft-Money).
 
 ---
 

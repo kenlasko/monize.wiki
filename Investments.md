@@ -170,6 +170,26 @@ Security prices are updated automatically and can also be refreshed manually.
 
 Click the **Refresh Prices** button on the Investments page or Dashboard to trigger an immediate price update.
 
+### Manual Price Management
+
+You can add, edit, and delete individual price entries for any security. This is useful for:
+- Securities not tracked by Yahoo Finance (e.g., private funds, GICs)
+- Correcting incorrect price data
+- Adding NAV prices for mutual funds
+
+To manage prices:
+1. Navigate to **Tools > Securities**
+2. Click on a security to view its price history
+3. Use the **Add Price**, **Edit**, or **Delete** buttons on individual entries
+
+Manual prices (source: "manual") take priority over Yahoo Finance prices for the same date. If you delete a manual price and investment transactions exist on that date, the system automatically backfills the price from the transaction's buy/sell price.
+
+### Price Backfill from Transactions
+
+Monize can populate security prices from your investment transaction history. When you buy or sell a security at a specific price, that price can be used to fill gaps in the price history. This is especially useful for securities with `skipPriceUpdates` enabled or securities not available on Yahoo Finance.
+
+Transaction-based prices are automatically created during import. For existing data, you can trigger a manual backfill from the browser console (see [Issues](#issues) below).
+
 ### Historical Prices
 
 When you import investment data or add a new security, Monize automatically backfills historical prices (up to 10 years). This ensures accurate portfolio valuation for historical reporting.

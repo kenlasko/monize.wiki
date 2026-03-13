@@ -49,11 +49,11 @@ Monize is a self-hosted, web-based personal finance management application. It p
 - **Comprehensive Reporting** -- 40+ built-in reports across 10 categories plus a custom report builder with charts
 - **Multi-Currency** -- Support for 8+ currencies with automatic exchange rate updates
 - **Tags** -- Flexible cross-category labels for transactions (e.g., "Vacation 2026", "Tax Deductible", "Reimbursable")
-- **Transaction Import** -- Import CSV, OFX/QFX, and QIF files from banks and financial software with flexible column mapping, saved presets, and automatic payee matching
+- **Transaction Import** -- Import CSV, OFX/QFX, and QIF files (Microsoft Money and Quicken) with smart column auto-matching, saved presets, and automatic payee matching
 - **AI Assistant** -- Ask questions about your finances in plain language and get spending insights
 - **MCP Integration** -- Connect Claude Desktop or other MCP clients directly to your financial data
 - **Debt Tracking** -- Debt payoff timeline projections, loan amortization schedules, and payment analysis for loans and mortgages
-- **Security** -- Two-factor authentication with backup codes, password breach checking, account lockout, refresh token rotation, rate limiting, and comprehensive security headers
+- **Security** -- Two-factor authentication with backup codes, "Remember Me" extended sessions, password breach checking, account lockout, refresh token rotation, rate limiting, and comprehensive security headers
 - **Self-Hosted** -- Your financial data stays on your own server
 - **Progressive Web App** -- Installable on mobile devices for native app-like experience
 

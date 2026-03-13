@@ -14,6 +14,7 @@ Transactions are the core of your financial data in Monize. This page covers cre
 - [Transfers Between Accounts](#transfers-between-accounts)
 - [Editing and Deleting Transactions](#editing-and-deleting-transactions)
 - [Bulk Update](#bulk-update)
+- [Bulk Delete](#bulk-delete)
 - [Transaction Status](#transaction-status)
 
 ---
@@ -198,6 +199,33 @@ Bulk Update allows you to modify multiple transactions at once, such as changing
 - Click **Cancel Bulk** in the filter panel to exit without making changes
 - Completing a bulk update automatically exits bulk mode
 - Clicking **Clear selection** in the selection banner also exits bulk mode
+
+---
+
+## Bulk Delete
+
+You can delete multiple transactions at once using the same selection mechanism as Bulk Update.
+
+### How to Bulk Delete
+
+1. Enter bulk mode using the **Bulk Update** button in the filter panel
+2. Select transactions using checkboxes (individual, page-level, or all matching)
+3. Click **Delete** in the selection banner
+4. Confirm the deletion in the dialog
+
+### Deletion Modes
+
+| Mode | Description |
+|------|-------------|
+| **By selection** | Deletes the specific transactions you selected by checkbox |
+| **By filter** | Deletes all transactions matching the current filter criteria (when "select all matching" is used) |
+
+### Important Notes
+
+- Deletion is **permanent** and cannot be undone
+- Linked transfer counterparts are automatically deleted along with the selected transaction
+- Account balances are recalculated after deletion
+- A confirmation dialog shows the count of transactions to be deleted before proceeding
 
 ---
 
