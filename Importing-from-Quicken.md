@@ -53,9 +53,7 @@ Monize auto-detects whether a QIF file is a single-account export or a full-file
 
 > **Future-Dated Transactions Are Not Supported**
 >
-> Monize does not currently handle importing future-dated transactions. Quicken QIF exports may include scheduled or future transactions (transactions with dates after today). **You must remove these from the QIF file before importing.** See [Removing Future-Dated Transactions](#removing-future-dated-transactions) for instructions.
->
-> Importing a file containing future-dated transactions may produce unexpected results.
+> Monize does not support importing future-dated transactions. Quicken's QIF export defaults to a far-future end date that includes scheduled and future transactions. **When exporting, always set the "to" date to today's date** to exclude them. See [Removing Future-Dated Transactions](#removing-future-dated-transactions) if you need to clean up a file that was already exported with future transactions.
 
 ---
 
@@ -69,10 +67,12 @@ Export one account at a time:
 
 1. In Quicken, select the account you want to export
 2. Go to **File > Export > QIF File**
-3. Choose the account and date range
+3. **Important:** Change the **"to"** date to **today's date**. Quicken defaults this to a far-future date (e.g., 31/12/2099), which will include scheduled and future-dated transactions that Monize cannot import.
 4. Select the transactions to include
 5. Save the `.qif` file with a descriptive name (e.g., `Chequing.qif`, `Visa.qif`)
 6. Repeat for each account
+
+![Quicken QIF Export dialog — change the highlighted "to" date to today's date](images/quicken-qif-export.png)
 
 > **Investment Accounts:** Unlike Microsoft Money, Quicken's QIF export for investment accounts includes both securities transactions and cash transactions in a single file. You do not need to export twice.
 
@@ -82,9 +82,11 @@ Export your entire Quicken data file at once:
 
 1. In Quicken, go to **File > Export > QIF File**
 2. Select **All Accounts** (or select multiple accounts)
-3. Choose the date range (select "All dates" for a complete migration)
+3. **Important:** Change the **"to"** date to **today's date**. Quicken defaults this to a far-future date (e.g., 31/12/2099), which will include scheduled and future-dated transactions that Monize cannot import. Set it to today's date to export only past and present transactions.
 4. Ensure categories and tags are included in the export
 5. Save the `.qif` file
+
+![Quicken QIF Export dialog — change the highlighted "to" date to today's date](images/quicken-qif-export.png)
 
 A full-file export produces a single QIF file that contains:
 
@@ -98,7 +100,7 @@ A full-file export produces a single QIF file that contains:
 | Method | Best For | Advantages | Disadvantages |
 |--------|----------|------------|---------------|
 | **Single-account** | Selective migration, importing specific accounts | Full control over what to import; can import in a specific order | Must handle transfer linking across separate imports |
-| **Full-file** | Complete migration from Quicken | One file, one import; transfers auto-linked; categories and tags included | All-or-nothing (though you can skip individual accounts during import) |
+| **Full-file** | Complete migration from Quicken | One file, one import; transfers auto-linked; categories and tags included | All-or-nothing |
 
 ---
 
@@ -106,11 +108,9 @@ A full-file export produces a single QIF file that contains:
 
 ### Removing Future-Dated Transactions
 
-Quicken QIF files may contain scheduled or future-dated transactions that Monize cannot process. You must remove these before importing.
+The easiest fix is to **re-export from Quicken** with the "to" date set to today. See [Full-File Export](#full-file-export-all-accounts) for details.
 
-#### How to Identify Future Transactions
-
-Open your `.qif` file in a text editor (Notepad, VS Code, etc.). Transactions look like this:
+If you prefer to fix an already-exported file, open it in a text editor (Notepad, VS Code, etc.) and delete any transactions with future dates. Each transaction looks like this:
 
 ```
 D3/14/2026
@@ -120,20 +120,7 @@ LFood:Groceries
 ^
 ```
 
-The `D` line contains the date. The `^` character marks the end of each transaction. Look for any transactions where the date is in the future.
-
-#### How to Remove Them
-
-1. Open the `.qif` file in a text editor
-2. Search for transactions with future dates (dates after today)
-3. Delete the entire transaction block -- from the `D` line through the `^` separator (inclusive)
-4. Save the file
-
-> **Tip:** If your Quicken export includes many future transactions, it may be easier to re-export from Quicken with a date range that ends on or before today's date.
-
-#### Alternative: Re-Export with Date Filter
-
-When exporting from Quicken, set the date range end date to today (or the last date you want to include). This avoids the need to manually edit the file.
+The `D` line is the date and `^` marks the end of the transaction. Delete the entire block (from `D` through `^`) for any transaction dated after today, then save the file.
 
 ---
 
