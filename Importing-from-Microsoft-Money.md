@@ -22,8 +22,9 @@ This is the complete guide to migrating your financial data from Microsoft Money
   - [Step 6: Review and Import](#step-6-review-and-import)
   - [Step 7: Import Complete](#step-7-import-complete)
 - [Part 5: Post-Import Steps](#part-5-post-import-steps)
-- [Part 6: Troubleshooting](#part-6-troubleshooting)
-- [Part 7: What Cannot Be Imported](#part-7-what-cannot-be-imported)
+- [Part 6: Starting Over](#part-6-starting-over)
+- [Part 7: Troubleshooting](#part-7-troubleshooting)
+- [Part 8: What Cannot Be Imported](#part-8-what-cannot-be-imported)
 
 ---
 
@@ -503,7 +504,23 @@ Navigate to the Dashboard and check the Net Worth chart. Monize automatically ca
 
 ---
 
-## Part 6: Troubleshooting
+## Part 6: Starting Over
+
+If your import did not go as expected and you want to start fresh, you can delete all your financial data without losing your user account or settings.
+
+1. Navigate to **Settings**
+2. Scroll to the **Danger Zone** section
+3. Click **"Delete Data..."**
+4. Check all four optional boxes (Accounts, Categories, Payees, Currency preferences) for a completely clean slate
+5. Enter your password to confirm
+
+This removes all transactions, accounts, categories, securities, budgets, and other financial data. Your user account, preferences, and security settings (2FA, trusted devices) are preserved. You can then re-import your QIF files.
+
+For more details, see [Settings and Security > Danger Zone](Settings-and-Security#danger-zone).
+
+---
+
+## Part 7: Troubleshooting
 
 ### Common Issues
 
@@ -581,7 +598,7 @@ Navigate to the Dashboard and check the Net Worth chart. Monize automatically ca
 
 ---
 
-## Part 7: What Cannot Be Imported
+## Part 8: What Cannot Be Imported
 
 The QIF format and Microsoft Money export have limitations. The following data must be recreated manually in Monize:
 

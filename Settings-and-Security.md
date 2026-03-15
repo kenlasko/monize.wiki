@@ -16,6 +16,9 @@ Monize provides comprehensive security features and configurable user preference
 - [Personal Access Tokens (PATs)](#personal-access-tokens-pats)
 - [Backend Connectivity](#backend-connectivity)
 - [Security Architecture](#security-architecture)
+- [Danger Zone](#danger-zone)
+  - [Delete Data](#delete-data)
+  - [Delete Account](#delete-account)
 - [Admin Features](#admin-features)
 
 ---
@@ -316,6 +319,65 @@ This disables two headers that require HTTPS to function correctly:
 It also disables the `Secure` flag on authentication cookies so they work over plain HTTP.
 
 > **Do not use in production with HTTPS.** Only set this when HTTPS is not available at the application level.
+
+---
+
+## Danger Zone
+
+The Danger Zone section at the bottom of **Settings** provides options to delete your financial data or your entire user account. These actions are irreversible.
+
+### Delete Data
+
+**Delete Data** removes your financial data while keeping your user account intact. This is particularly useful when migrating from [Quicken](Importing-from-Quicken) or [Microsoft Money](Importing-from-Microsoft-Money) -- if an import did not go as expected, you can wipe the data and start over without recreating your user account or reconfiguring your settings.
+
+Navigate to **Settings**, scroll to **Danger Zone**, and click **"Delete Data..."**.
+
+#### What Is Always Deleted
+
+The following data is always removed when you delete data:
+
+- All transactions and transaction splits
+- All scheduled/recurring transactions
+- All securities, security prices, holdings, and investment transactions
+- All budgets, budget periods, budget categories, and budget alerts
+- Monthly account balance summaries (net worth snapshots)
+- Custom reports
+- Tags
+- Import column mapping presets
+- AI insights and usage logs
+
+#### Optional Deletions
+
+You can optionally choose to also delete:
+
+| Option | What It Does |
+|--------|-------------|
+| **Accounts** | Deletes all financial accounts. If unchecked, accounts are kept but their balances are reset to the opening balance. |
+| **Categories** | Deletes all categories. References to categories on payees and accounts are cleared first. |
+| **Payees** | Deletes all payees and payee aliases. |
+| **Currency preferences** | Deletes saved exchange rate preferences. |
+
+> **Migration Tip:** If you are re-doing an import from Quicken or Microsoft Money, check all four optional boxes to get a completely clean slate. If you only want to re-import transactions but keep your account structure, leave "Accounts" unchecked -- account balances will be reset to their opening balance automatically.
+
+#### Confirmation
+
+- **Password users:** You must enter your password to confirm the deletion
+- **SSO (OIDC) users:** You must re-authenticate with your identity provider
+
+The operation runs inside a database transaction -- if an error occurs, no data is deleted.
+
+### Delete Account
+
+**Delete Account** permanently deletes your entire user account and all associated data. After deletion, you are logged out and redirected to the login page.
+
+Navigate to **Settings**, scroll to **Danger Zone**, and click **"Delete Account"**.
+
+To confirm:
+1. Type **DELETE** in the confirmation field
+2. Enter your password (or re-authenticate via SSO)
+3. Click **"Confirm Delete"**
+
+> **Note:** You cannot delete your account if you are the last admin user. Assign the admin role to another user first.
 
 ---
 

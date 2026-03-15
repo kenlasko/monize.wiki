@@ -12,6 +12,7 @@ Welcome to the Monize wiki -- your comprehensive guide to managing personal fina
 ### Getting Started
 - [Getting Started](Getting-Started) -- Installation, first-time setup, and initial configuration
 - [Importing Transactions](Importing-Transactions) -- Importing CSV and OFX/QFX files from your bank
+- [Importing from Quicken](Importing-from-Quicken) -- Complete migration guide from Quicken
 - [Importing from Microsoft Money](Importing-from-Microsoft-Money) -- Complete migration guide from Microsoft Money
 
 ### Core Features
@@ -49,7 +50,7 @@ Monize is a self-hosted, web-based personal finance management application. It p
 - **Comprehensive Reporting** -- 40+ built-in reports across 10 categories plus a custom report builder with charts
 - **Multi-Currency** -- Support for 8+ currencies with automatic exchange rate updates
 - **Tags** -- Flexible cross-category labels for transactions (e.g., "Vacation 2026", "Tax Deductible", "Reimbursable")
-- **Transaction Import** -- Import CSV, OFX/QFX, and QIF files (Microsoft Money and Quicken) with smart column auto-matching, saved presets, and automatic payee matching
+- **Transaction Import** -- Import CSV, OFX/QFX, and QIF files (Quicken and Microsoft Money) with smart column auto-matching, saved presets, automatic payee matching, and full-file multi-account QIF support
 - **AI Assistant** -- Ask questions about your finances in plain language and get spending insights
 - **MCP Integration** -- Connect Claude Desktop or other MCP clients directly to your financial data
 - **Debt Tracking** -- Debt payoff timeline projections, loan amortization schedules, and payment analysis for loans and mortgages
@@ -74,6 +75,7 @@ Monize is a self-hosted, web-based personal finance management application. It p
 |--------------|----------|
 | Set up Monize for the first time | [Getting Started](Getting-Started) |
 | Import transactions from my bank | [Importing Transactions](Importing-Transactions) |
+| Migrate from Quicken | [Importing from Quicken](Importing-from-Quicken) |
 | Migrate from Microsoft Money | [Importing from Microsoft Money](Importing-from-Microsoft-Money) |
 | Understand the dashboard | [Dashboard](Dashboard) |
 | Create and manage accounts | [Accounts](Accounts) |

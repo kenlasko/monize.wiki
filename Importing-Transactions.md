@@ -1,6 +1,6 @@
 # Importing Transactions
 
-This guide covers importing transactions from bank-exported CSV files, OFX/QFX files, and Quicken QIF files. For migrating from Microsoft Money using QIF files, see [Importing from Microsoft Money](Importing-from-Microsoft-Money).
+This guide covers importing transactions from bank-exported CSV files, OFX/QFX files, and Quicken QIF files. For complete migration guides, see [Importing from Quicken](Importing-from-Quicken) and [Importing from Microsoft Money](Importing-from-Microsoft-Money).
 
 ---
 
@@ -278,42 +278,20 @@ Monize recognizes the following OFX transaction types:
 
 ## Importing Quicken QIF Files
 
-Monize supports QIF files exported from Quicken (in addition to Microsoft Money). The import process is the same step-by-step wizard used for Microsoft Money QIF files.
+Monize supports QIF files exported from Quicken, including both individual account exports and Quicken's full-file export (which contains all accounts, categories, and tags in a single QIF file). Both formats are auto-detected.
 
-### Key Differences from Microsoft Money QIF
+> **Important: Future-Dated Transactions**
+>
+> Monize does not currently support importing future-dated transactions. If your Quicken QIF file contains scheduled or future transactions, you must remove them from the QIF file before importing. See the full guide for details.
 
-| Aspect | Microsoft Money | Quicken |
-|--------|----------------|---------|
-| **Category hierarchy** | Flat or `/`-separated | Colon-separated (e.g., `Food:Groceries`) |
-| **Date padding** | Standard | May pad single-digit days with spaces (e.g., `2/ 4/19`) |
-| **Format** | "Loose QIF" export option | Standard QIF export |
+Key Quicken QIF features supported:
+- **Colon-separated category hierarchy** (e.g., `Food:Groceries`) -- parent/child categories created automatically
+- **Full-file export** -- all accounts, category definitions (`!Type:Cat`), and tag definitions (`!Type:Tag`) in a single file
+- **Single-account export** -- one file per account, with bulk import support
+- **Date padding** -- Quicken's space-padded dates (e.g., `2/ 4/19`) handled automatically
+- **Tags** -- extracted from the `/` separator in category fields
 
-Both formats are handled automatically by the parser -- no manual configuration is needed.
-
-### Category Hierarchy Creation
-
-Quicken QIF files commonly use colon-separated category paths (e.g., `Fees & Charges:Bank Fee`, `Food:Groceries`). During import, Monize:
-
-1. Detects the parent-child relationship from the colon separator
-2. Creates the parent category if it does not exist
-3. Creates the child category under the correct parent
-4. Deduplicates parent categories across multiple children
-
-This means importing a Quicken file with categories like `Food:Groceries`, `Food:Restaurants`, and `Food:Coffee` will create one "Food" parent with three children.
-
-### Import Steps
-
-The Quicken QIF import follows the same wizard as Microsoft Money:
-
-1. **Upload** -- Select your `.qif` file(s)
-2. **Select Account** -- Choose the destination account
-3. **Map Categories** -- Map Quicken categories to Monize categories (with automatic hierarchy detection)
-4. **Map Securities** -- For investment files only
-5. **Map Transfer Accounts** -- Map transfer references to Monize accounts
-6. **Review and Import** -- Confirm and execute
-7. **Complete** -- View results
-
-For a detailed walkthrough of each step, see [Importing from Microsoft Money](Importing-from-Microsoft-Money).
+For the complete step-by-step guide including exporting from Quicken, import order, and troubleshooting, see **[Importing from Quicken](Importing-from-Quicken)**.
 
 ---
 
