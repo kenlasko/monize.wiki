@@ -154,6 +154,10 @@ Securities can be added:
 - During import (mapped or auto-created from QIF data)
 - Automatically when creating investment transactions
 
+### Exchange Priority
+
+When looking up securities, Monize searches Yahoo Finance and ranks results by exchange. If you primarily invest on non-US exchanges, you can set **Preferred Exchanges** in **Settings** to prioritize results from your exchanges. See [Settings > Preferred Exchanges](Settings-and-Security#preferred-exchanges) for details.
+
 ---
 
 ## Price Updates

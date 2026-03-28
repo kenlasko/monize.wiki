@@ -7,6 +7,7 @@ Monize provides comprehensive security features and configurable user preference
 ## Table of Contents
 
 - [User Settings](#user-settings)
+  - [Preferred Exchanges](#preferred-exchanges)
 - [Remember Me](#remember-me)
 - [Two-Factor Authentication (2FA)](#two-factor-authentication-2fa)
 - [Trusted Devices](#trusted-devices)
@@ -35,10 +36,37 @@ Navigate to **Settings** (gear icon in the top-right corner) to configure your p
 | Setting | Description |
 |---------|-------------|
 | **Home Currency** | Primary currency for reporting and dashboard totals |
+| **Preferred Exchanges** | Up to 3 stock exchanges in priority order for security lookups (see [below](#preferred-exchanges)) |
 | **Date Format** | How dates are displayed throughout the application |
 | **Number Format** | Decimal and thousands separator preferences |
 | **Theme** | Light or dark mode |
 | **Email Notifications** | Toggle email notifications for bills and reminders |
+
+### Preferred Exchanges
+
+When you look up a security by name or symbol, Yahoo Finance may return results from multiple exchanges around the world. The **Preferred Exchanges** setting lets you specify up to 3 exchanges in priority order so that results from your preferred exchanges are ranked first.
+
+For example, if you primarily invest on the London Stock Exchange and the Toronto Stock Exchange, setting your preferred exchanges to **LSE** and **TSX** ensures that when you search for a security, matches from those exchanges appear before results from NYSE or other exchanges.
+
+#### How It Works
+
+- Select up to 3 exchanges using the **Priority 1**, **Priority 2**, and **Priority 3** dropdowns
+- Priority 1 has the highest preference, followed by Priority 2 and Priority 3
+- Results from preferred exchanges are boosted above all other results
+- An exact symbol match on a preferred exchange always wins
+- If no preferred exchanges are set, Monize uses its default exchange ranking (major US exchanges first)
+
+#### Where It Applies
+
+Preferred exchanges are used whenever Monize looks up a security from Yahoo Finance:
+
+- **Securities page** -- When adding or editing a security and using the Lookup button
+- **Import wizard** -- When mapping securities during a QIF, OFX, or CSV import (both individual lookups and the "Lookup All" bulk operation)
+- **Security creation** -- When creating a new security from the import mapping screen
+
+#### Example
+
+Without preferred exchanges, searching for "Barclays" might return `BCS` (NYSE) as the top result. With **LSE** set as Priority 1, the search returns `BARC.L` (London Stock Exchange) instead.
 
 ---
 
