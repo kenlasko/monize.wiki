@@ -51,7 +51,9 @@ When you create an investment account, both components are created automatically
 
 ## Portfolio View
 
-The portfolio view shows all your investment holdings grouped by account.
+The portfolio view shows all your investment holdings grouped by account. You can filter the view to a specific account using the account selector at the top of the page.
+
+> **Tip:** You can navigate directly to the Investments page filtered by a specific account by clicking on a brokerage account from the [Accounts](Accounts) page or from a brokerage favourite on the [Dashboard](Dashboard).
 
 ![Portfolio Holdings](images/portfolio-holdings.png)
 <!-- Screenshot: The portfolio view showing holdings grouped by account with market values, gains, and percentages -->
@@ -153,6 +155,10 @@ Securities can be added:
 - Manually from the Securities page
 - During import (mapped or auto-created from QIF data)
 - Automatically when creating investment transactions
+
+### Deleting Securities
+
+Securities that are not used in any investment account can be deleted from the Securities page. Click the delete button next to a security to remove it. If the security is referenced by any holdings or investment transactions, it cannot be deleted until those references are removed.
 
 ### Exchange Priority
 

@@ -34,6 +34,7 @@ Welcome to the Monize wiki -- your comprehensive guide to managing personal fina
 
 ### Administration
 - [Settings and Security](Settings-and-Security) -- User preferences, two-factor authentication, and security
+- [Backup and Restore](Backup-and-Restore) -- Manual and automatic backups, restore, and retention policies
 
 ---
 
@@ -88,4 +89,6 @@ Monize is a self-hosted, web-based personal finance management application. It p
 | Ask AI about my finances | [AI](AI) |
 | Get spending insights | [AI](AI) |
 | Connect Claude Desktop to Monize | [AI](AI) |
+| Back up or restore my data | [Backup and Restore](Backup-and-Restore) |
+| Set up automatic backups | [Backup and Restore](Backup-and-Restore) |
 | Configure security settings | [Settings and Security](Settings-and-Security) |

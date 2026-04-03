@@ -8,6 +8,7 @@ Transactions are the core of your financial data in Monize. This page covers cre
 
 - [Overview](#overview)
 - [Creating a Transaction](#creating-a-transaction)
+  - [Date Field Keyboard Shortcuts](#date-field-keyboard-shortcuts)
 - [Transaction List](#transaction-list)
 - [Searching and Filtering](#searching-and-filtering)
 - [Split Transactions](#split-transactions)
@@ -16,6 +17,8 @@ Transactions are the core of your financial data in Monize. This page covers cre
 - [Bulk Update](#bulk-update)
 - [Bulk Delete](#bulk-delete)
 - [Transaction Status](#transaction-status)
+- [Copying Transactions](#copying-transactions)
+- [Undo and Redo](#undo-and-redo)
 
 ---
 
@@ -51,6 +54,24 @@ The Transactions page provides a comprehensive view of all your financial transa
 | **Reference** | No | Cheque number or reference code |
 | **Status** | No | Unreconciled, Cleared, or Reconciled |
 
+### Date Field Keyboard Shortcuts
+
+The date field supports keyboard shortcuts for quick date entry:
+
+| Key | Action |
+|-----|--------|
+| **T** | Jump to today |
+| **Y** | Jump to first day of the year |
+| **R** | Jump to last day of the year |
+| **M** | Jump to first day of the month |
+| **H** | Jump to last day of the month |
+| **+** or **=** | Next day |
+| **-** | Previous day |
+| **Page Up** | Next month |
+| **Page Down** | Previous month |
+
+> **Tip:** On desktop, hover over the info icon next to the date label to see these shortcuts.
+
 ### Quick Payee Creation
 
 If the payee does not exist, you can create a new one directly from the transaction form without leaving the page.
@@ -76,9 +97,9 @@ The transaction list displays your transactions in a table with the following co
 
 You can adjust the display density to fit more or fewer transactions on screen:
 
-- **Compact** -- Smaller rows, more transactions visible
-- **Normal** -- Default spacing
-- **Comfortable** -- Larger rows, easier to read
+- **Normal** -- Default spacing with generous padding
+- **Compact** -- Reduced padding, fits more transactions on screen
+- **Dense** -- Minimal padding for maximum data density
 
 ### Pagination
 
@@ -243,3 +264,35 @@ Each transaction has a reconciliation status:
 The status flow is typically: **Unreconciled** -> **Cleared** -> **Reconciled**
 
 You can change the status from the transaction list by clicking the status indicator, or during the account reconciliation process. See [Account Reconciliation](Accounts.md#account-reconciliation) for details.
+
+---
+
+## Copying Transactions
+
+The **Copy** dropdown on each transaction row provides two actions:
+
+### Duplicate
+
+Creates a copy of the transaction with the same account, payee, amount, category, tags, and memo. The duplicate opens in the transaction form so you can adjust any fields (such as the date) before saving.
+
+### Schedule as Recurring
+
+Converts a transaction into a recurring scheduled transaction. The scheduled transaction form opens pre-filled with the transaction's details. Set the frequency, start date, and other scheduling options, then click **Save**.
+
+The original transaction is not modified in either case. For more on scheduled transactions, see [Bills and Deposits](Bills-and-Deposits).
+
+---
+
+## Undo and Redo
+
+Monize tracks your recent actions and lets you undo and redo them using keyboard shortcuts:
+
+| Shortcut | Action |
+|----------|--------|
+| **Ctrl+Z** (or **Cmd+Z** on Mac) | Undo the last action |
+| **Ctrl+Shift+Z** (or **Cmd+Shift+Z** on Mac) | Redo the last undone action |
+| **Ctrl+Y** (or **Cmd+Y** on Mac) | Redo (alternative shortcut) |
+
+Undo and redo work across all data pages -- transactions, accounts, categories, payees, tags, securities, budgets, scheduled transactions, and custom reports. A toast notification confirms each undo or redo operation.
+
+> **Note:** These shortcuts are disabled when focus is inside a text input field, so they do not interfere with normal text editing.

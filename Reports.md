@@ -12,6 +12,7 @@ Monize includes 40+ built-in reports across 10 categories, plus a custom report 
 - [Custom Report Builder](#custom-report-builder)
 - [Chart Types](#chart-types)
 - [Report Filters](#report-filters)
+- [PDF Export](#pdf-export)
 - [Saving and Favouriting Reports](#saving-and-favouriting-reports)
 
 ---
@@ -224,6 +225,8 @@ Similar to a line chart but with the area below filled in. Effective for showing
 
 When viewing a report, you can click on any data point (a bar, pie segment, or table row) to navigate directly to the Transactions page with filters pre-applied. This allows you to drill down from a high-level summary to the individual transactions that make up that figure.
 
+On the **Income vs Expenses** report, clicking an income or expense bar filters by the corresponding **category type** (income categories or expense categories), so you see exactly the transactions that contributed to that bar.
+
 ### Date Range Selection
 
 Reports support flexible date ranges:
@@ -233,6 +236,18 @@ Reports support flexible date ranges:
 - **This Year** / **Last Year**
 - **Last 30 Days** / **Last 90 Days** / **Last 12 Months**
 - **Custom Range** -- Select specific start and end dates
+
+---
+
+## PDF Export
+
+Reports can be exported to PDF for sharing, printing, or archiving. Click the **Export PDF** button when viewing any report to generate a PDF that includes:
+
+- Summary cards with key metrics
+- Charts and visualizations
+- Data tables with the full report contents
+
+The exported PDF preserves the report's current filters and date range.
 
 ---
 

@@ -179,7 +179,7 @@ When you create an **Investment** type account, Monize automatically creates two
 
 These are linked internally. When you buy securities, the cash balance decreases. When you sell or receive dividends, the cash balance increases.
 
-The cash account is hidden from the main account list but is accessible through the investment interface. For more details, see [Investments](Investments).
+The cash account is hidden from the main account list but is accessible through the investment interface. Clicking on a brokerage account in the account list navigates to the [Investments](Investments) page filtered to that account's holdings. For more details, see [Investments](Investments).
 
 > **Important for Microsoft Money users:** In Microsoft Money, investment accounts contain both securities and cash in a single account. In Monize, these are split into two linked accounts. When importing, the QIF parser handles this automatically -- the "Investment" export maps to the brokerage account and the "Regular" export maps to the cash account.
 

@@ -14,6 +14,8 @@ The Bills & Deposits feature lets you schedule recurring transactions so you nev
 - [Overriding Individual Occurrences](#overriding-individual-occurrences)
 - [Cash Flow Forecast](#cash-flow-forecast)
 - [Loan Payment Scheduling](#loan-payment-scheduling)
+- [Schedule as Recurring](#schedule-as-recurring)
+- [Email Reminders](#email-reminders)
 
 ---
 
@@ -70,6 +72,7 @@ You can schedule recurring transfers between accounts (e.g., a monthly transfer 
 | **Daily** | Every day |
 | **Weekly** | Once per week on a specific day |
 | **Bi-Weekly** | Every two weeks |
+| **Every 4 Weeks** | Every four weeks (useful for pay cycles that do not align to calendar months) |
 | **Monthly** | Once per month on a specific date |
 | **Quarterly** | Every three months |
 | **Yearly** | Once per year |
@@ -166,3 +169,23 @@ For loan and mortgage accounts, scheduled transactions can be set up to track re
 This ensures each payment is recorded as a transfer to the loan account, properly reducing the outstanding balance.
 
 > **Note:** When importing from Microsoft Money, loan payment categories are automatically detected and mapped to the corresponding loan accounts. See [Importing from Microsoft Money](Importing-from-Microsoft-Money) for details.
+
+---
+
+## Schedule as Recurring
+
+You can create a scheduled transaction from any existing transaction without re-entering its details.
+
+1. On the [Transactions](Transactions) page, find the transaction you want to schedule
+2. Click the **Copy** dropdown on the transaction row and select **Schedule as Recurring**
+3. The scheduled transaction form opens pre-filled with the transaction's account, payee, amount, category, and tags
+4. Set the frequency, start date, and other scheduling options
+5. Click **Save**
+
+The original transaction is not modified -- a new scheduled transaction is created based on its details.
+
+---
+
+## Email Reminders
+
+When email notifications are enabled in [Settings](Settings-and-Security#user-settings), Monize sends reminder emails before scheduled transactions come due. Reminder emails are colour-coded to help you quickly distinguish between expenses and income at a glance.

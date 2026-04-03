@@ -17,6 +17,7 @@ Monize provides comprehensive security features and configurable user preference
 - [Personal Access Tokens (PATs)](#personal-access-tokens-pats)
 - [Backend Connectivity](#backend-connectivity)
 - [Security Architecture](#security-architecture)
+- [Backup and Restore](#backup-and-restore)
 - [Danger Zone](#danger-zone)
   - [Delete Data](#delete-data)
   - [Delete Account](#delete-account)
@@ -26,10 +27,10 @@ Monize provides comprehensive security features and configurable user preference
 
 ## User Settings
 
-Navigate to **Settings** (gear icon in the top-right corner) to configure your preferences.
+Navigate to **Settings** (gear icon in the top-right corner) to configure your preferences. The Settings page uses a sidebar navigation on desktop (or tabs on mobile) to organize sections, making it easy to jump directly to the area you need.
 
 ![Settings Page](images/settings-overview.png)
-<!-- Screenshot: The settings page showing display preferences, home currency, and security options -->
+<!-- Screenshot: The settings page showing sidebar navigation, display preferences, home currency, and security options -->
 
 ### Display Preferences
 
@@ -39,6 +40,9 @@ Navigate to **Settings** (gear icon in the top-right corner) to configure your p
 | **Preferred Exchanges** | Up to 3 stock exchanges in priority order for security lookups (see [below](#preferred-exchanges)) |
 | **Date Format** | How dates are displayed throughout the application |
 | **Number Format** | Decimal and thousands separator preferences |
+| **Timezone** | Preferred timezone used for backups |
+| **Week Starts On** | First day of the week for calendars and weekly views (Sunday or Monday) |
+| **Show Create Date** | Display the created date field on transaction forms |
 | **Theme** | Light or dark mode |
 | **Email Notifications** | Toggle email notifications for bills and reminders |
 
@@ -347,6 +351,12 @@ This disables two headers that require HTTPS to function correctly:
 It also disables the `Secure` flag on authentication cookies so they work over plain HTTP.
 
 > **Do not use in production with HTTPS.** Only set this when HTTPS is not available at the application level.
+
+---
+
+## Backup and Restore
+
+Monize includes a full backup and restore system with manual exports, scheduled automatic backups, and a three-tier retention policy. For complete documentation, see the dedicated [Backup and Restore](Backup-and-Restore) page.
 
 ---
 

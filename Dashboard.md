@@ -37,6 +37,18 @@ The top section of the dashboard displays your favourite accounts as summary car
 
 To mark an account as a favourite, go to **Accounts** and toggle the star icon on any account.
 
+### Reordering Favourites
+
+You can reorder your favourite account cards to arrange them in the order you prefer:
+
+1. On the Dashboard, click the **Reorder** button next to the favourite accounts section
+2. Drag and drop the account cards into your preferred order
+3. The new order is saved automatically
+
+### Brokerage Accounts
+
+When a brokerage (investment) account is marked as a favourite, the dashboard card displays the account's **market value** rather than the cash balance. Clicking a brokerage favourite navigates to the Investments page filtered to that account.
+
 ![Favourite Accounts](images/dashboard-favourite-accounts.png)
 <!-- Screenshot: The favourite accounts cards at the top of the dashboard showing account names and balances -->
 
@@ -114,11 +126,13 @@ A pie chart breaks down your spending over the last 30 days by category. This pr
 
 ## Income vs Expenses Bar Chart
 
-This bar chart compares your monthly income and expenses over the last 12 months. Each month shows:
+This bar chart compares your income and expenses over the last 5 weeks. Each week shows:
 
 - A **green bar** for total income
 - A **red bar** for total expenses
-- The visual difference helps you see months where you spent more than you earned
+- The visual difference helps you see weeks where you spent more than you earned
+
+Income and expenses are classified by **category type** (income category vs expense category), not by the sign of the amount. Clicking on an income or expense bar navigates to the Transactions page filtered to the corresponding category type for that period.
 
 ![Income vs Expenses Chart](images/dashboard-income-expenses-bar.png)
 <!-- Screenshot: Bar chart with green (income) and red (expense) bars side by side for each month -->

@@ -83,7 +83,7 @@ You can configure multiple providers and assign priority levels. Monize will fal
 |----------|---------------|-------------|
 | **Anthropic** | claude-sonnet-4-20250514 | Claude models via the Anthropic API |
 | **OpenAI** | gpt-4o | GPT models via the OpenAI API |
-| **Ollama** | (user-configured) | Local, self-hosted models -- your data never leaves your machine |
+| **Ollama** | (user-configured) | Local, self-hosted models -- your data never leaves your machine. Supports private and local network URLs (e.g., `http://localhost:11434` or `http://192.168.1.100:11434`) |
 | **OpenAI-Compatible** | (user-configured) | Any API that follows the OpenAI format (Groq, Together, LM Studio, etc.) |
 
 For OpenAI-compatible providers, you can set a custom **Base URL** to point at your preferred endpoint.
