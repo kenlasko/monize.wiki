@@ -1,5 +1,5 @@
 # AI
-
+> [!CAUTION] 
 > **Beta:** All AI features in Monize are currently in beta. They are actively being developed and may change, behave unexpectedly, or produce inaccurate results. Please review AI-generated answers and insights critically before acting on them.
 
 Monize includes an AI assistant that can answer natural language questions about your finances, generate insights about your spending habits, and integrate with external AI clients via the Model Context Protocol (MCP). You bring your own API key -- Monize supports Anthropic Claude, OpenAI, Ollama (local), and any OpenAI-compatible provider.
