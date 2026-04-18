@@ -228,7 +228,8 @@ To remove the installed PWA:
 Once you have Monize installed and your first account created, here are recommended next steps:
 
 1. **Migrating from Microsoft Money?** Follow the detailed [Importing from Microsoft Money](Importing-from-Microsoft-Money) guide
-2. **Set up your categories** -- Customize the default categories in [Categories and Payees](Categories-and-Payees)
-3. **Add your accounts** -- Create all your financial accounts in [Accounts](Accounts)
-4. **Schedule recurring transactions** -- Set up your bills and regular deposits in [Bills and Deposits](Bills-and-Deposits)
-5. **Explore reports** -- Check out the [Reports](Reports) section to see what insights are available
+2. **Migrating from Quicken?** Follow the detailed [Importing from Quicken](Importing-from-Quicken) guide
+3. **Set up your categories** -- Customize the default categories in [Categories and Payees](Categories-and-Payees)
+4. **Add your accounts** -- Create all your financial accounts in [Accounts](Accounts)
+5. **Schedule recurring transactions** -- Set up your bills and regular deposits in [Bills and Deposits](Bills-and-Deposits)
+6. **Explore reports** -- Check out the [Reports](Reports) section to see what insights are available
