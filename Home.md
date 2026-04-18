@@ -57,7 +57,7 @@ Monize is a self-hosted, web-based personal finance management application. It p
 - **Debt Tracking** -- Debt payoff timeline projections, loan amortization schedules, and payment analysis for loans and mortgages
 - **Security** -- Two-factor authentication with backup codes, "Remember Me" extended sessions, password breach checking, account lockout, refresh token rotation, rate limiting, and comprehensive security headers
 - **Self-Hosted** -- Your financial data stays on your own server
-- **Progressive Web App** -- Installable on mobile devices for native app-like experience
+- **Progressive Web App** -- Installable on desktop and mobile for a native app-like experience with its own window, home screen icon, and cached app shell. See [Installing as a Progressive Web App](Getting-Started#installing-as-a-progressive-web-app)
 
 ### Technology Stack
 
