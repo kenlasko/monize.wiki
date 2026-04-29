@@ -9,6 +9,7 @@ Transactions are the core of your financial data in Monize. This page covers cre
 - [Overview](#overview)
 - [Creating a Transaction](#creating-a-transaction)
   - [Date Field Keyboard Shortcuts](#date-field-keyboard-shortcuts)
+  - [Quick Fill from Recent Transactions](#quick-fill-from-recent-transactions)
 - [Transaction List](#transaction-list)
 - [Searching and Filtering](#searching-and-filtering)
 - [Split Transactions](#split-transactions)
@@ -75,6 +76,34 @@ The date field supports keyboard shortcuts for quick date entry:
 ### Quick Payee Creation
 
 If the payee does not exist, you can create a new one directly from the transaction form without leaving the page.
+
+### Quick Fill from Recent Transactions
+
+The transaction form includes a **history button** (clock icon) next to the Payee field. Clicking it opens a popover listing recent transactions, and selecting one quick-fills the form with the payee, category, amount, memo, and tags from that transaction. You can then adjust any field before saving.
+
+The history button appears on the **new transaction** form only -- it is hidden when editing an existing transaction. It is also available in [split mode](#split-transactions): selecting a recent split entry copies its payee and rebuilds the split rows from the source transaction.
+
+#### Two Modes
+
+The popover behaves differently depending on whether a payee is selected:
+
+| Context | What the popover shows |
+|---------|------------------------|
+| **No payee selected** | A globally deduped list of your recent transactions, with one row per unique payee/category combination. Useful when you have not decided what you are entering yet. |
+| **Payee selected (or typed)** | The most recent transactions for that specific payee, in raw chronological order with no dedup. Useful for repeating a familiar purchase exactly. |
+
+For payee-scoped results, free-text payee names are matched exactly. If you have not selected an existing payee from the dropdown but have typed a name that matches a previous free-text entry, the popover scopes to that name.
+
+#### What Is Included
+
+- **Splits are included.** A split parent appears as a single row labelled "Split: Category A, Category B" (truncated with a count if more than two categories). Selecting it rebuilds the full split breakdown in the form.
+- **Transfers are excluded.** Transfers between accounts are managed through their own form mode and do not appear in the quick-fill list.
+
+#### Configuring the Limit
+
+The number of entries shown in the popover is configurable from **3** to **20** (default **5**). Adjust it under **Settings -> Display Preferences -> Recent transactions in quick-fill**. See [Settings and Security](Settings-and-Security#display-preferences) for details.
+
+> **Tip:** When you are creating a transaction for a payee you visit often, type or pick the payee first, then open the history -- you will see only that payee's prior entries in date order, which is faster than scrolling the global list.
 
 ---
 

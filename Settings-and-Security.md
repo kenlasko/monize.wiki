@@ -45,6 +45,7 @@ Navigate to **Settings** (gear icon in the top-right corner) to configure your p
 | **Show Create Date** | Display the created date field on transaction forms |
 | **Theme** | Light or dark mode |
 | **Email Notifications** | Toggle email notifications for bills and reminders |
+| **Recent transactions in quick-fill** | Number of entries shown in the history button popover next to the Payee field on transaction forms (3, 5, 10, 15, or 20; default 5). See [Quick Fill from Recent Transactions](Transactions#quick-fill-from-recent-transactions). |
 
 ### Preferred Exchanges
 
