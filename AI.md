@@ -23,7 +23,9 @@ Monize includes an AI assistant that can answer natural language questions about
   - [Dismissing Insights](#dismissing-insights)
 - [MCP Server](#mcp-server)
   - [What is MCP?](#what-is-mcp)
-  - [Setting Up MCP Access](#setting-up-mcp-access)
+  - [Choosing an Authentication Method](#choosing-an-authentication-method)
+  - [Option 1: OAuth (Claude Desktop "Add Connector")](#option-1-oauth-claude-desktop-add-connector)
+  - [Option 2: Personal Access Token + Local Bridge](#option-2-personal-access-token--local-bridge)
   - [Available MCP Tools](#available-mcp-tools)
   - [MCP Resources](#mcp-resources)
   - [MCP Prompts](#mcp-prompts)
@@ -178,16 +180,104 @@ Click the dismiss button on any insight card to remove it. Dismissed insights wi
 
 The Model Context Protocol (MCP) allows external AI clients -- such as Claude Desktop -- to connect to Monize and access your financial data directly. This means you can ask Claude Desktop questions about your finances without opening Monize in a browser.
 
-### Setting Up MCP Access
+### Choosing an Authentication Method
 
-1. Navigate to **Settings > AI**
-2. Scroll to the **MCP / Personal Access Tokens** section
-3. Click **Generate Token**
-4. Give the token a name and select scopes (read, write, reports)
-5. Copy the token -- it will only be shown once
-6. Configure your MCP client (e.g., Claude Desktop) with the Monize MCP server URL and the token
+Monize supports two ways to authenticate an MCP client. Pick based on whether your Monize instance is reachable from the public internet.
+
+| Method | Best for | Requires public HTTPS URL? | Setup effort |
+|--------|----------|----------------------------|--------------|
+| **OAuth ("Add Connector")** | Public deployments | **Yes** | Click-through |
+| **Personal Access Token + local bridge** | Self-hosted / LAN-only / VPN-only | No | Manual config file |
+
+> [!IMPORTANT]
+> Claude Desktop's built-in **Add Connector** flow only works when your Monize instance is exposed on the public internet behind HTTPS. The connector handshake requires Claude Desktop to reach your Monize URL directly, and self-signed certificates or non-routable hostnames (e.g., `http://localhost:3001`, `http://192.168.x.x`, or `*.local` mDNS names) are rejected. If your instance is private, use the [Personal Access Token + Local Bridge](#option-2-personal-access-token--local-bridge) method instead.
+
+### Option 1: OAuth (Claude Desktop "Add Connector")
+
+This is the easiest method when your Monize instance is publicly reachable. Tokens are issued through a browser-based consent flow and managed automatically by Claude Desktop -- you never copy or paste a token, and revocation is per-app rather than per-token.
+
+**What you'll need:**
+
+- Monize running behind a public HTTPS URL (e.g., `https://monize.example.com`).
+- The `PUBLIC_APP_URL` environment variable on the backend set to that same URL. The OAuth issuer, MCP resource URL, and consent redirects are all derived from `PUBLIC_APP_URL`, so it must match exactly what Claude Desktop will see in the browser.
+- Claude Desktop signed in to your Monize account in a browser tab on the same machine. The consent flow piggybacks on your existing web session.
+
+**Steps:**
+
+1. In Claude Desktop, open **Settings > Connectors**.
+2. Click **Add custom connector** (or **Add Connector**).
+3. Enter your Monize URL: `https://monize.example.com` (no trailing path -- the connector resolves the MCP and OAuth metadata endpoints automatically via `/.well-known/oauth-protected-resource` and `/.well-known/oauth-authorization-server`).
+4. Claude Desktop opens your browser to Monize's consent screen.
+5. Review the requested scopes (`monize:read`, `monize:write`) and click **Allow**.
+6. The browser redirects back to Claude Desktop, which stores the access + refresh tokens internally.
+
+After consent, Claude Desktop automatically refreshes tokens (default access-token lifetime is 1 hour, refresh-token lifetime is 14 days). You can revoke access from either side:
+
+- **From Claude Desktop:** remove the connector in **Settings > Connectors**.
+- **From Monize:** an admin can deactivate the user account or trigger a password reset -- both flows now revoke every active OIDC token, refresh token, and authorization grant for that user immediately. Individual users can also use the **Settings > AI > MCP / Connected Apps** page (when available) to revoke per-client.
+
+**Security notes:**
+
+- All grants are PKCE-protected (S256). The OAuth flow rejects the legacy implicit and password grant types entirely.
+- Tokens are audience-bound to your Monize MCP URL. A token issued for `https://monize.example.com/api/v1/mcp` cannot be replayed against a different Monize instance.
+- Deactivating a user in **Settings > Admin > Users** immediately invalidates every existing OAuth access token, refresh token, and grant for that user, in addition to refresh tokens and PATs.
+
+### Option 2: Personal Access Token + Local Bridge
+
+Use this method when your Monize instance is private (LAN-only, behind a VPN, accessed via Tailscale/Cloudflare Tunnel, etc.) and Claude Desktop's connector flow can't reach it.
+
+This method works because Claude Desktop spawns a local subprocess (the "bridge") on your machine, and that subprocess connects to your private Monize URL using whatever network access your machine has. Nothing has to be publicly exposed.
+
+**Step 1: Generate a Personal Access Token**
+
+1. In Monize, navigate to **Settings > AI**.
+2. Scroll to the **MCP / Personal Access Tokens** section.
+3. Click **Generate Token**.
+4. Give the token a name (e.g., `Claude Desktop`) and select scopes (`read`, `write`).
+5. Copy the token -- it begins with `pat_` and is shown only once.
 
 Tokens are stored as SHA-256 hashes in the database. You can revoke a token at any time from the settings page.
+
+**Step 2: Configure Claude Desktop**
+
+Edit your `claude_desktop_config.json` file. The location depends on your operating system:
+
+| OS | Path |
+|----|------|
+| macOS | `~/Library/Application Support/Claude/claude_desktop_config.json` |
+| Windows | `%APPDATA%\Claude\claude_desktop_config.json` |
+| Linux | `~/.config/Claude/claude_desktop_config.json` |
+
+Add the following entry under `mcpServers`. The `mcp-remote` package (from `@modelcontextprotocol`) acts as a stdio-to-HTTP bridge, accepting your PAT as an `Authorization: Bearer` header:
+
+```json
+{
+  "mcpServers": {
+    "monize": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://monize.lan/api/v1/mcp",
+        "--header",
+        "Authorization: Bearer pat_your_token_here"
+      ]
+    }
+  }
+}
+```
+
+Replace `https://monize.lan/api/v1/mcp` with your Monize URL (LAN, VPN, tunnel -- whatever your machine can reach) and `pat_your_token_here` with the token you generated.
+
+**Step 3: Restart Claude Desktop**
+
+Fully quit and relaunch Claude Desktop. The Monize tools should appear in the tool picker once the bridge connects.
+
+**Notes for self-hosted users:**
+
+- If you use a self-signed TLS certificate, you may need to add `NODE_EXTRA_CA_CERTS` to the entry's `env` block pointing at your CA bundle.
+- PATs do not auto-rotate. Set a reasonable expiry when you generate the token, or rotate manually on a schedule.
+- You can revoke a PAT instantly from **Settings > AI** without restarting Claude Desktop -- the next request from the bridge fails authentication and Claude Desktop surfaces the error.
 
 ### Available MCP Tools
 
