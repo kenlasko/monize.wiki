@@ -8,35 +8,37 @@ Monize includes an AI assistant that can answer natural language questions about
 
 ## Table of Contents
 
-- [Overview](#overview)
-- [Setting Up AI](#setting-up-ai)
-  - [Central AI Provider](#central-ai-provider)
-  - [Adding a Provider](#adding-a-provider)
-  - [Supported Providers](#supported-providers)
-  - [Testing Your Connection](#testing-your-connection)
-- [AI Assistant](#ai-assistant)
-  - [Asking Questions](#asking-questions)
-  - [Suggested Queries](#suggested-queries)
-  - [Charts and Visualizations](#charts-and-visualizations)
-- [Financial Insights](#financial-insights)
-  - [Insight Types](#insight-types)
-  - [Dismissing Insights](#dismissing-insights)
-- [MCP Server](#mcp-server)
-  - [What is MCP?](#what-is-mcp)
-  - [Choosing an Authentication Method](#choosing-an-authentication-method)
-  - [Option 1: OAuth (Claude Desktop "Add Connector")](#option-1-oauth-claude-desktop-add-connector)
-  - [Option 2: Personal Access Token + Local Bridge](#option-2-personal-access-token--local-bridge)
-  - [Available MCP Tools](#available-mcp-tools)
-  - [MCP Resources](#mcp-resources)
-  - [MCP Prompts](#mcp-prompts)
-- [Usage Tracking](#usage-tracking)
-- [Privacy and Security](#privacy-and-security)
+- [AI](#ai)
+  - [Table of Contents](#table-of-contents)
+  - [Overview](#overview)
+  - [Setting Up AI](#setting-up-ai)
+    - [Central AI Provider](#central-ai-provider)
+    - [Adding a Provider](#adding-a-provider)
+    - [Supported Providers](#supported-providers)
+    - [Testing Your Connection](#testing-your-connection)
+  - [AI Assistant](#ai-assistant)
+    - [Asking Questions](#asking-questions)
+    - [Suggested Queries](#suggested-queries)
+    - [Charts and Visualizations](#charts-and-visualizations)
+  - [Financial Insights](#financial-insights)
+    - [Insight Types](#insight-types)
+    - [Dismissing Insights](#dismissing-insights)
+  - [MCP Server](#mcp-server)
+    - [What is MCP?](#what-is-mcp)
+    - [Choosing an Authentication Method](#choosing-an-authentication-method)
+    - [Option 1: OAuth (Claude Desktop "Add Connector")](#option-1-oauth-claude-desktop-add-connector)
+    - [Option 2: Personal Access Token + Local Bridge](#option-2-personal-access-token--local-bridge)
+    - [Available MCP Tools](#available-mcp-tools)
+    - [MCP Resources](#mcp-resources)
+    - [MCP Prompts](#mcp-prompts)
+  - [Usage Tracking](#usage-tracking)
+  - [Privacy and Security](#privacy-and-security)
 
 ---
 
 ## Overview
 
-Navigate to **AI** from the top navigation bar to access the AI assistant. The AI features require at least one configured provider -- either a central provider set up by the administrator or a personal provider you configure yourself.
+Navigate to **AI - AI Assistant** from the top navigation bar to access the AI assistant. The AI features require at least one configured provider -- either a central provider set up by the administrator or a personal provider you configure yourself.
 
 ![AI Assistant Page](images/ai-assistant.png)
 <!-- Screenshot: The AI assistant page showing the chat interface with suggested queries -->
