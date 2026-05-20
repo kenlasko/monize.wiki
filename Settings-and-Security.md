@@ -17,6 +17,7 @@ Monize provides comprehensive security features and configurable user preference
 - [Personal Access Tokens (PATs)](#personal-access-tokens-pats)
 - [Backend Connectivity](#backend-connectivity)
 - [Security Architecture](#security-architecture)
+- [Shared Access (Delegated Users)](#shared-access-delegated-users)
 - [Backup and Restore](#backup-and-restore)
 - [Danger Zone](#danger-zone)
   - [Delete Data](#delete-data)
@@ -352,6 +353,16 @@ This disables two headers that require HTTPS to function correctly:
 It also disables the `Secure` flag on authentication cookies so they work over plain HTTP.
 
 > **Do not use in production with HTTPS.** Only set this when HTTPS is not available at the application level.
+
+---
+
+## Shared Access (Delegated Users)
+
+Monize lets you grant another person scoped access to your accounts without sharing your password. Delegates have their own login and see only the accounts, sections, and shared data you have explicitly granted. While viewing your data, a delegate sees an always-visible "Viewing: [Your Name]" banner with a context switcher.
+
+Navigate to **Settings > Shared Access** to invite a delegate, configure per-account and section permissions, reset a delegate's password, or remove access.
+
+For complete documentation -- including the invitation flow, permission tabs, the delegate's view, and how Shared Access interacts with two-factor authentication -- see the dedicated [Shared Access](Shared-Access) page.
 
 ---
 
