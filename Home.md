@@ -35,7 +35,8 @@ Welcome to the Monize wiki -- your comprehensive guide to managing personal fina
 ### Administration
 - [Settings and Security](Settings-and-Security) -- User preferences, two-factor authentication, and security
 - [Shared Access](Shared-Access) -- Grant scoped access to your accounts to family members, accountants, or bookkeepers
-- [Backup and Restore](Backup-and-Restore) -- Manual and automatic backups, restore, and retention policies
+- [Emergency Access](Emergency-Access) -- Designate trusted contacts who can take over your account if you become incapacitated
+- [Backup and Restore](Backup-and-Restore) -- Manual and automatic backups, encryption, restore, and retention policies
 
 ---
 
@@ -57,6 +58,8 @@ Monize is a self-hosted, web-based personal finance management application. It p
 - **MCP Integration** _(Beta)_ -- Connect Claude Desktop or other MCP clients directly to your financial data
 - **Debt Tracking** -- Debt payoff timeline projections, loan amortization schedules, and payment analysis for loans and mortgages
 - **Security** -- Two-factor authentication with backup codes, "Remember Me" extended sessions, password breach checking, account lockout, refresh token rotation, rate limiting, and comprehensive security headers
+- **Emergency Access** -- Designate trusted contacts who automatically receive a magic link to take over your account if you go inactive for an extended period
+- **Encrypted Backups** -- Optionally wrap manual and scheduled backups in an AES-256-GCM envelope keyed by your password, safe for off-site or cloud storage
 - **Self-Hosted** -- Your financial data stays on your own server
 - **Progressive Web App** -- Installable on desktop and mobile for a native app-like experience with its own window, home screen icon, and cached app shell. See [Installing as a Progressive Web App](Getting-Started#installing-as-a-progressive-web-app)
 
@@ -92,5 +95,7 @@ Monize is a self-hosted, web-based personal finance management application. It p
 | Connect Claude Desktop to Monize _(Beta)_ | [AI](AI) |
 | Back up or restore my data | [Backup and Restore](Backup-and-Restore) |
 | Set up automatic backups | [Backup and Restore](Backup-and-Restore) |
+| Encrypt my backups before syncing to cloud storage | [Backup and Restore](Backup-and-Restore#encrypted-backups) |
 | Configure security settings | [Settings and Security](Settings-and-Security) |
 | Share my accounts with a spouse, accountant, or family member | [Shared Access](Shared-Access) |
+| Designate a trusted contact to take over my account in an emergency | [Emergency Access](Emergency-Access) |

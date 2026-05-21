@@ -18,6 +18,7 @@ Monize provides comprehensive security features and configurable user preference
 - [Backend Connectivity](#backend-connectivity)
 - [Security Architecture](#security-architecture)
 - [Shared Access (Delegated Users)](#shared-access-delegated-users)
+- [Emergency Access](#emergency-access)
 - [Backup and Restore](#backup-and-restore)
 - [Danger Zone](#danger-zone)
   - [Delete Data](#delete-data)
@@ -366,9 +367,19 @@ For complete documentation -- including the invitation flow, permission tabs, th
 
 ---
 
+## Emergency Access
+
+Emergency Access is a "dead-man's switch" that automatically grants designated trusted contacts the ability to take over your account if you do not sign in for an extended period (default: 14 days). It is intended for incapacitation or worst-case scenarios where a partner, family member, or executor needs access to your financial records on your behalf. You receive daily reminder emails before access is granted, and contacts receive single-use magic links by email when the grant fires.
+
+Navigate to **Settings > Emergency Access** to enable the feature, add contacts, set the inactivity thresholds, and write an optional encrypted message that contacts will see when they claim access.
+
+For complete documentation -- including how grants work, the claim flow for contacts, the encrypted message and step-up authentication, and how to clear an accidental grant -- see the dedicated [Emergency Access](Emergency-Access) page.
+
+---
+
 ## Backup and Restore
 
-Monize includes a full backup and restore system with manual exports, scheduled automatic backups, and a three-tier retention policy. For complete documentation, see the dedicated [Backup and Restore](Backup-and-Restore) page.
+Monize includes a full backup and restore system with manual exports, scheduled automatic backups, optional password-based encryption (AES-256-GCM), and a three-tier retention policy. For complete documentation, see the dedicated [Backup and Restore](Backup-and-Restore) page.
 
 ---
 
