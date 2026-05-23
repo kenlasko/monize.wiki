@@ -29,8 +29,8 @@ Welcome to the Monize wiki -- your comprehensive guide to managing personal fina
 - [Reports](Reports) -- Built-in and custom financial reports
 - [Currency Management](Currency-Management) -- Multi-currency support and exchange rates
 
-### AI (Beta)
-- [AI](AI) -- AI assistant, financial insights, and MCP integration _(Beta)_
+### AI
+- [AI](AI) -- AI assistant, financial insights, and MCP integration
 
 ### Administration
 - [Settings and Security](Settings-and-Security) -- User preferences, two-factor authentication, and security
@@ -54,8 +54,8 @@ Monize is a self-hosted, web-based personal finance management application. It p
 - **Multi-Currency** -- Support for 8+ currencies with automatic exchange rate updates
 - **Tags** -- Flexible cross-category labels for transactions (e.g., "Vacation 2026", "Tax Deductible", "Reimbursable")
 - **Transaction Import** -- Import CSV, OFX/QFX, and QIF files (Quicken and Microsoft Money) with smart column auto-matching, saved presets, automatic payee matching, and full-file multi-account QIF support
-- **AI Assistant** _(Beta)_ -- Ask questions about your finances in plain language and get spending insights
-- **MCP Integration** _(Beta)_ -- Connect Claude Desktop or other MCP clients directly to your financial data
+- **AI Assistant** -- Ask questions about your finances in plain language and get spending insights
+- **MCP Integration** -- Connect Claude Desktop or other MCP clients directly to your financial data
 - **Debt Tracking** -- Debt payoff timeline projections, loan amortization schedules, and payment analysis for loans and mortgages
 - **Security** -- Two-factor authentication with backup codes, "Remember Me" extended sessions, password breach checking, account lockout, refresh token rotation, rate limiting, and comprehensive security headers
 - **Emergency Access** -- Designate trusted contacts who automatically receive a magic link to take over your account if you go inactive for an extended period
@@ -90,9 +90,9 @@ Monize is a self-hosted, web-based personal finance management application. It p
 | Label transactions with tags | [Tags](Tags) |
 | Run financial reports | [Reports](Reports) |
 | View debt payoff projections | [Reports](Reports) |
-| Ask AI about my finances _(Beta)_ | [AI](AI) |
-| Get spending insights _(Beta)_ | [AI](AI) |
-| Connect Claude Desktop to Monize _(Beta)_ | [AI](AI) |
+| Ask AI about my finances | [AI](AI) |
+| Get spending insights | [AI](AI) |
+| Connect Claude Desktop to Monize | [AI](AI) |
 | Back up or restore my data | [Backup and Restore](Backup-and-Restore) |
 | Set up automatic backups | [Backup and Restore](Backup-and-Restore) |
 | Encrypt my backups before syncing to cloud storage | [Backup and Restore](Backup-and-Restore#encrypted-backups) |

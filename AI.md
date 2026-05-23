@@ -133,8 +133,6 @@ When the assistant returns data that lends itself to visualization, an inline ch
 
 ## Financial Insights
 
-> **Beta feature.** Insight detection is still being tuned. Expect occasional false positives and missed patterns, and treat insights as prompts for review rather than authoritative findings.
-
 Monize's AI automatically analyzes your financial data daily and generates actionable insights. Insights appear on the AI page and highlight patterns, anomalies, and opportunities you might otherwise miss.
 
 ### Insight Types
@@ -160,8 +158,6 @@ Click the dismiss button on any insight card to remove it. Dismissed insights wi
 ---
 
 ## MCP Server
-
-> **Beta feature.** The MCP integration is experimental. The tool set, resource shapes, and authentication flow may change between releases.
 
 ### What is MCP?
 
