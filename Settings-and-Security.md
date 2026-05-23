@@ -24,6 +24,7 @@ Monize provides comprehensive security features and configurable user preference
   - [Delete Data](#delete-data)
   - [Delete Account](#delete-account)
 - [Admin Features](#admin-features)
+  - [Adding Users](#adding-users)
 
 ---
 
@@ -456,8 +457,46 @@ Navigate to **Admin > User Management** to manage application users.
 Admin capabilities:
 
 - View all registered users
+- Add new user accounts
 - Change user roles (user/admin)
 - Disable or enable user accounts
 - Reset user passwords
+
+### Adding Users
+
+Admins can create new user accounts directly from the User Management page. Click the **"Add User"** button to open the creation form.
+
+![Add User Modal](images/admin-add-user.png)
+<!-- Screenshot: The Add User modal showing email, name, role, and credential method fields -->
+
+#### Required Fields
+
+| Field | Description |
+|-------|-------------|
+| **Email** | The new user's email address (must be unique) |
+
+#### Optional Fields
+
+| Field | Description |
+|-------|-------------|
+| **First name** | The user's first name |
+| **Last name** | The user's last name |
+| **Role** | **User** (default) or **Admin** |
+
+#### Credential Methods
+
+Choose one of three methods for setting the new user's initial credentials:
+
+| Method | Description |
+|--------|-------------|
+| **Send an email invite** | Sends the user an invite link to set their own password. The link expires after 24 hours and can only be used once. Requires SMTP to be configured. |
+| **Set a password now** | You provide a password at creation time. The password must be at least 12 characters and include an uppercase letter, a lowercase letter, a number, and a special character. |
+| **Generate a temporary password** | A temporary password is generated and displayed to you once after creation. Share it with the user out-of-band (e.g., in person or via a secure message). The user will be required to change it on first login. |
+
+> **Note:** The email invite option is only available when SMTP is configured on the server. If SMTP is not configured, it will be greyed out and the default will be "Set a password now".
+
+#### Upgrading Delegate-Only Users
+
+If a user already exists as a [delegate](Shared-Access) (someone who was granted shared access but never created a full account), creating an account with the same email address will upgrade them to a full user while preserving all existing delegations.
 
 > **Note:** The admin section only appears in the navigation if your user account has the admin role.
