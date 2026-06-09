@@ -52,6 +52,7 @@ Monize is a self-hosted, web-based personal finance management application. It p
 - **Smart Budgets** -- Auto-generated budgets from spending history with velocity tracking and proactive alerts
 - **Comprehensive Reporting** -- 40+ built-in reports across 10 categories plus a custom report builder with charts
 - **Multi-Currency** -- Support for 8+ currencies with automatic exchange rate updates
+- **Multiple Languages** -- Display the interface in your preferred language with locale-aware date, number, and currency formatting and right-to-left layout support. See [Language](Settings-and-Security#language)
 - **Tags** -- Flexible cross-category labels for transactions (e.g., "Vacation 2026", "Tax Deductible", "Reimbursable")
 - **Transaction Import** -- Import CSV, OFX/QFX, and QIF files (Quicken and Microsoft Money) with smart column auto-matching, saved presets, automatic payee matching, and full-file multi-account QIF support
 - **AI Assistant** -- Ask questions about your finances in plain language and get spending insights

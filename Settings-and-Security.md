@@ -7,6 +7,7 @@ Monize provides comprehensive security features and configurable user preference
 ## Table of Contents
 
 - [User Settings](#user-settings)
+  - [Language](#language)
   - [Preferred Exchanges](#preferred-exchanges)
 - [Remember Me](#remember-me)
 - [Two-Factor Authentication (2FA)](#two-factor-authentication-2fa)
@@ -39,6 +40,7 @@ Navigate to **Settings** (gear icon in the top-right corner) to configure your p
 
 | Setting | Description |
 |---------|-------------|
+| **Language** | The display language for the Monize interface (see [Language](#language)) |
 | **Home Currency** | Primary currency for reporting and dashboard totals |
 | **Preferred Exchanges** | Up to 3 stock exchanges in priority order for security lookups (see [below](#preferred-exchanges)) |
 | **Date Format** | How dates are displayed throughout the application |
@@ -49,6 +51,23 @@ Navigate to **Settings** (gear icon in the top-right corner) to configure your p
 | **Theme** | Light or dark mode |
 | **Email Notifications** | Toggle email notifications for bills and reminders |
 | **Recent transactions in quick-fill** | Number of entries shown in the history button popover next to the Payee field on transaction forms (3, 5, 10, 15, or 20; default 5). See [Quick Fill from Recent Transactions](Transactions#quick-fill-from-recent-transactions). |
+
+### Language
+
+Monize is built for multiple languages. Choose your preferred display language from the **Language** picker in Display Preferences, and the interface -- menus, labels, buttons, messages, and email notifications -- is shown in that language.
+
+#### How It Works
+
+- **Pick once, applied everywhere** -- Your language is saved to your account preferences, so it follows you across devices and browser sessions when you sign in.
+- **Automatic detection** -- Before you set a preference, Monize detects a suitable language from your browser's settings. If your browser's language is not available, it falls back to the default language.
+- **Locale-aware formatting** -- Your language drives how dates, numbers, currency amounts, and percentages are formatted throughout the app, so they read naturally for your region. (Date and number formats can also be overridden independently -- see **Date Format** and **Number Format** above.)
+- **Right-to-left support** -- The layout adapts automatically for right-to-left languages.
+- **Email notifications** -- Reminder and notification emails are sent in your chosen language.
+
+#### Notes
+
+- AI assistant responses follow the wording of your question rather than your interface language setting.
+- The set of available languages grows over time. Whichever languages are installed appear in the **Language** picker; if a particular language is not yet listed, the interface falls back to the default language.
 
 ### Preferred Exchanges
 

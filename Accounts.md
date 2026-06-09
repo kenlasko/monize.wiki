@@ -8,6 +8,7 @@ Monize supports a wide variety of account types to represent your complete finan
 
 - [Account Types](#account-types)
 - [Creating an Account](#creating-an-account)
+- [Financial Institutions](#financial-institutions)
 - [Account List](#account-list)
 - [Editing and Closing Accounts](#editing-and-closing-accounts)
 - [Account Reconciliation](#account-reconciliation)
@@ -69,6 +70,8 @@ Monize supports 10 account types:
 |-------|-------------|
 | **Opening Balance** | The starting balance (defaults to 0) |
 | **Opening Date** | The date of the opening balance |
+| **Institution** | The financial institution that holds the account (see [Financial Institutions](#financial-institutions)). Optional for most account types, but **required** for loans and mortgages |
+| **Account Number** | The institution's account number for your reference |
 | **Credit Limit** | For credit cards only |
 | **Interest Rate** | For savings, loans, and mortgages |
 | **Notes** | Any additional notes about the account |
@@ -76,6 +79,26 @@ Monize supports 10 account types:
 4. Click **Save** to create the account
 
 > **Tip:** When importing from Microsoft Money, you do not need to create accounts manually if you plan to create them during the import process. However, creating accounts first gives you more control over the exact names, types, and opening balances.
+
+---
+
+## Financial Institutions
+
+Each account can record the **financial institution** that holds it -- the bank, brokerage, credit union, or lender behind the account. This is a free-text field on the account form, so you can enter the institution's name exactly as you want it to appear (for example, the name of your bank or your loan provider).
+
+### Why Set an Institution
+
+- **Identify accounts at a glance** -- When you have several accounts of the same type, the institution name makes it clear which is which.
+- **Group related accounts** -- Knowing the institution behind each account helps you see your overall exposure to any one bank or lender.
+- **Required for debt accounts** -- The institution is **mandatory** for loan and mortgage accounts, since it identifies your lender. For all other account types it is optional.
+
+### Setting or Changing an Institution
+
+1. Open the account form when [creating](#creating-an-account) a new account, or click the edit button on an existing account.
+2. Enter the institution name in the **Institution** field (up to 100 characters).
+3. Click **Save**.
+
+You can change an account's institution at any time by editing the account. The field is purely descriptive -- Monize does not connect to the institution, fetch logos, or detect the institution automatically; it is the name you type for your own reference.
 
 ---
 
