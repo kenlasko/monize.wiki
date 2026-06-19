@@ -27,6 +27,13 @@ Monize includes an AI assistant that can answer natural language questions about
     - [Available MCP Tools](#available-mcp-tools)
     - [MCP Resources](#mcp-resources)
     - [MCP Prompts](#mcp-prompts)
+  - [MCP Relay](#mcp-relay)
+    - [What is MCP Relay?](#what-is-mcp-relay)
+    - [How It Works](#how-it-works)
+    - [Connecting Your Assistant](#connecting-your-assistant)
+    - [Using the Chat](#using-the-chat)
+    - [Connection Indicator](#connection-indicator)
+    - [Limitations](#limitations)
   - [Usage Tracking](#usage-tracking)
   - [Privacy and Security](#privacy-and-security)
 
@@ -301,13 +308,108 @@ Pre-built prompt templates are available for common analysis tasks:
 
 ---
 
+## MCP Relay
+
+### What is MCP Relay?
+
+MCP Relay -- "bring your own assistant" -- lets the in-app AI chat run on **your own MCP agent and subscription** instead of a server-side API key. The [MCP Server](#mcp-server) lets an external client *pull* your Monize data; the relay flips that direction: the Monize web chat *pushes* each prompt out to your agent (Claude CLI, Codex, or any MCP client), the agent answers it using the Monize tools, and the answer streams back into the browser chat.
+
+Use it when:
+
+- You already pay for a Claude or Codex subscription and don't want to also configure a metered API key in **Settings > AI**.
+- No central AI provider is configured and you'd rather not paste an API key into the server at all.
+- You want the answer computed on your own machine with your own model choice.
+
+> [!NOTE]
+> In relay mode **no LLM API key lives on the server**. Monize only routes the prompt text and your agent's answer; your subscription does the thinking. The agent reaches your data through the same authenticated MCP tools as any other MCP client.
+
+### How It Works
+
+The relay is a broker between two long-lived connections -- the browser waiting for an answer and your agent waiting for work:
+
+1. You type a prompt in the Monize web chat. The browser opens a streaming request and the prompt is queued for your user.
+2. Your agent, sitting in a poll loop, calls the `get_next_prompt` tool. It claims the queued prompt (with prior conversation history for context).
+3. The agent does the work using the normal Monize MCP tools (`get_net_worth`, `search_transactions`, etc.), calling `report_progress` with short status lines as it goes.
+4. Live tool activity and progress narration stream back into the web chat -- the same "Looking up ..." chips and running text the native AI Assistant shows.
+5. The agent calls `post_response` with the final answer, which is delivered to the waiting browser and persisted as the assistant's chat message.
+6. The agent loops back to `get_next_prompt` and waits for the next one.
+
+Three relay control tools drive this loop:
+
+| Tool | Direction | Purpose |
+|------|-----------|---------|
+| `get_next_prompt` | Monize -> agent | Long-poll for the next chat prompt. Returns `{ hasPrompt: false }` if none arrives in the poll window -- call it again immediately to keep listening. |
+| `report_progress` | agent -> Monize | Stream a one-line status update shown live in the chat while you work. Optional but recommended. |
+| `post_response` | agent -> Monize | Deliver the final answer for a claimed prompt back to the browser. |
+
+
+**Timeouts:** the browser waits up to **5 minutes** for an answer. Each `get_next_prompt` long-poll parks for ~25 seconds, then returns empty so the agent polls again. If your agent isn't connected and listening when you send a prompt, the chat reports that your assistant did not respond.
+
+### Connecting Your Assistant
+
+The exact commands (with your instance URL pre-filled) appear in the chat's **How to connect** panel and in the MCP Relay provider modal under **Settings > AI**.
+
+**Step 1 -- Create an access token.** In **Settings > AI > API access**, generate a Personal Access Token (starts with `pat_`, shown once). The relay authenticates with the same PAT as any MCP client.
+
+**Step 2 -- Connect the agent.**
+
+With Claude CLI:
+
+```bash
+claude mcp add --transport http monize https://monize.example.com/api/v1/mcp --header "Authorization: Bearer <your-token>"
+```
+
+Restart Claude with auto-approval so it doesn't prompt for every Monize tool call:
+
+```bash
+claude --allowedTools "mcp__monize__*"
+```
+
+Or with Codex -- add this to `~/.codex/config.toml`, set `MONIZE_TOKEN` to your token, then run `codex`:
+
+```toml
+[mcp_servers.monize]
+url = "https://monize.example.com/api/v1/mcp"
+bearer_token_env_var = "MONIZE_TOKEN"
+default_tools_approval_mode = "auto"
+```
+
+Replace `https://monize.example.com/api/v1/mcp` with your own instance URL.
+
+**Step 3 -- Start the agent loop.** Give the agent this instruction so it listens for prompts from Monize:
+```
+Loop forever: call `get_next_prompt`; if `hasPrompt` is false, call it again; otherwise handle the request with the Monize tools and call `post_response` with the answer; then repeat.
+```
+  Once the loop is running, the chat's connection indicator turns to **listening** and anything you type in the web chat is answered by your agent.
+
+### Using the Chat
+
+Once connected, use the AI chat exactly as you would with a server-side provider -- ask questions in natural language, get charts and visualizations, and approve any writes via the in-chat confirmation card. The difference is purely behind the scenes: your subscription answers, and progress narration reflects your agent's real tool calls.
+
+### Connection Indicator
+
+The chat shows a tunnel status so you know whether your agent is reachable:
+
+| State | Meaning |
+|-------|---------|
+| **Assistant offline** | No agent has polled recently. Start your agent loop. |
+| **Assistant listening** | An agent is connected and idle, ready for prompts (blinking green). |
+| **Assistant working** | Your agent is currently handling a prompt. |
+
+If you send a prompt while offline, it queues briefly and then times out with a message to make sure your MCP agent is connected and listening.
+
+### Limitations
+
+- **Your agent must be running.** The relay only works while your agent's poll loop is active. Close the terminal and the chat goes offline.
+- **Single backend instance.** Relay state is held in memory per backend process. A multi-replica deployment needs a shared backplane (e.g. Redis) before the relay works across replicas.
+- **One agent per user.** Prompts are queued FIFO per user and handed to whichever agent polls first.
+- **5-minute answer budget.** Long, multi-tool agent runs must finish within the browser wait window or the prompt times out.
+
+---
+
 ## Usage Tracking
 
-Monize tracks AI token usage so you can monitor costs. Navigate to **Settings > AI** and check the **Usage** section to see:
-
-- Total tokens used (input and output) per provider
-- Request counts by feature type (query, insight)
-- Token usage over time
+Since this method of invoking AI generally uses a fixed-cost monthly subscription, token costs aren't exposed and aren't available.
 
 ---
 
