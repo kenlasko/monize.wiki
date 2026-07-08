@@ -8,8 +8,10 @@ Monize supports a wide variety of account types to represent your complete finan
 
 - [Account Types](#account-types)
 - [Creating an Account](#creating-an-account)
+- [Loan and Mortgage Setup](#loan-and-mortgage-setup)
 - [Financial Institutions](#financial-institutions)
 - [Account List](#account-list)
+- [Loan and Mortgage Detail Page](#loan-and-mortgage-detail-page)
 - [Editing and Closing Accounts](#editing-and-closing-accounts)
 - [Account Reconciliation](#account-reconciliation)
 - [Favourite Accounts](#favourite-accounts)
@@ -39,7 +41,7 @@ Monize supports 10 account types:
 
 **Credit Card** accounts include a credit limit field. The available credit is calculated as `credit limit - current balance`.
 
-**Loan and Mortgage** accounts support interest rate tracking. Mortgage accounts include Canadian-specific settings for amortization.
+**Loan, Mortgage, and Line of Credit** accounts are debt accounts. They support interest rate tracking and a dedicated payment setup, and clicking them opens a per-account [detail page](#loan-and-mortgage-detail-page) rather than the transaction register. Loans and mortgages show an amortization schedule and payoff projection; lines of credit show a revolving-balance view. Mortgage accounts add Canadian-specific amortization settings. See [Loan and Mortgage Setup](#loan-and-mortgage-setup).
 
 **Investment** accounts are always created as a linked pair -- a brokerage account (for holding securities) and a cash account (for the cash balance within the brokerage). See [Investment Account Pairs](#investment-account-pairs) for details.
 
@@ -80,6 +82,54 @@ Monize supports 10 account types:
 
 > **Tip:** When importing from Microsoft Money, you do not need to create accounts manually if you plan to create them during the import process. However, creating accounts first gives you more control over the exact names, types, and opening balances.
 
+> **Note:** When you choose a **Loan** or **Mortgage** account type, the form reveals extra payment fields. See [Loan and Mortgage Setup](#loan-and-mortgage-setup) below.
+
+---
+
+## Loan and Mortgage Setup
+
+Selecting the **Loan** or **Mortgage** account type on the [account form](#creating-an-account) reveals a dedicated payment setup panel so Monize can track your amortization, split each payment into principal and interest, and project your payoff.
+
+### Loan Payment Setup
+
+For a **Loan** (or line of credit), the following fields become available in addition to the standard fields:
+
+| Field | Description |
+|-------|-------------|
+| **Payment Amount** | The regular payment made against the loan |
+| **Payment Frequency** | Weekly, bi-weekly, monthly, quarterly, or yearly |
+| **First Payment Date** | The date the first scheduled payment is due |
+| **Payment-From Account** | The account the payment is drawn from (e.g. your chequing account) |
+| **Interest Category** | The expense category the interest portion of each payment is booked to |
+
+As you fill in the loan amount, interest rate, payment, frequency, and first payment date, a live **amortization preview** appears showing the principal and interest portions of the first payment, the total number of payments, and the estimated payoff date.
+
+### Mortgage Setup
+
+**Mortgage** accounts offer everything a loan does, plus mortgage-specific settings:
+
+| Field | Description |
+|-------|-------------|
+| **Canadian mortgage** | Toggle for Canadian semi-annual interest compounding |
+| **Variable rate** | Toggle to mark the mortgage as variable-rate |
+| **Term Length** | The mortgage term, entered as years plus months |
+| **Amortization Period** | The full amortization, entered as years plus months |
+| **Payment Frequency** | Monthly, semi-monthly, bi-weekly, accelerated bi-weekly, weekly, or accelerated weekly |
+| **First Payment Date**, **Payment-From Account**, **Interest Category** | Same as for loans |
+
+The mortgage amortization preview shows the calculated payment amount, the **effective annual rate**, the first payment's principal and interest split, the total number of payments, total interest, and the estimated payoff date.
+
+### Guided Payment Setup
+
+If you have already imported transaction history for a loan or mortgage, Monize can set up the payment for you. The **guided payment setup** analyses your existing transactions and detects:
+
+- The **payment cadence** (frequency) and regular payment amount
+- The **principal / interest split** from your most recent payment
+- Any recurring **extra principal** payments
+- An estimated interest rate, interest category, and source account
+
+Each detected value is presented with a confidence indicator (High, Medium, or Low) for you to review, adjust, and confirm before the payment schedule is created. You can also opt to auto-post future payments.
+
 ---
 
 ## Financial Institutions
@@ -115,7 +165,9 @@ Each account entry shows:
 - **Account type** indicator
 - **Current balance** in the account's currency
 - **Currency code** (if different from your home currency)
-- **Actions** -- Edit, close, or delete
+- **Actions** -- View transactions, Loan Details, Edit, Reconcile, Close (or Reopen), and Delete
+
+The available actions depend on the account: **Loan Details** appears only for loan, mortgage, and line-of-credit accounts and opens the account's [detail page](#loan-and-mortgage-detail-page). **Delete** is only available for accounts with no transactions (see [Deleting Accounts](#deleting-accounts)), and closed accounts show **Reopen** in place of **Close**.
 
 ### Summary Card
 
@@ -127,9 +179,49 @@ At the top of the accounts page, a summary card shows:
 
 ### Filtering
 
-You can toggle between:
-- **Active accounts** -- Currently in use
-- **All accounts** -- Including closed/archived accounts
+The filter bar above the list lets you narrow down which accounts are shown:
+
+- **Status** -- A segmented control to switch between **All**, **Active** (currently in use), and **Closed** (closed/archived) accounts.
+- **Account type** -- A dropdown to show only selected account types (e.g. only chequing and savings). It lists just the types you actually have; leaving it empty shows all types.
+- **Search** -- A text box that filters accounts by name as you type. Click the **X** inside the box to clear the search.
+
+A counter beside the filters shows how many accounts match, in the form **"X of Y accounts"**. When the filters match nothing, a **Clear Filters** action resets the status, type, and search filters at once.
+
+> **Note:** Your filter, sort, and density choices are remembered between visits.
+
+---
+
+## Loan and Mortgage Detail Page
+
+Loan, mortgage, and line-of-credit accounts open a per-account **detail page** at `/accounts/[id]` instead of the transaction register. You reach it by clicking a debt account in the list, or via the **Loan Details** [row action](#account-list). A **View Transactions** button on the page takes you to the underlying register.
+
+![Loan Detail Page](images/loan-detail-page.png)
+<!-- Screenshot: The loan detail page showing summary cards and the amortization schedule -->
+
+### Summary Cards
+
+For loans and mortgages, the top of the page shows a row of summary cards:
+
+| Card | Meaning |
+|------|---------|
+| **Current Balance** | The amount still owed |
+| **Original Amount** | The opening balance (or the amount derived from history) |
+| **Interest Rate** | The annual rate; Canadian fixed mortgages also show the effective rate |
+| **Payment** | The regular payment amount and its frequency |
+| **Estimated Payoff Date** | When the loan is projected to be fully repaid |
+| **Estimated Remaining Interest** | The interest still to be paid over the remaining schedule |
+
+Below the cards, the page also includes tools such as an overpayment simulator and the full amortization schedule.
+
+### Line of Credit
+
+Because a line of credit revolves rather than amortizing to a fixed payoff, its detail page shows a **revolving-balance view** instead of an amortization schedule:
+
+- **Current Balance** -- The amount currently drawn
+- **Credit Limit** and **Available Credit** -- Shown when a credit limit is set
+- **Utilization %** -- The portion of the limit in use, colour-coded to flag high utilization
+- **Peak Balance** -- The highest balance reached (shown when no limit is set)
+- **Balance History** -- A chart of the balance over time, counting both draws and repayments
 
 ---
 

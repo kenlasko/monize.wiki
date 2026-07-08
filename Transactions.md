@@ -153,7 +153,12 @@ The filter panel provides powerful options for finding specific transactions.
 | **Payees** | Filter by one or more payees |
 | **Tags** | Filter by one or more [tags](Tags) |
 | **Date Range** | Set start and end dates |
-| **Search** | Free-text search across payee, memo, and reference fields |
+| **Amount Range** | Set a minimum and/or maximum amount (min/max) |
+| **Status** | Filter by one or more reconciliation statuses (Unreconciled, Cleared, Reconciled, Void) |
+| **Time Period** | Quick presets that set the date range for you: Today, Yesterday, This Week, Last Week, Month to Date, Last Month, Year to Date, Last Year, or Custom |
+| **Search** | Free-text search across payee, memo, reference, and category and tag names. If what you type parses as an amount in your number format (respecting your decimal and grouping separators) it also matches transactions with that exact amount, and if it parses as a date in your date format (ISO `YYYY-MM-DD` is always accepted) it matches transactions on that exact date |
+
+> **Note:** When the filter panel is collapsed, each active filter appears as a removable chip -- click the **x** on a chip to clear just that filter. If any of your accounts are marked as favourites, a **Favourites** row of quick-select buttons appears above the panel so you can limit the list to a favourite account in one tap.
 
 ### Filter Persistence
 
@@ -187,12 +192,14 @@ Transfers move money between your accounts (e.g., from chequing to savings).
 ### Creating a Transfer
 
 1. In the transaction form, select the **source account**
-2. Instead of choosing a category, select **Transfer to account**
-3. Choose the **destination account**
-4. Enter the amount
+2. Choose the **Transfer to account** (the destination)
+3. Enter the amount
+4. Optionally choose a **category** (see the note below)
 5. Click **Save**
 
 Monize creates two linked transactions -- one in each account. The source account shows a withdrawal and the destination shows a deposit.
+
+> **Note:** A transfer is never counted as income or an expense. Assigning it a category is optional and does not change that -- but a categorised transfer does appear in the monthly category breakdown, which is handy for tracking things like recurring investment contributions.
 
 ### Cross-Currency Transfers
 

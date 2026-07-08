@@ -62,11 +62,11 @@ Monize is built for multiple languages. Choose your preferred display language f
 - **Automatic detection** -- Before you set a preference, Monize detects a suitable language from your browser's settings. If your browser's language is not available, it falls back to the default language.
 - **Locale-aware formatting** -- Your language drives how dates, numbers, currency amounts, and percentages are formatted throughout the app, so they read naturally for your region. (Date and number formats can also be overridden independently -- see **Date Format** and **Number Format** above.)
 - **Right-to-left support** -- The layout adapts automatically for right-to-left languages.
-- **Email notifications** -- Reminder and notification emails are sent in your chosen language.
+- **Email notifications** -- All transactional emails -- password reset, email verification, delegation invites, admin notifications, and bill reminders -- are sent in the recipient's stored language.
 
 #### Notes
 
-- AI assistant responses follow the wording of your question rather than your interface language setting.
+- AI assistant responses, insights, and forecasts are written in your chosen language; data values (account/category/payee names, currencies, numbers) are left as-is.
 - The set of available languages grows over time. Whichever languages are installed appear in the **Language** picker; if a particular language is not yet listed, the interface falls back to the default language.
 
 ### Preferred Exchanges

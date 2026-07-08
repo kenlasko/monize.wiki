@@ -9,13 +9,17 @@ Categories and payees are the organizational backbone of your financial data. Ca
 - [Categories](#categories)
   - [Category Hierarchy](#category-hierarchy)
   - [Managing Categories](#managing-categories)
+  - [Viewing a Category's Transactions](#viewing-a-categorys-transactions)
   - [Income vs Expense Categories](#income-vs-expense-categories)
+  - [Categories on Transfers](#categories-on-transfers)
   - [System Categories](#system-categories)
 - [Payees](#payees)
   - [Managing Payees](#managing-payees)
+  - [Viewing a Payee's Transactions](#viewing-a-payees-transactions)
   - [Default Categories](#default-categories)
   - [Payee Aliases](#payee-aliases)
   - [Merging Payees](#merging-payees)
+  - [Auto-Merge Payees](#auto-merge-payees)
   - [Deactivating Unused Payees](#deactivating-unused-payees)
   - [Auto-Assign Default Categories](#auto-assign-default-categories)
   - [Payee Auto-Complete](#payee-auto-complete)
@@ -74,6 +78,10 @@ Click the edit button next to any category to modify its name, parent, type, or 
 
 Categories can only be deleted if no transactions reference them. If transactions use the category, you must reassign them first or choose to merge the category into another one.
 
+### Viewing a Category's Transactions
+
+Each category row has a **View transactions** action. Clicking it opens the Transactions page pre-filtered to that category, so you can review every transaction assigned to it without setting up the filter by hand.
+
 ### Income vs Expense Categories
 
 Each category is marked as either **Income** or **Expense**:
@@ -82,6 +90,10 @@ Each category is marked as either **Income** or **Expense**:
 - **Expense categories** -- Groceries, rent, utilities, entertainment, etc.
 
 This classification determines how transactions are counted in reports (income vs. expenses charts).
+
+### Categories on Transfers
+
+Transfers move money between your own accounts, so they are never counted as income or expense. You can still optionally assign a category to a transfer. When you do, the transfer appears under that category in the monthly category breakdown, giving you visibility into where transferred money goes, while remaining excluded from income and expense totals.
 
 ### System Categories
 
@@ -125,6 +137,10 @@ Click the edit button next to any payee to modify its name, default category, or
 #### Deleting a Payee
 
 Payees can be deleted. Transactions that referenced the deleted payee will have their payee field cleared.
+
+### Viewing a Payee's Transactions
+
+Each payee row has a **View transactions** action. Clicking it opens the Transactions page pre-filtered to that payee, so you can quickly see every transaction with that payee without building the filter yourself.
 
 ### Default Categories
 
@@ -203,6 +219,39 @@ If you have duplicate payees (e.g., "Amazon" and "Amazon.com"), you can merge th
 
 > **Example:** You have "Tim Hortons" (50 transactions) and "TIM HORTONS #1234" (3 transactions). Merge "TIM HORTONS #1234" into "Tim Hortons" with "Add as alias" checked. Result: "Tim Hortons" now has 53 transactions and an alias `TIM HORTONS #1234` that will catch future imports with that name.
 
+### Auto-Merge Payees
+
+While [Merging Payees](#merging-payees) handles duplicates one at a time, **Auto-Merge** is a bulk tool that scans your entire payee list and groups together near-duplicate name variants (for example "Amazon", "Amazon.com", and "AMAZON MKTPLACE") so you can consolidate them all in a single pass.
+
+#### Running the Scan
+
+1. Click the **"Auto-Merge Payees"** button on the Payees page
+2. Configure how the scan finds groups:
+
+| Setting | Description |
+|---------|-------------|
+| **Minimum group size** | The smallest number of payees a group must contain to be suggested |
+| **Similarity threshold** | How closely names must resemble each other to be grouped (higher = stricter matching) |
+| **Minimum keyword length** | The shortest word length considered a meaningful keyword when comparing names, so short filler tokens are ignored |
+| **Include inactive** | When on, deactivated payees are included in the scan; otherwise only active payees are considered |
+
+3. Click **"Preview"** to see the suggested groups
+
+> **Tip:** Auto-Merge makes sweeping changes across many payees at once. Back up your data before applying, so you can roll back if a group merges more than you intended.
+
+#### Reviewing and Applying Groups
+
+Groups start de-selected, so you opt in to each merge deliberately. For every group you want to apply:
+
+- Toggle the group on to include it
+- Choose which payee to **keep** (the canonical payee); the rest become **aliases** on it
+- Optionally deselect individual members you do not want merged into the group
+- Edit the canonical name and alias if you wish
+- Pick a **default category** for the resulting payee
+- Optionally enable **back-fill** to apply that default category onto the group's existing uncategorized transactions
+
+When you apply, each selected group is merged into its chosen payee, the other members are added as aliases, and the default category (and optional back-fill) is applied. Groups are merged independently, so if one group fails (for example an alias name is already in use) the rest still succeed, and you are told exactly what conflicted.
+
 ### Deactivating Unused Payees
 
 Over time, you may accumulate payees that are no longer relevant. Rather than deleting them (which clears the payee from historical transactions), you can deactivate them. Deactivated payees are hidden from dropdowns but remain on existing transactions.
@@ -238,7 +287,8 @@ Monize can analyze your transaction history to suggest default categories for pa
 3. Click **"Preview Suggestions"** to see candidates
 4. Each suggestion shows the payee name, suggested category, and match percentage (colour-coded: green for 90%+, blue for 75%+, yellow for below 75%)
 5. Select the suggestions you want to apply
-6. Click **"Apply"** to set the default categories
+6. Optionally enable **back-fill** to also apply the chosen category onto the selected payees' existing uncategorized transactions (the toggle shows how many transactions would be updated); without it, the category only affects new transactions going forward
+7. Click **"Apply"** to set the default categories
 
 ### Payee Auto-Complete
 

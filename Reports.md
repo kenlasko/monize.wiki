@@ -94,12 +94,25 @@ The Reports page also supports three display density modes (Normal, Compact, Den
 |--------|-------------|
 | **Debt Payoff Timeline** | Visualize your debt reduction progress with projections for payoff dates. Shows balance over time with historical payments and projected payoff, payment breakdowns (principal vs interest), and summary metrics including estimated payoff date. Supports multiple payment frequencies and Canadian mortgage calculations. |
 | **Loan Amortization Schedule** | Detailed payment schedules for mortgages and loans with principal vs interest breakdown for each payment period |
+| **Credit Utilization** | See how much of your available credit you are using across credit cards and lines of credit. |
+| **Loan Overpayment Simulator** | Pick a loan and model extra payments to see how much sooner it would be paid off and how much interest you would save. Includes an account selector across all your debt accounts and mirrors the loan detail page's simulator (rendering the revolving view for a line of credit). |
 
 > **Note:** These reports are available for Loan, Mortgage, and Line of Credit account types.
 
+#### Loan Detail Page Tools
+
+Beyond the reports above, each loan, mortgage, and line of credit has a dedicated **account detail page** with interactive planning tools. (The Loan Overpayment Simulator report embeds these same tools with an account selector.)
+
+| Tool | What it does |
+|------|--------------|
+| **Overpayment Simulator** | Model extra payments and see how much sooner the loan would be paid off and how much interest you would save. Supports a recurring extra payment (with optional start and end dates) plus up to 50 one-off lump sums, and surfaces a detected-extra-principal hint from your payment history that you can apply with one click. A payoff timeline chart compares the baseline projection against your overpayment scenario. Simulations never change your scheduled payments. |
+| **Saved Scenarios** | Save and name overpayment scenarios per loan so you can revisit and compare different payoff plans over time. Scenarios can be loaded, renamed, and deleted. |
+| **Impact of Overpayments Made** | A past-impact section showing how the payments you have already made compare to the original contractual schedule -- extra principal already paid, time already saved, and interest already saved. |
+| **Rate History** | Track interest-rate changes over the life of the loan. Add, edit, and delete rate changes with an effective date; when a rate changes you can keep the current payment (shifting the payoff timeline), set a new payment amount, or recalculate the payment to stay on schedule. A **Detect** button infers past rate changes from your payment history, and entries are tagged with **Inferred** or **Initial** badges. |
+
 ### Investment Reports
 
-Monize includes 13 investment reports for comprehensive portfolio analysis. These reports are available when you have at least one investment account.
+Monize includes 12 investment reports for comprehensive portfolio analysis. These reports are available when you have at least one investment account.
 
 | Report | Description |
 |--------|-------------|
@@ -107,13 +120,14 @@ Monize includes 13 investment reports for comprehensive portfolio analysis. Thes
 | **Dividend & Interest Income** | Track passive income from dividends, interest, and other investment returns with monthly breakdowns by security |
 | **Sector Weightings** | Analyze portfolio sector exposure from individual stocks and ETFs, with drill-down showing direct stock vs ETF exposure per sector |
 | **Realized Gains & Losses** | Track realized gains and losses from sold securities for tax planning and performance review, with proceeds, cost basis, and transaction counts |
-| **Portfolio Value Over Time** | Visualize total investment portfolio value with historical trends, period returns, and portfolio breakdown |
+| **Portfolio Value Over Time** | Visualize total investment portfolio value with historical trends, period returns, and portfolio breakdown. Offers a Total view and a **By-security** stacked-area view (each holding plus a cash band and a rolled-up "other securities" band), a per-security **table view**, **CSV export**, and works across **intraday 1D/1W/1M** ranges as well as longer periods. |
 | **Investment Transaction History** | Complete history of all investment transactions with filtering by action type (buy, sell, dividend, etc.), account, and date |
 | **Security Type Allocation** | View portfolio allocation by asset type (stocks, ETFs, mutual funds, bonds) with drill-down into individual holdings |
 | **Geographic/Exchange Allocation** | Analyze portfolio geographic exposure by exchange and region for diversification insights, with bar chart and pie chart views |
 | **Dividend Yield & Growth** | Track portfolio dividend yield, per-security yields, year-over-year growth, and payment frequency analysis |
-| **Individual Security Performance** | Deep dive into a single security with price history chart (including buy/sell markers), transaction history, and dividend history |
+| **Individual Security Performance** | Deep dive into a single security with price history chart (including buy/sell markers), transaction history, and dividend history. You can also select **multiple securities to compare** their performance on a single normalized chart (each rebased to 0% at its first available price). |
 | **Currency Exposure** | Understand currency risk with portfolio allocation by currency, showing native and converted values with exchange rate details |
+| **Monte Carlo Simulation** | Project future portfolio outcomes with thousands of randomized return paths and a saved-scenario library |
 
 ### Insights Reports
 

@@ -82,6 +82,22 @@ Each holding displays:
 
 Holdings are colour-coded: green for gains, red for losses.
 
+### Asset Allocation
+
+The Investments page includes an **Asset Allocation** donut chart with a grouping toggle:
+
+| Grouping | When available |
+|----------|----------------|
+| **By security** | Always |
+| **By tag** | Only when your holdings are tagged |
+| **By country** | Only when country allocation data exists |
+
+Each view shows the top 10 slices plus an **Other** band that groups the remaining smaller holdings.
+
+### Portfolio Value Over Time
+
+The page also shows a **Portfolio Value Over Time** chart with a range selector (1D, 1W, 1M, and longer ranges up to All). A **View report** link opens the full [Portfolio Value report](Reports#investment-reports) for a richer breakdown.
+
 ---
 
 ## Investment Transaction Types
@@ -148,6 +164,8 @@ Navigate to **Tools > Securities** to manage your security master list.
 | **Type** | STOCK, ETF, MUTUAL_FUND, BOND, GIC, CASH, or OTHER |
 | **Exchange** | Stock exchange (NYSE, NASDAQ, TSX, etc.) |
 | **Currency** | The currency the security trades in |
+| **Description** | Free-text notes, auto-populated from the Yahoo provider profile during symbol lookup |
+| **Tags** | User-assignable tags that drive the by-tag allocation view |
 
 ### Adding Securities
 
@@ -233,7 +251,7 @@ When all shares of a security are sold, the holding is removed from your portfol
 
 ## Investment Reports
 
-Monize includes 13 dedicated investment reports for comprehensive portfolio analysis. Navigate to **Reports** and filter by the **Investment** category to access them.
+Monize includes 12 dedicated investment reports for comprehensive portfolio analysis. Navigate to **Reports** and filter by the **Investment** category to access them.
 
 | Report | Description |
 |--------|-------------|
@@ -248,6 +266,7 @@ Monize includes 13 dedicated investment reports for comprehensive portfolio anal
 | **Dividend Yield & Growth** | Yield tracking, per-security yields, and growth analysis |
 | **Individual Security Performance** | Deep dive into a single security with price chart and trade markers |
 | **Currency Exposure** | Currency risk analysis across your portfolio |
+| **Monte Carlo Simulation** | Project future portfolio outcomes with thousands of randomized return paths and a saved-scenario library |
 
 For full details, see [Reports](Reports#investment-reports).
 

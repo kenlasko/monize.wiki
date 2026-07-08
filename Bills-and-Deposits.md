@@ -56,11 +56,11 @@ Bills & Deposits manages your recurring financial obligations and expected incom
 
 ### Split Scheduled Transactions
 
-Like regular transactions, scheduled transactions support splits across multiple categories. Click **Split** in the form to add multiple category/amount rows.
+Like regular transactions, scheduled transactions support splits across multiple categories. Turn on the **Split this transaction** toggle in the form to add multiple category/amount rows.
 
 ### Transfer Scheduling
 
-You can schedule recurring transfers between accounts (e.g., a monthly transfer from chequing to savings). Select a **Transfer to** account instead of a category.
+You can schedule recurring transfers between accounts (e.g., a monthly transfer from chequing to savings). Select a **Transfer to** account instead of a category. You may optionally also assign a category: the transfer is still not counted as income or expense, but it will appear in the monthly category breakdown (useful for tracking recurring investment contributions).
 
 ---
 
@@ -128,7 +128,8 @@ You can modify or skip individual occurrences of a scheduled transaction without
 1. In the bills list, find the scheduled transaction
 2. Click on the specific upcoming occurrence
 3. Change the date, amount, or category for this occurrence only
-4. Click **Save Override**
+4. To split just this occurrence across multiple categories, turn on the **Split this occurrence** toggle and add category/amount rows (independent of whether the underlying schedule is split)
+5. Click **Save Override**
 
 The override only affects that single occurrence. All other future occurrences follow the original schedule.
 
