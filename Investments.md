@@ -90,9 +90,13 @@ The Investments page includes an **Asset Allocation** donut chart with a groupin
 |----------|----------------|
 | **By security** | Always |
 | **By tag** | Only when your holdings are tagged |
+| **By key** | Only when your holdings carry [`key:value` tags](Tags#keyvalue-tags) |
 | **By country** | Only when country allocation data exists |
 
-Each view shows the top 10 slices plus an **Other** band that groups the remaining smaller holdings.
+Each view shows the top 10 slices plus an **Other** band that groups the remaining smaller holdings. Allocation percentages always reconcile against the drawn slices, so the legend and the chart agree exactly.
+
+- **By key** charts your portfolio's value-weighted split across the values of a chosen [tag key](Tags#portfolio-allocation-by-key) (for example, splitting by a `country` or `strategy` key).
+- **By country** performs a **geographic look-through**: rather than grouping by an ETF's listing exchange, it looks *through* your funds to their underlying holdings and reports true country-level exposure -- the top 10 countries individually, with the rest collapsed into an **Other Countries** band.
 
 ### Portfolio Value Over Time
 

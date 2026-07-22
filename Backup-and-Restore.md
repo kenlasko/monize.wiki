@@ -24,6 +24,7 @@ Monize includes a full backup and restore system to protect your financial data.
   - [Run Backup Now](#run-backup-now)
   - [Status Monitoring](#status-monitoring)
 - [What Is Backed Up](#what-is-backed-up)
+- [Support Backup (Share a Bug Report Safely)](#support-backup-share-a-bug-report-safely)
 - [Backup File Format](#backup-file-format)
 - [Docker Volume Configuration](#docker-volume-configuration)
 - [Security](#security)
@@ -283,7 +284,7 @@ The auto-backup section displays the current status:
 
 ## What Is Backed Up
 
-A backup includes all of your financial data across 27 tables:
+A backup includes all of your financial data:
 
 | Category | Data Included |
 |----------|---------------|
@@ -293,7 +294,8 @@ A backup includes all of your financial data across 27 tables:
 | **Scheduled Transactions** | Recurring bills/deposits, splits, and overrides |
 | **Categories & Payees** | Category hierarchy, payees, and payee aliases |
 | **Tags** | All tags and tag assignments |
-| **Investments** | Securities, security prices, holdings, and investment transactions |
+| **Loans** | Loan/mortgage interest-rate change history and saved overpayment scenarios |
+| **Investments** | Securities, security prices, security tags, holdings, and investment transactions |
 | **Budgets** | Budgets, budget categories, budget periods, and budget alerts |
 | **Reports** | Custom report definitions |
 | **Import Settings** | Saved column mapping presets |
@@ -301,6 +303,23 @@ A backup includes all of your financial data across 27 tables:
 | **Net Worth History** | Monthly account balance snapshots |
 
 > **Note:** User credentials (password, 2FA secrets, trusted devices, refresh tokens) are **not** included in backups. After restoring on a new server, you will need to log in with your existing credentials.
+
+---
+
+## Support Backup (Share a Bug Report Safely)
+
+When you hit a bug that is hard to describe, a **Support Backup** lets you attach real-looking data to a GitHub issue **without sharing your actual finances**. Find **Create Support Backup** under **Settings -> Help & Support**.
+
+A support backup is an ordinary backup file that restores through the normal flow into a throwaway instance -- there is nothing new to install to open it -- but it is **de-identified** first:
+
+- **Names are masked** and free text and secrets are dropped -- descriptions, notes, memos, account numbers, and API keys.
+- **Your amounts are scaled** by a single hidden multiplier, while public values that would give the multiplier away -- FX rates, security prices, interest rates -- are kept intact.
+- **Every UUID is remapped**, so the file cannot be correlated back to your account.
+- The engine is a strict **allowlist**, so a future database column cannot silently start leaking.
+
+You can **scope it to specific accounts**, protect it with a password, and **preview the before/after** (a two-column diff) before generating.
+
+> **Important:** This is de-identification, not anonymity. Dates, frequencies, and structure survive **on purpose** so bugs still reproduce -- do not treat a support backup as fully anonymous, and do not share the multiplier.
 
 ---
 

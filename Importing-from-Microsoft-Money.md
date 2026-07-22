@@ -446,7 +446,7 @@ For bulk imports, each file shows its individual results with success/error indi
 #### Next Steps
 
 After import, you have two options:
-- **"View Investments"** / **"View Transactions"** -- Go directly to see your imported data
+- **"View Investments"** / **"View Transactions"** -- Go directly to see your imported data. These take you to the account(s) you *just imported* -- single, bulk, or multi-account QIF -- not whichever account you last happened to view; imports into closed accounts stay visible too.
 - **"Import More Files"** -- Return to the upload step for additional imports
 
 ---
@@ -606,6 +606,7 @@ The QIF format and Microsoft Money export have limitations. The following data m
 |-----------|--------|-------|
 | **Account balances** | Auto-detected | Extracted from QIF "Opening Balance" record |
 | **Transactions** | Imported | All regular and investment transactions |
+| **Voided transactions** | Imported (as void) | Money exports these as $0.00 rows with a `VOID ` payee prefix and the amount dropped. Monize strips the prefix (so no separate "VOID ..." payees are created), marks the transaction **void**, and adds a note that the original amount was lost in the export |
 | **Categories** | Imported | Created during import mapping |
 | **Payees** | Imported | Created automatically from QIF data |
 | **Securities** | Imported | Created during import mapping |

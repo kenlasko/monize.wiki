@@ -12,6 +12,7 @@ Transactions are the core of your financial data in Monize. This page covers cre
   - [Quick Fill from Recent Transactions](#quick-fill-from-recent-transactions)
 - [Transaction List](#transaction-list)
 - [Searching and Filtering](#searching-and-filtering)
+- [Transaction Charts](#transaction-charts)
 - [Split Transactions](#split-transactions)
 - [Transfers Between Accounts](#transfers-between-accounts)
 - [Editing and Deleting Transactions](#editing-and-deleting-transactions)
@@ -72,6 +73,8 @@ The date field supports keyboard shortcuts for quick date entry:
 | **Page Down** | Previous month |
 
 > **Tip:** On desktop, hover over the info icon next to the date label to see these shortcuts.
+
+The calendar popover also has a **year picker**, so you can jump to a distant year in one step instead of paging month by month.
 
 ### Quick Payee Creation
 
@@ -155,14 +158,32 @@ The filter panel provides powerful options for finding specific transactions.
 | **Date Range** | Set start and end dates |
 | **Amount Range** | Set a minimum and/or maximum amount (min/max) |
 | **Status** | Filter by one or more reconciliation statuses (Unreconciled, Cleared, Reconciled, Void) |
-| **Time Period** | Quick presets that set the date range for you: Today, Yesterday, This Week, Last Week, Month to Date, Last Month, Year to Date, Last Year, or Custom |
+| **Time Period** | Quick presets that set the date range for you: Today, Yesterday, This Week, Last Week, Month to Date, Last Month, Year to Date, Last Year, Last 30 Days, Last 365 Days, All Dates, or Custom |
 | **Search** | Free-text search across payee, memo, reference, and category and tag names. If what you type parses as an amount in your number format (respecting your decimal and grouping separators) it also matches transactions with that exact amount, and if it parses as a date in your date format (ISO `YYYY-MM-DD` is always accepted) it matches transactions on that exact date |
 
 > **Note:** When the filter panel is collapsed, each active filter appears as a removable chip -- click the **x** on a chip to clear just that filter. If any of your accounts are marked as favourites, a **Favourites** row of quick-select buttons appears above the panel so you can limit the list to a favourite account in one tap.
 
+### Payee and Category Info Widget
+
+When you filter the list to a single **payee** or a single **category**, an **info widget** appears alongside the transactions summarizing that payee or category -- the same way the account widget summarizes a single-account view. It gives you an at-a-glance total and context for what you are looking at without leaving the page.
+
 ### Filter Persistence
 
 Your filter selections are saved in your browser's local storage, so they persist between sessions. When navigating from a report, the report's filters are applied via URL parameters and override your saved filters temporarily.
+
+---
+
+## Transaction Charts
+
+Above the list, two charts summarize the transactions currently in view. Both follow your active filters and timeframe.
+
+### Monthly Totals
+
+A time-aware bar chart of income and expense totals. It rolls up to an **adaptive Month / Quarter / Year granularity** (auto-selected by the span in view, with a manual toggle) and **gap-fills empty periods**, so bars are spaced by real elapsed time rather than one equal-width bar per active period. The axis and tooltip are labelled by period, you can **drill down into a bucket**, and averages are computed over elapsed periods.
+
+### Balance History
+
+A running-balance chart for the account(s) in view. When no start-date filter is set, it can span your account's **entire history** (an all-time mode), kept fast by server-side downsampling to at most 400 points while always keeping the latest; the axis switches between month and year labels as the span grows, and an all-zero (e.g. closed) account shows a banner. For **liability accounts** (credit cards, loans, mortgages, lines of credit) a negative balance is normal, so the chart uses a neutral **Min Balance** label instead of flagging the low point as a warning.
 
 ---
 
@@ -212,6 +233,8 @@ If the source and destination accounts are in different currencies, you may need
 ### Editing
 
 Click on any transaction in the list to open it in the edit form. Modify any field and click **Save**.
+
+> **Note:** Monize **warns you before you edit or delete a reconciled transaction**, so a carefully balanced statement does not drift by accident. You can still proceed after confirming.
 
 ### Voiding
 

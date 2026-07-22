@@ -16,6 +16,7 @@ Tags provide a flexible, cross-cutting way to label and organize your transactio
   - [Tags on Split Transactions](#tags-on-split-transactions)
   - [Inline Tag Creation](#inline-tag-creation)
 - [Tags on Scheduled Transactions](#tags-on-scheduled-transactions)
+- [KEY:VALUE Tags](#keyvalue-tags)
 - [Filtering by Tags](#filtering-by-tags)
 
 ---
@@ -113,6 +114,31 @@ Scheduled transactions (bills and deposits) support tags. When a scheduled trans
 3. When the transaction is posted, the tags are applied automatically
 
 This is useful for tagging recurring transactions -- for example, tagging a monthly gym membership as "Health" without needing to remember to tag each posted occurrence.
+
+---
+
+## KEY:VALUE Tags
+
+Tags understand a **`key:value`** naming convention. Name a tag `country:poland`, `strategy:dividend`, or `account-owner:sam` and Monize treats the part before the colon as a **key** and the part after as its **value**. There is no migration and no separate data model -- it is simply a convention parsed from the tag name, so any tag you name this way works immediately, and tags without a colon behave exactly as before.
+
+Grouping tags under a shared key lets you slice your data by that key's values -- for example, tag several securities `country:poland`, `country:canada`, and `country:usa`, then chart how your portfolio splits across countries.
+
+### Portfolio Allocation by Key
+
+On the [Investments](Investments#asset-allocation) page, the **Asset Allocation** chart gains a **By key** grouping mode when your holdings carry `key:value` tags. Pick a key (e.g. `country` or `strategy`) and the chart shows your portfolio's **value-weighted split across that key's values**, with holdings that lack the key rolled into an untagged band.
+
+### Filtering Transactions by Tag Key
+
+The transactions filter panel can match on a tag **key** rather than a specific tag. For a chosen key you can filter to transactions where the key:
+
+| Condition | Matches |
+|-----------|---------|
+| **Has value** | Any tag with that key, whatever its value |
+| **No value** | Transactions with no tag using that key |
+| **Contains** | The key's value contains the text you type |
+| **Doesn't contain** | The key's value does not contain the text you type |
+
+Key filters cover split rows too, so a split line tagged `project:reno` is found the same way a whole transaction would be.
 
 ---
 

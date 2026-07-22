@@ -31,6 +31,8 @@ Categories and payees are the organizational backbone of your financial data. Ca
 
 Categories are used to classify transactions by purpose (e.g., "Groceries," "Rent," "Salary"). They form a hierarchical tree structure with parent and child categories.
 
+> **Note:** A fresh account starts with a set of default expense and income categories, now **translated across all 21 supported locales**, so your starting categories appear in your own language. You can rename, recolour, or delete any of them.
+
 ### Category Hierarchy
 
 Categories support parent-child relationships for detailed tracking:

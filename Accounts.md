@@ -11,6 +11,7 @@ Monize supports a wide variety of account types to represent your complete finan
 - [Loan and Mortgage Setup](#loan-and-mortgage-setup)
 - [Financial Institutions](#financial-institutions)
 - [Account List](#account-list)
+- [Account Detail Pages](#account-detail-pages)
 - [Loan and Mortgage Detail Page](#loan-and-mortgage-detail-page)
 - [Editing and Closing Accounts](#editing-and-closing-accounts)
 - [Account Reconciliation](#account-reconciliation)
@@ -130,6 +131,30 @@ If you have already imported transaction history for a loan or mortgage, Monize 
 
 Each detected value is presented with a confidence indicator (High, Medium, or Low) for you to review, adjust, and confirm before the payment schedule is created. You can also opt to auto-post future payments.
 
+If you are not sure how to record loan payments in the first place, a collapsible **"How to record loan payments"** guide is built into the form.
+
+### Overpayment Recognition
+
+So that extra principal payments are scored correctly in the schedule, simulator, and Past Impact analysis, the account edit form lets you tell Monize how you record them. An overpayment is recognized as **100% principal** when it matches any one of:
+
+- A designated **category**
+- A designated **payee**
+- **Memo text** you specify
+
+Any single match is enough -- you do not have to use all three. The settings live in a gear menu on the account's edit form.
+
+### Interest Booking Mode
+
+Banks book interest in different ways, and Monize reads all of them. An **Interest booking mode** setting (Auto / Split / Separate) tells Monize how to find the interest portion of each payment:
+
+| Mode | Use when |
+|------|----------|
+| **Auto** | Let Monize detect the style automatically (the default) |
+| **Split** | Each payment is a split transaction with a principal line and an interest line |
+| **Separate** | Interest is booked as its own standalone expense transaction, apart from the principal transfer |
+
+Interest-only grace periods appear as their own rows in the schedule. Interest is counted by its category across your full history regardless of the loan's configured start date, so a migrated loan's earlier activity is not hidden. If you refinance sequentially, give **each refinance its own interest category** so the periods stay cleanly separated. See the [loan detail page tools](Reports#loan-detail-page-tools) for how recognized overpayments and interest flow into the simulator and rate detection.
+
 ---
 
 ## Financial Institutions
@@ -191,6 +216,37 @@ A counter beside the filters shows how many accounts match, in the form **"X of 
 
 ---
 
+## Account Detail Pages
+
+Clicking into an account opens a **detail page** tailored to that account's type, rather than a plain transaction list. Each type surfaces the views that matter for it; a **View Transactions** button on every detail page takes you to the underlying register.
+
+### Banking (Chequing / Savings / Cash)
+
+- **Balance history** chart, with a **90-day balance forecast** projected from your scheduled bills and deposits
+- **Recurring charges** the account detects, each with one-click conversion to a scheduled bill
+- A **cash-flow mini-report** for the account
+- **Top spending categories and payees**, defaulting to a "This month" timeframe
+
+### Credit Cards
+
+- **Statement-cycle** information and the current amount owed
+- **Spending breakdown by category** for the cycle, including **late-posting, unreconciled charges carried over from the previous cycle**, so the amount owed is right
+- **Interest and fees** tracking
+- A **payoff calculator** and a 90-day projection
+- A payment dialog for recording a card payment
+
+### Assets
+
+- **Current value** and **purchase value**, with appreciation metrics
+- A quick **value-update dialog** to record a new valuation
+- An **equity panel** when the asset is linked to its financing loan (for example, a house linked to its mortgage), showing value minus outstanding debt
+
+### Investments (Brokerage)
+
+Brokerage accounts open the [Investments](Investments) view for that account -- portfolio summary, asset allocation, value chart, holdings, and income tracking.
+
+---
+
 ## Loan and Mortgage Detail Page
 
 Loan, mortgage, and line-of-credit accounts open a per-account **detail page** at `/accounts/[id]` instead of the transaction register. You reach it by clicking a debt account in the list, or via the **Loan Details** [row action](#account-list). A **View Transactions** button on the page takes you to the underlying register.
@@ -211,7 +267,7 @@ For loans and mortgages, the top of the page shows a row of summary cards:
 | **Estimated Payoff Date** | When the loan is projected to be fully repaid |
 | **Estimated Remaining Interest** | The interest still to be paid over the remaining schedule |
 
-Below the cards, the page also includes tools such as an overpayment simulator and the full amortization schedule.
+Below the cards, the page includes a month-grouped **Loan Schedule** with real per-row interest, an interactive **Overpayment Simulator** with saved what-if scenarios, an **Impact of Overpayments Made** (Past Impact) analysis, and an editable **Rate History** timeline. The schedule, rate history, and scenario comparison **export to CSV**, and the payoff comparison chart exports to **PNG**. See [Loan Detail Page Tools](Reports#loan-detail-page-tools) for the full breakdown of each tool.
 
 ### Line of Credit
 
