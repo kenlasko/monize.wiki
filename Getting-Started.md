@@ -37,7 +37,35 @@ git clone https://github.com/your-repo/monize.git
 cd monize
 ```
 
-2. Create a `.env` file with your configuration:
+2. Create your `.env` file by copying the bundled example:
+
+```bash
+cp .env.example .env
+```
+
+The repository ships a `.env.example` that documents **every** setting Monize
+supports, grouped into sections and with the defaults and explanatory comments
+inline. Anything you do not need can be left commented out -- you do not have to
+hunt for settings elsewhere. The sections are:
+
+| Section | What it covers |
+|---------|----------------|
+| Database | PostgreSQL connection, TLS, and the optional Row-Level Security roles |
+| Application | `JWT_SECRET`, encryption keys, and general app settings |
+| URLs & Ports | Host port mappings and the public frontend URL |
+| Authentication | Local login and registration toggles |
+| OIDC / OpenID Connect | Single sign-on provider configuration (optional) |
+| Email Notifications | SMTP server settings (optional) |
+| Demo Mode | Demo restrictions and the daily reset (optional) |
+| MCP / OAuth Debug Logging | Extra diagnostics for MCP and OAuth (optional) |
+| AI Integration | Anthropic, OpenAI, and Ollama settings (optional) |
+| Attachments | Transaction attachment storage: database, local filesystem, or S3 |
+| Backup | Backup directory and scheduling |
+| Quote Providers | Investment price/quote sources |
+| Update Checks | New-version notifications |
+| Frontend | Local development only |
+
+At minimum, set a `JWT_SECRET` and a database password before starting:
 
 ```bash
 # Required
@@ -47,15 +75,9 @@ JWT_SECRET=your-secret-key-minimum-32-characters-long
 POSTGRES_USER=monize
 POSTGRES_PASSWORD=your-database-password
 POSTGRES_DB=monize
-
-# Optional: Email notifications
-SMTP_HOST=smtp.example.com
-SMTP_PORT=587
-SMTP_USER=your-email@example.com
-SMTP_PASS=your-email-password
 ```
 
-> **Important:** The `JWT_SECRET` must be at least 32 characters long. The application will refuse to start with a shorter secret.
+> **Important:** The `JWT_SECRET` must be at least 32 characters long. The application will refuse to start with a shorter secret. Generate one with `openssl rand -base64 32`.
 
 3. Start the application:
 
