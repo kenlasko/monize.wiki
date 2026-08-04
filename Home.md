@@ -34,7 +34,7 @@ Welcome to the Monize wiki -- your comprehensive guide to managing personal fina
 
 ### Administration
 - [Settings and Security](Settings-and-Security) -- User preferences, two-factor authentication, and security
-- [Shared Access](Shared-Access) -- Grant scoped access to your accounts to family members, accountants, or bookkeepers
+- [Shared Access](Shared-Access) -- Grant scoped access to your accounts to family members, accountants, or bookkeepers, or share an account jointly so it appears natively in theirs
 - [Emergency Access](Emergency-Access) -- Designate trusted contacts who can take over your account if you become incapacitated
 - [Backup and Restore](Backup-and-Restore) -- Manual and automatic backups, encryption, restore, and retention policies
 
@@ -99,4 +99,6 @@ Monize is a self-hosted, web-based personal finance management application. It p
 | Encrypt my backups before syncing to cloud storage | [Backup and Restore](Backup-and-Restore#encrypted-backups) |
 | Configure security settings | [Settings and Security](Settings-and-Security) |
 | Share my accounts with a spouse, accountant, or family member | [Shared Access](Shared-Access) |
+| Share a chequing account with my spouse so it shows up in their own account list | [Shared Access > Joint Accounts](Shared-Access#joint-accounts) |
+| Transfer money between my account and one shared with me | [Shared Access > Transfers Between Two People's Accounts](Shared-Access#transfers-between-two-peoples-accounts) |
 | Designate a trusted contact to take over my account in an emergency | [Emergency Access](Emergency-Access) |
