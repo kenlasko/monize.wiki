@@ -1,19 +1,36 @@
 # Importing from Microsoft Money
 
-This is the complete guide to migrating your financial data from Microsoft Money to Monize. It covers exporting from Microsoft Money, preparing your data, and importing into Monize with the recommended order to ensure transfers and investment data are handled correctly. For importing from other sources using CSV or OFX/QFX files, see [Importing Transactions](Importing-Transactions).
+This is the complete guide to migrating your financial data from Microsoft Money to Monize.
+
+There are two ways to do it:
+
+1. **Import your `.mny` file directly** -- Monize reads the Microsoft Money file itself. This is the recommended method and the one you should use unless something prevents it.
+2. **Export QIF files from Microsoft Money and import those** -- the older, manual method. Use it only if the direct import cannot read your file.
+
+For importing from other sources using CSV or OFX/QFX files, see [Importing Transactions](Importing-Transactions).
 
 ---
 
 ## Table of Contents
 
 - [Overview](#overview)
-- [Part 1: Preparing Microsoft Money for Export](#part-1-preparing-microsoft-money-for-export)
-- [Part 2: Exporting from Microsoft Money](#part-2-exporting-from-microsoft-money)
+- [Part 1: Direct .mny Import (Recommended)](#part-1-direct-mny-import-recommended)
+  - [Before You Start](#before-you-start)
+  - [Step by Step](#step-by-step)
+  - [Import Options](#import-options)
+  - [What Is Imported](#what-is-imported)
+  - [What Is Not Imported](#what-is-not-imported)
+  - [Known Limitations](#known-limitations)
+  - [After the Import](#after-the-import)
+  - [Troubleshooting the .mny Import](#troubleshooting-the-mny-import)
+- [Part 2: The QIF Method (Alternative)](#part-2-the-qif-method-alternative)
+- [Part 3: Preparing Microsoft Money for Export](#part-3-preparing-microsoft-money-for-export)
+- [Part 4: Exporting from Microsoft Money](#part-4-exporting-from-microsoft-money)
   - [Exporting Regular Accounts](#exporting-regular-accounts)
   - [Exporting Investment Accounts](#exporting-investment-accounts)
   - [File Naming Convention](#file-naming-convention)
-- [Part 3: Recommended Import Order](#part-3-recommended-import-order)
-- [Part 4: Importing into Monize Step by Step](#part-4-importing-into-monize-step-by-step)
+- [Part 5: Recommended Import Order](#part-5-recommended-import-order)
+- [Part 6: Importing QIF Files into Monize Step by Step](#part-6-importing-qif-files-into-monize-step-by-step)
   - [Step 1: Upload QIF Files](#step-1-upload-qif-files)
   - [Step 2: Select Destination Account](#step-2-select-destination-account)
   - [Step 3: Map Categories](#step-3-map-categories)
@@ -21,16 +38,181 @@ This is the complete guide to migrating your financial data from Microsoft Money
   - [Step 5: Map Transfer Accounts](#step-5-map-transfer-accounts)
   - [Step 6: Review and Import](#step-6-review-and-import)
   - [Step 7: Import Complete](#step-7-import-complete)
-- [Part 5: Post-Import Steps](#part-5-post-import-steps)
-- [Part 6: Starting Over](#part-6-starting-over)
-- [Part 7: Troubleshooting](#part-7-troubleshooting)
-- [Part 8: What Cannot Be Imported](#part-8-what-cannot-be-imported)
+- [Part 7: Post-Import Steps](#part-7-post-import-steps)
+- [Part 8: Starting Over](#part-8-starting-over)
+- [Part 9: Troubleshooting the QIF Import](#part-9-troubleshooting-the-qif-import)
+- [Part 10: What Cannot Be Imported via QIF](#part-10-what-cannot-be-imported-via-qif)
 
 ---
 
 ## Overview
 
-Microsoft Money uses QIF (Quicken Interchange Format) for data export. Monize includes a comprehensive QIF import wizard that handles:
+Monize reads Microsoft Money `.mny` files directly -- not a QIF export of one, but the file itself, with its accounts, transactions, transfers, splits, securities, price history, exchange rates and scheduled bills intact. Nothing needs to be installed, Microsoft Money does not need to be on the machine, and the file never leaves your Monize server.
+
+The older route is to export one QIF file per account from Microsoft Money and import those. Monize still supports it in full, but it asks considerably more of you and carries less information across.
+
+### Which Method to Use
+
+| | Direct `.mny` import | QIF export |
+|---|---|---|
+| **Effort** | One file, one upload | One export per account (two per investment account), then mapping each file |
+| **Transfers** | Linked using Money's own record of which two rows are the two sides | Matched by name and amount; import order matters |
+| **Splits** | Imported | Imported (requires "Loose QIF") |
+| **Closed accounts** | Imported, and stay closed | Must be reopened in Money before they can be exported |
+| **Price history** | Imported | Not available |
+| **Exchange rates** | Imported | Not in QIF -- cross-currency transfers need manual fixing |
+| **Scheduled bills** | Imported (you choose which) | Not exported -- must be recreated by hand |
+| **Loan payments** | Principal leg wired to the loan account; funding account, payment amount and interest category filled in where unambiguous | Detected from category names, with confirmation |
+| **Verification** | Every account's balance is reconciled against the balance computed from the Money file | Manual comparison against Money |
+| **Merging into existing data** | Not supported in v1 -- import into an empty profile | Possible, but duplicates are your problem |
+
+**Use the direct `.mny` import.** Fall back to QIF only if your file cannot be read -- in practice that means Money 97 and 98 files you cannot convert (see [Before You Start](#before-you-start)).
+
+---
+
+## Part 1: Direct .mny Import (Recommended)
+
+### Before You Start
+
+**Import into an empty profile.** Version 1 does not merge. It creates what the file describes, and if an account of the same name already exists it adds transactions to it rather than working out which ones you already have. On a profile that already has data you will get duplicates.
+
+If you have been trying Monize out and want to start over from Money, the review step offers **Start fresh**, which runs the same Delete My Data operation as **Settings > Danger Zone** before the import begins. It asks you to type a confirmation word and re-enter your password, and it cannot be undone.
+
+**Work from a copy.** Monize never writes to the file, but a spare copy of three decades of finances costs nothing.
+
+**Money 97 and 98 files are not supported.** Those predate the format Monize reads. Open the file once in the free Money Plus Sunset edition and save it; that converts it, and the result imports normally. Monize detects these files and says so rather than failing obscurely.
+
+**`.mbf` backup archives are not supported.** Restore the backup in Money first and import the resulting `.mny`.
+
+**Check the file size limit if you self-host.** The default ceiling is 300 MB, set by `MNY_IMPORT_LIMIT_MB`. See [Troubleshooting the .mny Import](#troubleshooting-the-mny-import) if a large upload fails.
+
+### Step by Step
+
+Navigate to **Tools > Import Transactions** to begin.
+
+**Step 1: Upload the file**
+
+Select or drag your `.mny` file onto the upload area. Import Microsoft Money files **one at a time** -- a `.mny` file holds a whole profile, so there is nothing to bulk-select. Monize reads the file on the server and shows a preview. Nothing is written yet.
+
+<!-- Screenshot: The import upload step with a .mny file selected, showing the accepted formats line "QIF, OFX, QFX, CSV, or Microsoft Money (.mny)" -->
+
+**Step 2: Enter the password, if asked**
+
+Every Money file is encrypted, but most are encrypted with a blank password and open without asking. The prompt -- *"This Money file needs a password"* -- appears only when a real password is set. The password is used once to read the file and is never stored. A wrong password says so specifically, so you can tell "this needs a password" apart from "that one was wrong". Money passwords are case sensitive.
+
+<!-- Screenshot: The Money file password dialog -->
+
+**Step 3: Review what will be imported**
+
+This step is worth the minute it takes.
+
+<!-- Screenshot: The Money review step showing the file summary line, the counts row, and the account table with balances -->
+
+- The file summary names the detected Money format (Money 2001, Money 2002, or Money Plus / Sunset) and the base currency.
+- **Every account** is listed with its type, currency, transaction count, opening balance and the **final balance computed from the Money file itself**. Compare a few against Money -- that same number is what the verification report reconciles against afterwards.
+- **Untick any account you do not want.** Closed accounts are included by default and stay closed; they still hold history worth keeping.
+- **Override an account's currency** if Money had it wrong.
+- **Counts** for transactions, transfers, payees, categories, securities, investment transactions, prices, exchange rates and bills are each shown against the total in the file, so "40 of 500 payees" is visible before rather than after.
+- **Scheduled bills** appear as a checkbox list. Money keeps one row per occurrence, so a long history holds thousands of rows for a handful of real bills; Monize detects the live series and pre-ticks those. An unticked bill is simply not created. Bill series missing a template or a usable date are reported as skipped.
+- **Notes about this file** collects anything ambiguous -- securities sharing a symbol, an action code Money did not document, a repeat interval with no exact equivalent. Worth reading; none of it stops the import.
+
+**Step 4: Start the import**
+
+Click **Start import**. It runs on the server, so you can leave the page and come back. A large file takes a few minutes. The progress list shows which phase is running: preparing; accounts, categories and payees; transactions; investments; scheduled bills; prices and exchange rates; recalculating balances; verifying.
+
+<!-- Screenshot: The Money import progress panel showing the phase list and row counter -->
+
+**Step 5: Check the verification report**
+
+Every account is listed with the balance computed from your Money file, the balance it ended up with in Monize, and the difference. Investment accounts additionally compare share counts against Money's own open tax lots -- Money reconciles against those lots itself, so they are the number to trust.
+
+A green run says every account reconciles; anything that does not is listed with the delta so you can look at it directly. The report downloads as JSON with **Download report** if you want to keep it.
+
+<!-- Screenshot: The Money import complete step showing the reconciliation table and the counts summary -->
+
+### Import Options
+
+Set on the review step, before you start the import.
+
+| Option | Default | What it does |
+|---|---|---|
+| **Only import payees that are used** | On | Money keeps payees long after their last transaction. Leaving this on skips the unused ones |
+| **Only import categories that are used** | On | Money seeds a full category tree whether you use it or not |
+| **Import closed accounts** | On | Closed accounts keep their history and are created closed |
+| **Import price history** | On | Money's own record of what each security was worth, day by day. Turn it off if you would rather start from live quotes |
+| **Import exchange rates** | On | Historical rates, so past foreign-currency transactions convert the way Money had them |
+| **Start fresh** | Off | Removes your existing Monize data before importing. Typed confirmation and password required |
+
+### What Is Imported
+
+- **Accounts** of every type, with opening balances, currencies, and closed and favourite flags. A Money investment account becomes Monize's linked cash and brokerage pair, matching how Money itself stores them.
+- **Transactions**, including splits, reference numbers, memos, and the cleared/reconciled status of each. Voided transactions are imported as voided rather than dropped.
+- **Transfers**, using Money's own record of which two rows are the two sides. Nothing is matched by guesswork.
+- **Loan and mortgage payments**, with the principal leg wired to the loan account as a transfer split. Where the payments make it unambiguous, the loan's funding account, payment amount and interest category are filled in too.
+- **Securities and investment transactions**: buys, sells, dividends, reinvestments, share transfers between accounts, and stock splits.
+- **Price history and exchange rates**, both additive -- importing twice, or importing on top of prices a quote provider already fetched, converges rather than duplicating.
+- **Scheduled bills** you ticked, created active and set **not** to post automatically, so nothing lands in your accounts without you.
+
+### What Is Not Imported
+
+| Data type | Notes |
+|---|---|
+| **Budgets** | Money's budget tables have no clean equivalent in Monize's. Recreate with [Budgets](Budgets) -- Monize can auto-generate budgets from your imported spending history |
+| **Savings goals** | No equivalent entity |
+| **Classifications** | Anything beyond ordinary categories |
+| **Attachments** | Files embedded in the Money file |
+| **Categories deeper than two levels** | Flattened into `Parent:Child` names; Monize's category tree is two levels deep |
+
+### Known Limitations
+
+**No merge, no de-duplication.** Version 1 targets a fresh profile. Importing the same file twice creates the transactions twice.
+
+**Foreign-currency cost basis.** Money stores a foreign holding's cost basis converted to your base currency at the historical rate, not in the security's own currency. Monize imports what the file says, so a holding bought in a currency other than your base one can show a cost basis that differs from what you paid in the original currency. The verification report flags these, and the share counts themselves are unaffected.
+
+**Two Money codes are still unconfirmed.** Money's `act` 5 and 14 -- a reinvestment variant and a cash corporate action -- have never appeared in any file available to this project, so their handling is inferred. Any transaction mapped through one carries a note in the report rather than being silently accepted.
+
+**Securities sharing a symbol.** Money allows two funds with the same ticker. Monize's symbols are unique per user, so the second gets a suffix (`VOO-2`) and a note in the report -- never collapsed into the first. A security with no symbol gets a generated placeholder and is excluded from automatic price updates.
+
+### After the Import
+
+The verification report does most of the checking for you, so the post-import work is short:
+
+1. **Read the report.** Any account or holding that does not reconcile is named with the difference.
+2. **Review auto-created securities** in **Tools > Securities**. Securities with a generated placeholder symbol are excluded from price updates until you give them a real symbol and exchange.
+3. **Recreate budgets and savings goals** -- see [Budgets](Budgets).
+4. **Check your scheduled bills** in [Bills and Deposits](Bills-and-Deposits). Imported bills are active but set not to post automatically; switch on auto-posting for the ones you want it on.
+5. **Check net worth** on the Dashboard against your Money net worth report.
+
+If the result is not what you wanted, see [Starting Over](#part-8-starting-over) -- or simply re-run the import with **Start fresh** ticked.
+
+### Troubleshooting the .mny Import
+
+Nothing is written unless the whole import succeeds, so a failure leaves your data as it was, and the uploaded file is kept for one more attempt.
+
+| What you see | What it means |
+|---|---|
+| "That file was written by Money 97 or 98" | Convert it through Money Plus Sunset first (see [Before You Start](#before-you-start)) |
+| "That file is not a Microsoft Money (.mny) file" | Wrong file, or the upload was corrupted |
+| "That Money file looks incomplete" | The upload was cut short -- try again |
+| "That Money file was decrypted but its contents could not be read" | The file decrypted but its internals are damaged. Open it in Money and save a fresh copy |
+| "That Money file is password protected" | Enter the file's password when prompted |
+| "That password does not open the Money file" | Money passwords are case sensitive -- check and retry |
+| "The import stopped responding" | The server restarted mid-import. Your file is still here: press **Try again** |
+| "The uploaded Money file is no longer available" | Uploaded files are kept 24 hours. Upload it again |
+| "An import is already running" | Wait for it to finish -- possibly in another tab |
+
+#### Self-Hosting Failures
+
+Two failures look like the app is broken and are configuration:
+
+- **The upload dies immediately and the backend logs `Request aborted`.** The Next.js proxy in front of the API caps a forwarded request body at 10 MB by default and *truncates* rather than rejecting anything larger, so nothing reports a size problem. `MNY_IMPORT_LIMIT_MB` (default 300) sizes that ceiling and must be set on the **frontend** as well as the backend.
+- **The server is killed partway through every attempt.** It is running out of memory. A Money file is held in memory while it is read, so the backend needs roughly twice the file size available, and the frontend needs another copy because the proxy buffers the upload. See `helm/README.md` for the sizing rules.
+
+---
+
+## Part 2: The QIF Method (Alternative)
+
+Everything from here on describes the older QIF route: exporting one file per account from Microsoft Money and importing those. It is still fully supported, and the QIF import wizard handles:
 
 - Regular banking transactions (chequing, savings, credit cards)
 - Investment transactions (buy, sell, dividends, splits, reinvestments)
@@ -40,15 +222,17 @@ Microsoft Money uses QIF (Quicken Interchange Format) for data export. Monize in
 - Security creation and mapping
 - Multi-currency accounts
 
-The import process is designed for bulk operations -- you can import multiple QIF files at once, and the system intelligently coordinates between files to link transfers, reuse categories, and handle cross-references.
+The process is designed for bulk operations -- you can import multiple QIF files at once, and the system coordinates between files to link transfers, reuse categories, and handle cross-references.
+
+> **Prefer the direct `.mny` import.** QIF carries no price history, no exchange rates and no scheduled bills, cannot export closed accounts without reopening them first, and matches transfers by inference rather than from Money's own records. Use QIF only when the direct import cannot read your file.
 
 ---
 
-## Part 1: Preparing Microsoft Money for Export
+## Part 3: Preparing Microsoft Money for Export
 
 Before exporting, take these preparatory steps in Microsoft Money to ensure a clean migration.
 
-### 1.1 Note Your Account Details
+### 3.1 Note Your Account Details
 
 Create a spreadsheet or list with the following for each account:
 
@@ -63,12 +247,14 @@ Create a spreadsheet or list with the following for each account:
 > **Why this matters:** The opening balance and date are critical. For imported accounts to show the correct current balance, the opening balance must be set to the balance as of the first transaction date in the QIF file. Microsoft Money often includes an "Opening Balance" transaction in the QIF export, which Monize detects automatically. However, having this information written down gives you a fallback if the auto-detection does not match.
 
 
-### 1.2 Open Closed Accounts (if needed)
+### 3.2 Open Closed Accounts (if needed)
 
 If you have closed accounts in Microsoft Money that you want to import, you may need to temporarily reopen them -- Microsoft Money does not allow exporting closed accounts. The easiest way to do this is to go to **Tools - Settings - Account settings (global) - Close or Reopen Accounts**
 
+> The direct `.mny` import has no such restriction: closed accounts come across with their history and stay closed.
 
-### 1.3 Make a List of All Accounts
+
+### 3.3 Make a List of All Accounts
 
 Microsoft Money exports one account at a time, so make a checklist:
 
@@ -86,7 +272,7 @@ Microsoft Money exports one account at a time, so make a checklist:
 
 > **Important for Investment Accounts:** Each investment account requires TWO exports -- one as "Investment" type (for securities transactions) and one as "Regular" type (for cash transactions). Mark both on your checklist.
 
-### 1.4 Create export folders
+### 3.4 Create export folders
 
 Monize supports bulk-upload of .QIF files. We suggest you create the following folders to store your exported QIFs:
 - 1-Assets
@@ -99,7 +285,7 @@ This makes it easy to select all the files a certain type for bulk-import.
 
 ---
 
-## Part 2: Exporting from Microsoft Money
+## Part 4: Exporting from Microsoft Money
 
 ### Exporting Regular Accounts
 
@@ -167,9 +353,11 @@ We recommend you give the files the same name as the source account. Monize atte
 
 ---
 
-## Part 3: Recommended Import Order
+## Part 5: Recommended Import Order
 
 The order in which you import your QIF files matters. Monize handles transfers between accounts by matching pending transactions from previously imported files. Importing in the right order ensures transfers are linked correctly and reduces manual cleanup.
+
+> This ordering applies to the QIF method only. A direct `.mny` import brings every account across in one pass and links transfers from Money's own records, so there is no order to get right.
 
 ### Recommended Order
 
@@ -213,7 +401,7 @@ Monize supports importing multiple QIF files in a single bulk operation. When yo
 
 ---
 
-## Part 4: Importing into Monize Step by Step
+## Part 6: Importing QIF Files into Monize Step by Step
 
 Navigate to **Tools > Import Transactions** to begin the import process.
 
@@ -451,11 +639,11 @@ After import, you have two options:
 
 ---
 
-## Part 5: Post-Import Steps
+## Part 7: Post-Import Steps
 
-After importing all your data, take these steps to verify and finalize your migration.
+These steps apply to the QIF method. After a direct `.mny` import, see [After the Import](#after-the-import) instead -- the verification report covers most of this for you.
 
-### 5.1 Verify Account Balances
+### 7.1 Verify Account Balances
 
 Compare each account's current balance in Monize against your Microsoft Money records. If balances do not match:
 
@@ -463,18 +651,18 @@ Compare each account's current balance in Monize against your Microsoft Money re
 2. Look for missing or duplicate transactions
 3. Check that transfers between accounts were matched correctly (not doubled)
 
-### 5.2 Review Cross-Currency Transfers
+### 7.2 Review Cross-Currency Transfers
 
 Cross-currency transfers from Microsoft Money may need manual adjustment because the QIF format does not include exchange rate information. Look for transactions with a memo containing *"PENDING IMPORT"* and update the amounts to reflect the actual exchange rates.
 
-### 5.3 Verify Investment Holdings
+### 7.3 Verify Investment Holdings
 
 1. Navigate to **Investments**
 2. Check that each holding shows the correct quantity and cost basis
 3. Compare against your Microsoft Money portfolio summary
 4. If any securities were auto-created (marked with `*` suffix), update their symbols and names
 
-### 5.4 Set Up Security Price Updates
+### 7.4 Set Up Security Price Updates
 
 Auto-created securities during import have price updates disabled by default. For each security:
 
@@ -482,11 +670,11 @@ Auto-created securities during import have price updates disabled by default. Fo
 2. Edit each security to ensure the correct symbol, exchange, and type
 3. Price updates will start automatically once the security has a valid symbol
 
-### 5.5 Review Categories
+### 7.5 Review Categories
 
 Navigate to **Tools > Categories** and review the category hierarchy. Categories imported from Microsoft Money use the QIF naming convention (with `/` separating parent and child). You may want to reorganize or rename them.
 
-### 5.6 Set Up Scheduled Transactions
+### 7.6 Set Up Scheduled Transactions
 
 QIF export from Microsoft Money does **not** include scheduled/recurring transactions. You must recreate these manually:
 
@@ -494,17 +682,19 @@ QIF export from Microsoft Money does **not** include scheduled/recurring transac
 2. Create each recurring bill and deposit
 3. See [Bills and Deposits](Bills-and-Deposits) for details
 
-### 5.7 Check for Uncategorized Transactions
+> The direct `.mny` import brings scheduled bills across, so this step is not needed there.
+
+### 7.7 Check for Uncategorized Transactions
 
 Run the **Uncategorized Transactions** report (**Reports > Uncategorized Transactions**) to find any transactions that were imported without a category. Assign categories as needed.
 
-### 5.8 Verify Net Worth
+### 7.8 Verify Net Worth
 
 Navigate to the Dashboard and check the Net Worth chart. Monize automatically calculates monthly net worth snapshots after import. Compare the trend against your Microsoft Money net worth report.
 
 ---
 
-## Part 6: Starting Over
+## Part 8: Starting Over
 
 If your import did not go as expected and you want to start fresh, you can delete all your financial data without losing your user account or settings.
 
@@ -514,13 +704,17 @@ If your import did not go as expected and you want to start fresh, you can delet
 4. Check all four optional boxes (Accounts, Categories, Payees, Currency preferences) for a completely clean slate
 5. Enter your password to confirm
 
-This removes all transactions, accounts, categories, securities, budgets, and other financial data. Your user account, preferences, and security settings (2FA, trusted devices) are preserved. You can then re-import your QIF files.
+This removes all transactions, accounts, categories, securities, budgets, and other financial data. Your user account, preferences, and security settings (2FA, trusted devices) are preserved. You can then re-import your files.
+
+> If you are re-running a direct `.mny` import, you do not need to do this first -- tick **Start fresh** on the review step and the same operation runs as part of the import.
 
 For more details, see [Settings and Security > Danger Zone](Settings-and-Security#danger-zone).
 
 ---
 
-## Part 7: Troubleshooting
+## Part 9: Troubleshooting the QIF Import
+
+For `.mny` import problems, see [Troubleshooting the .mny Import](#troubleshooting-the-mny-import).
 
 ### Common Issues
 
@@ -598,24 +792,27 @@ For more details, see [Settings and Security > Danger Zone](Settings-and-Securit
 
 ---
 
-## Part 8: What Cannot Be Imported
+## Part 10: What Cannot Be Imported via QIF
 
-The QIF format and Microsoft Money export have limitations. The following data must be recreated manually in Monize:
+The QIF format and Microsoft Money export have limitations. The following data must be recreated manually in Monize. Several of these limits do not apply to the direct `.mny` import -- the right-hand column says which.
 
-| Data Type | Status | Notes |
+| Data Type | Status (QIF) | Notes |
 |-----------|--------|-------|
-| **Account balances** | Auto-detected | Extracted from QIF "Opening Balance" record |
+| **Account balances** | Auto-detected | Extracted from QIF "Opening Balance" record. The `.mny` import computes and verifies every balance from the file |
 | **Transactions** | Imported | All regular and investment transactions |
-| **Voided transactions** | Imported (as void) | Money exports these as $0.00 rows with a `VOID ` payee prefix and the amount dropped. Monize strips the prefix (so no separate "VOID ..." payees are created), marks the transaction **void**, and adds a note that the original amount was lost in the export |
+| **Voided transactions** | Imported (as void) | Money exports these as $0.00 rows with a `VOID ` payee prefix and the amount dropped. Monize strips the prefix (so no separate "VOID ..." payees are created), marks the transaction **void**, and adds a note that the original amount was lost in the export. The `.mny` import keeps the original amount |
 | **Categories** | Imported | Created during import mapping |
 | **Payees** | Imported | Created automatically from QIF data |
 | **Securities** | Imported | Created during import mapping |
-| **Scheduled transactions** | Not exported | Must be recreated in Bills & Deposits |
-| **Budgets** | Not exported | Must be recreated using [Budgets](Budgets) -- Monize can auto-generate budgets from your imported spending history |
+| **Price history** | Not exported | Imported by the `.mny` import |
+| **Exchange rates** | Not exported | Imported by the `.mny` import |
+| **Scheduled transactions** | Not exported | Must be recreated in Bills & Deposits. Imported by the `.mny` import |
+| **Budgets** | Not exported | Must be recreated using [Budgets](Budgets) -- Monize can auto-generate budgets from your imported spending history. Not imported by the `.mny` import either |
+| **Savings goals** | Not exported | No equivalent entity in Monize. Not imported by the `.mny` import either |
 | **Reports** | Not applicable | Monize has its own reporting system |
 | **Loan amortization** | Not exported | Loan payment transactions are imported, but amortization schedules must be set up manually |
 | **Account numbers** | Not in QIF | QIF format does not include account numbers |
-| **Cheque images** | Not in QIF | Physical cheque images cannot be exported |
+| **Cheque images** | Not in QIF | Physical cheque images cannot be exported. Attachments are not imported from `.mny` either |
 | **Online banking links** | Not applicable | Monize does not use online banking connections |
 | **Planner/forecast data** | Not exported | Financial plans must be recreated |
 | **Invoices/customers** | Not exported | Business data is not supported |
@@ -624,21 +821,29 @@ The QIF format and Microsoft Money export have limitations. The following data m
 
 ## Quick Reference Card
 
-### Export from Microsoft Money
+### Recommended: Direct .mny Import
+
+1. Work from a copy of the `.mny` file, into an empty Monize profile
+2. **Tools > Import Transactions**, select the `.mny` file (one at a time)
+3. Enter the file password if prompted
+4. Review accounts, balances, options and scheduled bills -- untick what you do not want
+5. **Start import**, then read the verification report
+
+### Alternative: Export from Microsoft Money as QIF
 
 1. **File > Export > Loose QIF**
 2. One file per account
 3. Investment accounts need two exports (Investment + Regular)
 4. Name files with numeric prefix for sort order
 
-### Import into Monize
+### Importing QIF into Monize
 
 1. **Tools > Import Transactions**
 2. Select all files at once for bulk import
 3. Map accounts, categories, securities, and transfer accounts
 4. Review and click "Import Transactions"
 
-### Recommended Import Order
+### Recommended QIF Import Order
 
 ```
 1. Asset accounts
@@ -650,7 +855,17 @@ The QIF format and Microsoft Money export have limitations. The following data m
 7. Line of credit / loan accounts
 ```
 
-### After Import Checklist
+### After a .mny Import Checklist
+
+```
+[ ] Read the verification report -- every account should reconcile
+[ ] Give auto-created securities a real symbol and exchange
+[ ] Recreate budgets and savings goals
+[ ] Check imported scheduled bills in Bills & Deposits
+[ ] Check net worth trend on Dashboard
+```
+
+### After a QIF Import Checklist
 
 ```
 [ ] Verify all account balances match Microsoft Money

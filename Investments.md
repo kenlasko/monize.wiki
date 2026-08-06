@@ -282,12 +282,13 @@ Importing investment data from Microsoft Money requires special handling. See th
 
 ### Key Points
 
-- Microsoft Money exports investment accounts as two separate QIF files: "Investment" type for securities transactions and "Regular" type for cash transactions
+- The recommended method is to import the `.mny` file directly. Investment accounts, securities, buys, sells, dividends, reinvestments, share transfers, stock splits and price history all come across in one pass, and share counts are reconciled against Money's own open tax lots afterwards
+- If you use the older QIF method instead, Microsoft Money exports investment accounts as two separate QIF files: "Investment" type for securities transactions and "Regular" type for cash transactions
 - Import the investment brokerage file first, then the cash file
-- Securities must be mapped to existing records or created during import
+- With QIF, securities must be mapped to existing records or created during import
 - Monize automatically creates the linked cash transactions when importing investment QIF files
 
-For the recommended import order, see [Recommended Import Order](Importing-from-Microsoft-Money.md#recommended-import-order).
+For the recommended QIF import order, see [Recommended Import Order](Importing-from-Microsoft-Money#part-5-recommended-import-order).
 
 # Issues
 ## Backfilling historical security price info does not complete
