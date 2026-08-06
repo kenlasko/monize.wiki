@@ -13,7 +13,7 @@ Welcome to the Monize wiki -- your comprehensive guide to managing personal fina
 - [Getting Started](Getting-Started) -- Installation, first-time setup, and initial configuration
 - [Importing Transactions](Importing-Transactions) -- Importing CSV and OFX/QFX files from your bank
 - [Importing from Quicken](Importing-from-Quicken) -- Complete migration guide from Quicken
-- [Importing from Microsoft Money](Importing-from-Microsoft-Money) -- Complete migration guide from Microsoft Money
+- [Importing from Microsoft Money](Importing-from-Microsoft-Money) -- Complete migration guide from Microsoft Money, including direct `.mny` file import
 
 ### Core Features
 - [Dashboard](Dashboard) -- Your financial overview at a glance
@@ -54,7 +54,8 @@ Monize is a self-hosted, web-based personal finance management application. It p
 - **Multi-Currency** -- Support for 8+ currencies with automatic exchange rate updates
 - **Multiple Languages** -- Display the interface in your preferred language with locale-aware date, number, and currency formatting and right-to-left layout support. See [Language](Settings-and-Security#language)
 - **Tags** -- Flexible cross-category labels for transactions (e.g., "Vacation 2026", "Tax Deductible", "Reimbursable")
-- **Transaction Import** -- Import CSV, OFX/QFX, and QIF files (Quicken and Microsoft Money) with smart column auto-matching, saved presets, automatic payee matching, and full-file multi-account QIF support
+- **Transaction Import** -- Import CSV, OFX/QFX, and QIF files with smart column auto-matching, saved presets, automatic payee matching, and full-file multi-account QIF support
+- **Microsoft Money Full-File Import** -- Read a `.mny` file directly: accounts, transactions, transfers, splits, investments, price history, exchange rates and scheduled bills, with every balance reconciled against the file afterwards. See [Importing from Microsoft Money](Importing-from-Microsoft-Money)
 - **AI Assistant** -- Ask questions about your finances in plain language and get spending insights
 - **MCP Integration** -- Connect Claude Desktop or other MCP clients directly to your financial data
 - **Debt Tracking** -- Debt payoff timeline projections, loan amortization schedules, and payment analysis for loans and mortgages
