@@ -137,7 +137,7 @@ After verification, the message is unlocked for a few minutes -- a countdown dis
 
 The message card shows whether a message is set, its character count, and the last time it was updated -- but the content stays hidden until you click **Reveal message** and re-verify.
 
-> **Security Note:** The message ciphertext is stored in the database under your account, encrypted with AES-256-GCM using the server's `AI_ENCRYPTION_KEY`. A database dump alone cannot leak the plaintext. The running server holds the key and decrypts the message when including it in a grant email or showing it to you after step-up verification.
+> **Security Note:** The message ciphertext is stored in the database under your account, encrypted with AES-256-GCM using the server's `ENCRYPTION_KEY`. A database dump alone cannot leak the plaintext. The running server holds the key and decrypts the message when including it in a grant email or showing it to you after step-up verification.
 
 ---
 
@@ -238,7 +238,7 @@ To remove the message or contacts permanently, edit them individually before dis
 
 | Concern | Mitigation |
 |---------|------------|
-| **Database leak of the message** | The message body is encrypted at rest with AES-256-GCM keyed by the server's `AI_ENCRYPTION_KEY` |
+| **Database leak of the message** | The message body is encrypted at rest with AES-256-GCM keyed by the server's `ENCRYPTION_KEY` |
 | **Claim token leak from database** | Only the SHA-256 hash of the token is stored. The plaintext token only exists in the email and in the contact's browser |
 | **Brute-forcing claim tokens** | 32-byte (256-bit) random tokens; 5-requests-per-15-minutes rate limit per IP on both preview and complete |
 | **Token reuse / replay** | Single-use: once a token is consumed, all sibling tokens for the same owner are voided in the same transaction |

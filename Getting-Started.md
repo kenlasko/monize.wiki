@@ -65,11 +65,12 @@ hunt for settings elsewhere. The sections are:
 | Update Checks | New-version notifications |
 | Frontend | Local development only |
 
-At minimum, set a `JWT_SECRET` and a database password before starting:
+At minimum, set `JWT_SECRET`, `ENCRYPTION_KEY` and a database password before starting:
 
 ```bash
 # Required
 JWT_SECRET=your-secret-key-minimum-32-characters-long
+ENCRYPTION_KEY=your-encryption-key-minimum-32-characters
 
 # Database (defaults shown)
 POSTGRES_USER=monize
@@ -77,7 +78,28 @@ POSTGRES_PASSWORD=your-database-password
 POSTGRES_DB=monize
 ```
 
-> **Important:** The `JWT_SECRET` must be at least 32 characters long. The application will refuse to start with a shorter secret. Generate one with `openssl rand -base64 32`.
+> **Important:** Both must be at least 32 characters long. The application
+> refuses to start without `JWT_SECRET`; `ENCRYPTION_KEY` is not enforced yet,
+> but the server warns about it on every start and a future release **will**
+> require it. Generate them with `openssl rand -base64 32` and
+> `openssl rand -hex 32`.
+
+> **Set `ENCRYPTION_KEY`, keep it safe, and never change it.** It encrypts what
+> Monize stores in the database: AI provider API keys, emergency-access
+> credentials, and the copy of each user's password that automatic backups are
+> encrypted with. **Without it, your automatic backups are written unencrypted**
+> and no API key or emergency-access contact can be saved at all. Changing it
+> later does not re-encrypt anything -- it makes what is already stored
+> unreadable, and automatic backups stop until every user signs in again. Store
+> it wherever you keep your other deployment secrets, and back it up.
+> ([Backup and Restore](Backup-and-Restore#passwords-keys-and-what-you-must-not-lose)
+> has the full picture of what depends on it.)
+>
+> Upgrading from a version before this setting existed? It was called
+> `AI_ENCRYPTION_KEY`. The old name is still accepted, so an existing deployment
+> keeps working untouched -- but if you never set it, your automatic backups
+> were, and still are, being written unencrypted. The server now says so in its
+> startup log on every boot.
 
 3. Start the application:
 
