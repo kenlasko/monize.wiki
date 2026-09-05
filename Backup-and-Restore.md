@@ -119,9 +119,10 @@ written** -- not your current one.
 ### 2. `ENCRYPTION_KEY` (whoever runs the server)
 
 `ENCRYPTION_KEY` is a server setting, not something you type. It encrypts what
-the *database* holds: your AI provider API keys, emergency-access credentials,
-and the copy of your password that lets scheduled backups run without prompting
-you every night.
+the *database* holds: your AI provider API keys, your Google Places API key for
+[payee lookup](Settings-and-Security#payee-lookup), emergency-access
+credentials, the instance's browser-push key pair, and the copy of your password
+that lets scheduled backups run without prompting you every night.
 
 **If it is not set, your automatic backups are not encrypted.** Monize still
 starts -- and says so loudly in its startup log every time, including that a
@@ -141,7 +142,9 @@ If `ENCRYPTION_KEY` is lost or changed:
 |---|---|
 | Automatic backups **stop**, reporting an error rather than quietly writing unencrypted files (this is the *changed* case; a key that was never set at all just produces unencrypted backups) | Each user signs in again (or confirms their password in Settings), which stores a fresh copy |
 | Stored AI provider API keys become unreadable | Re-enter them in **Settings > AI** |
+| A stored Google Places API key becomes unreadable | Re-enter it in **Settings > Payee Lookup** |
 | Emergency-access credentials and messages become unreadable | Re-configure emergency access |
+| The instance's browser-push key pair becomes unreadable, so no push notification can be delivered | An admin rotates the key pair in **Admin > Notifications**; every device registers again |
 | **Your existing backup files are unaffected** | Nothing -- they open with the password they were written under, exactly as before |
 
 That last row is the one people get wrong in both directions. `ENCRYPTION_KEY`
@@ -462,7 +465,7 @@ Backup and restore operations include several security measures:
 | **Authentication** | All backup operations require a valid login session |
 | **Restore verification** | Restoring requires password re-entry or OIDC re-authentication |
 | **File encryption by default** | Backups are wrapped in an AES-256-GCM envelope keyed by your own password whenever the server holds a usable copy of it -- automatic for password accounts (see [Encrypted Backups](#encrypted-backups)) |
-| **Server-side key** | The stored copy of that password, AI provider keys and emergency-access credentials are encrypted with `ENCRYPTION_KEY`. Without it nothing can be stored encrypted and backups go out in the clear; the server warns at every start and a future release will require it |
+| **Server-side key** | The stored copy of that password, AI provider keys, the Google Places key, emergency-access credentials and the browser-push key pair are encrypted with `ENCRYPTION_KEY`. Without it nothing can be stored encrypted and backups go out in the clear; the server warns at every start and a future release will require it |
 | **User isolation** | Backups only contain data belonging to the authenticated user |
 | **SQL injection prevention** | Column names are validated against the database schema; all values use parameterized queries |
 | **Table allowlist** | Only the 24 approved data tables can be restored |

@@ -85,10 +85,12 @@ POSTGRES_DB=monize
 > `openssl rand -hex 32`.
 
 > **Set `ENCRYPTION_KEY`, keep it safe, and never change it.** It encrypts what
-> Monize stores in the database: AI provider API keys, emergency-access
-> credentials, and the copy of each user's password that automatic backups are
-> encrypted with. **Without it, your automatic backups are written unencrypted**
-> and no API key or emergency-access contact can be saved at all. Changing it
+> Monize stores in the database: AI provider API keys, Google Places API keys,
+> emergency-access credentials, the instance's browser-push key pair, and the
+> copy of each user's password that automatic backups are encrypted with.
+> **Without it, your automatic backups are written unencrypted**, no API key or
+> emergency-access contact can be saved at all, and browser push cannot be
+> configured. Changing it
 > later does not re-encrypt anything -- it makes what is already stored
 > unreadable, and automatic backups stop until every user signs in again. Store
 > it wherever you keep your other deployment secrets, and back it up.

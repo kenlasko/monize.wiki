@@ -104,7 +104,7 @@ For payee-scoped results, free-text payee names are matched exactly. If you have
 
 #### Configuring the Limit
 
-The number of entries shown in the popover is configurable from **3** to **20** (default **5**). Adjust it under **Settings -> Display Preferences -> Recent transactions in quick-fill**. See [Settings and Security](Settings-and-Security#display-preferences) for details.
+The number of entries shown in the popover is configurable from **3** to **20** (default **5**). Adjust it under **Settings -> Preferences -> Transactions -> Recent transactions in quick-fill**. See [Settings and Security](Settings-and-Security#preferences) for details.
 
 > **Tip:** When you are creating a transaction for a payee you visit often, type or pick the payee first, then open the history -- you will see only that payee's prior entries in date order, which is faster than scrolling the global list.
 
