@@ -17,6 +17,9 @@ Categories and payees are the organizational backbone of your financial data. Ca
   - [Managing Payees](#managing-payees)
   - [Viewing a Payee's Transactions](#viewing-a-payees-transactions)
   - [Default Categories](#default-categories)
+  - [Payee Contact Details](#payee-contact-details)
+  - [Payee Lookup](#payee-lookup)
+    - [Setting up Google Places](#setting-up-google-places)
   - [Payee Aliases](#payee-aliases)
   - [Merging Payees](#merging-payees)
   - [Auto-Merge Payees](#auto-merge-payees)
@@ -124,6 +127,10 @@ Navigate to **Tools > Payees** to access the payee management page.
 | **Name** | Payee name (e.g., "Amazon", "City Hydro") |
 | **Default Category** | Auto-assigned category for new transactions with this payee |
 | **Aliases** | Wildcard patterns for matching imported transaction names (can be added during creation) |
+| **Website** | The payee's website (see [Payee Contact Details](#payee-contact-details)) |
+| **Address** | The payee's address |
+| **Email** | The payee's email address |
+| **Phone** | The payee's phone number |
 | **Notes** | Optional notes about the payee |
 
 3. Click **Save**
@@ -134,7 +141,7 @@ Payees can also be created inline when creating a transaction -- if you type a n
 
 #### Editing a Payee
 
-Click the edit button next to any payee to modify its name, default category, or notes.
+Click the edit button next to any payee to modify its name, default category, contact details, or notes.
 
 #### Deleting a Payee
 
@@ -154,6 +161,44 @@ One of the most powerful features of payees is the **default category**. When yo
 4. During [import](Importing-Transactions), the default category is applied automatically when the payee is matched
 
 For example, if you set "Loblaws" with a default category of "Groceries," every new transaction to Loblaws will automatically be categorized as Groceries.
+
+### Payee Contact Details
+
+A payee can carry a **website**, **address**, **email** and **phone number** alongside its name. They appear on the payee form and on the payee's detail page, and an address is clickable -- it opens in the map service you chose under **Settings > Preferences > Map provider for addresses**.
+
+You can type them in yourself, or let Monize find them (see below).
+
+### Payee Lookup
+
+Rather than typing a payee's contact details in, Monize can look them up for you.
+
+#### Looking Up a Payee
+
+- On the payee form (and on the transaction page when you create a new payee), click **Look up details**
+- On a payee's detail page, click **Look up contact details**
+
+Monize sends the payee's name, together with any notes, website, address, email and phone it already has, so the lookup can tell the right business and the right branch apart. Nothing is saved until you confirm: a **Confirm contact details** dialog shows each proposed value marked **Add** or **Replace**, and where the name matches more than one business it asks you to choose the one you pay.
+
+A lookup can also run **automatically** when you create a new payee -- see [Automatic payee contact lookup](Settings-and-Security#automatic-payee-contact-lookup).
+
+#### Configuring the Lookup
+
+The lookup is answered by one of two sources -- **Google Places** or an **AI provider** you have configured. You can reach the same settings panel from either place:
+
+- **Tools > Payees > Maintenance > Payee Lookup settings**
+- **Settings > Payee Lookup**
+
+They render the same controls, so it does not matter which you use. The full reference -- the two sources, their on/off switches, source ordering, pinning a particular AI provider, and the automatic-lookup toggle -- is on the settings page: **[Payee Lookup](Settings-and-Security#payee-lookup)**.
+
+#### Setting up Google Places
+
+Google Places answers a payee lookup from Google's business directory. It needs an API key from a Google Cloud project with **Places API (New)** enabled, restricted **by IP address** rather than by HTTP referrer -- Monize calls Google from the server, not from your browser.
+
+The step-by-step setup, the monthly request limit and its 1,000-request default, the server-wide `GOOGLE_PLACES_API_KEY` alternative, and troubleshooting are documented on the settings page:
+
+> **[Setting up Google Places](Settings-and-Security#setting-up-google-places)** -- on the [Settings and Security](Settings-and-Security) page.
+
+Once a key is saved, the **Payee Lookup settings** panel shows how many of this month's requests you have used. When the limit is spent, lookups fall back to your AI provider if you have one switched on; the payee form says so directly -- *"This month's Google Places lookups are used up. Raise the limit in Payee lookup settings, or wait until next month."*
 
 ### Payee Aliases
 
