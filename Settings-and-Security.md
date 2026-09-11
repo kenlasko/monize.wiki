@@ -44,6 +44,7 @@ Monize provides comprehensive security features and configurable user preference
 - [Admin Features](#admin-features)
   - [Adding Users](#adding-users)
   - [Instance Notification Settings](#instance-notification-settings)
+  - [Automatic Backups](#automatic-backups-admin)
 
 ---
 
@@ -67,8 +68,7 @@ Navigate to **Settings** (gear icon in the top-right corner) to configure your p
 | **API Access** | Personal access tokens and the MCP server URL (see [Personal Access Tokens](#personal-access-tokens-pats)) |
 | **AI Settings** | AI providers, budgets and usage (see [AI](AI)) |
 | **Payee Lookup** | Where a payee's contact details come from (see [Payee Lookup](#payee-lookup)) |
-| **Backup & Restore** | Manual export and restore (see [Backup and Restore](Backup-and-Restore)) |
-| **Automatic Backup** | Scheduled backups. **Admin only** -- everyone else is enrolled on the deployment defaults automatically |
+| **Backup & Restore** | Your own manual export and restore (see [Backup and Restore](Backup-and-Restore)). Scheduled backups are configured by an administrator on [Admin > Backups](#automatic-backups-admin) |
 | **Help & Support** | Documentation links and the support backup (see [Help and Support](#help-and-support)) |
 | **Guided Tours** | Every walkthrough Monize offers (see [Guided Tours](#guided-tours)) |
 | **About** | Version, update status, release notes, licence (see [About](#about)) |
@@ -789,7 +789,7 @@ For complete documentation -- including how grants work, the claim flow for cont
 
 ## Backup and Restore
 
-Monize includes a full backup and restore system with manual exports, scheduled automatic backups, optional password-based encryption (AES-256-GCM), and a three-tier retention policy. For complete documentation, see the dedicated [Backup and Restore](Backup-and-Restore) page.
+**Settings > Backup & Restore** covers your own manual export and restore, with optional password-based encryption (AES-256-GCM). Scheduled automatic backups and their three-tier retention policy are an administrator setting on [Admin > Backups](#automatic-backups-admin). For complete documentation, see the dedicated [Backup and Restore](Backup-and-Restore) page.
 
 ---
 
@@ -933,5 +933,20 @@ The page shows the instance's push key fingerprint, when it was generated, and h
 | *"This instance has no push key pair. Set `ENCRYPTION_KEY` and restart."* | Monize generates the pair itself on the next start once the key is present |
 | *"This instance cannot decrypt its stored push key pair."* | Usually `ENCRYPTION_KEY` changed under a live database, or a backup was restored onto a different instance. Rotate the key pair to recover; every device registers again. |
 | *"This instance has no `ENCRYPTION_KEY`, so it cannot open the push key pair it stored."* | Rotating will not help. Set `ENCRYPTION_KEY` in the deployment and restart, and push works again with the existing devices. |
+
+<a id="automatic-backups-admin"></a>
+
+### Automatic Backups
+
+Navigate to **Admin > Backups** to configure scheduled backups for this Monize instance: the destination folder on the server, the frequency and time of day, and the three-tier retention policy. The page also offers **Validate** for the folder, **Run Backup Now**, and the status of the last run. Full documentation of every field is on the [Backup and Restore](Backup-and-Restore) page.
+
+What the scheduler writes is a compressed per-user server backup, one file per account. It is **not** a full PostgreSQL dump, and it is not byte-identical to the `.mzbe` file a person downloads from **Settings > Backup & Restore**.
+
+| Point | Detail |
+|-------|--------|
+| **Who it covers** | Every account on the deployment is backed up |
+| **Whose schedule applies** | The schedule, folder and retention you set here are stored against your own administrator account; every other user is reconciled to the deployment defaults |
+| **Encryption** | Each user's file is encrypted with the stored copy of their own password, so `ENCRYPTION_KEY` must be set (see [Encryption Key](#encryption-key)) |
+| **Demo mode** | Save, Validate, Run and Browse are disabled, with a note saying why |
 
 > **Note:** The admin section only appears in the navigation if your user account has the admin role.

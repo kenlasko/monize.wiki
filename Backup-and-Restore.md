@@ -285,13 +285,14 @@ Any tampering with the file -- truncation, bit-flips, header swaps -- is detecte
 
 Monize can automatically back up your data on a schedule, saving compressed backup files to a folder on the server.
 
+Automatic backup is a deployment concern, so it is configured by an administrator on **Admin > Backups**. Everyone else is enrolled automatically on the deployment defaults and has nothing to set up; the manual export and restore on **Settings > Backup & Restore** are unaffected.
+
 ### Enabling Auto-Backup
 
-1. Navigate to **Settings** (gear icon in the top-right corner)
-2. Scroll to the **Automatic Backup** section
-3. Toggle **Enable Automatic Backups** to on
-4. Configure the folder path, frequency, timing, and retention settings
-5. Click **Save Settings**
+1. Navigate to **Admin > Backups** (admin role required)
+2. Toggle **Enable Automatic Backups** to on
+3. Configure the folder path, frequency, timing, and retention settings
+4. Click **Save Settings**
 
 ![Automatic Backup Settings](images/backup-auto-settings.png)
 <!-- Screenshot: The Automatic Backup section showing the configuration form with folder path, frequency, timing, and retention settings -->
@@ -450,7 +451,7 @@ services:
       - /path/on/host/backups:/backups
 ```
 
-Then configure `/backups` as your auto-backup folder path in Monize settings.
+Then configure `/backups` as your auto-backup folder path on the **Admin > Backups** page.
 
 > **Tip:** Choose a host path that is included in your server's own backup strategy (e.g., a path covered by your NAS snapshots or cloud sync) for an extra layer of protection.
 
@@ -472,7 +473,7 @@ Backup and restore operations include several security measures:
 | **File size limit** | Restore files are limited to 100 MB |
 | **Path traversal prevention** | Auto-backup folder paths are validated to prevent directory traversal attacks |
 | **Transaction safety** | Restore runs in a database transaction with full rollback on error |
-| **Demo restrictions** | Restore and auto-backup configuration are disabled in demo mode |
+| **Demo restrictions** | Restore and auto-backup configuration are disabled in demo mode, with a note on the page saying why |
 
 ---
 
@@ -480,7 +481,7 @@ Backup and restore operations include several security measures:
 
 - **Export a backup before major changes** -- Before bulk-deleting data, re-importing, or updating Monize, download a manual backup first
 - **Test your backups** -- Periodically verify that a backup can be restored successfully by restoring on a test instance
-- **Use auto-backup with retention** -- Enable automatic backups with the default retention settings (7 daily, 4 weekly, 6 monthly) for comprehensive coverage without excessive storage use
+- **Use auto-backup with retention** -- Administrators should enable automatic backups on **Admin > Backups** with the default retention settings (7 daily, 4 weekly, 6 monthly) for comprehensive coverage without excessive storage use
 - **Check that your backups actually are encrypted** -- Look at **Settings > Backup & Restore**: it should say **Enabled**, and your backup files should end in `.mzbe`. A `.json.gz` file is readable by anyone who has it
 - **Save every backup password you have used, dated** -- A backup opens with the password in effect when it was written, not your current one. A lost password means a lost backup: there is no master override. See [Passwords, Keys, and What You Must Not Lose](#passwords-keys-and-what-you-must-not-lose)
 - **Back up `ENCRYPTION_KEY` with your other deployment secrets** -- If you run the server, store it wherever you keep `JWT_SECRET` and your database password. Losing it does not lock you out of your backup *files*, but it does make every stored API key and credential unreadable and stops automatic backups until each user signs in again
