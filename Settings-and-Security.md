@@ -68,6 +68,7 @@ Navigate to **Settings** (gear icon in the top-right corner) to configure your p
 | **API Access** | Personal access tokens and the MCP server URL (see [Personal Access Tokens](#personal-access-tokens-pats)) |
 | **AI Settings** | AI providers, budgets and usage (see [AI](AI)) |
 | **Payee Lookup** | Where a payee's contact details come from (see [Payee Lookup](#payee-lookup)) |
+| **Email Receipts** | A mailbox for order confirmations and the profiles that read them (see [Email Receipts](Email-Receipts)) |
 | **Backup & Restore** | Your own manual export and restore (see [Backup and Restore](Backup-and-Restore)). Scheduled backups are configured by an administrator on [Admin > Backups](#automatic-backups-admin) |
 | **Help & Support** | Documentation links and the support backup (see [Help and Support](#help-and-support)) |
 | **Guided Tours** | Every walkthrough Monize offers (see [Guided Tours](#guided-tours)) |

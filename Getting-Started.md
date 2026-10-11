@@ -59,6 +59,7 @@ hunt for settings elsewhere. The sections are:
 | Demo Mode | Demo restrictions and the daily reset (optional) |
 | MCP / OAuth Debug Logging | Extra diagnostics for MCP and OAuth (optional) |
 | AI Integration | Anthropic, OpenAI, and Ollama settings (optional) |
+| Email receipts | Mailbox polling limits, the private-host allowlist, and Google / Microsoft 365 sign-in (optional; see [Email Receipts](Email-Receipts)) |
 | Attachments | Transaction attachment storage: database, local filesystem, or S3 |
 | Backup | Backup directory and scheduling |
 | Quote Providers | Investment price/quote sources |
