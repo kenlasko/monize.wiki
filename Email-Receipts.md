@@ -60,6 +60,8 @@ An app password is a 16-character passcode that lets one app sign in to your Goo
 2. Open [myaccount.google.com/apppasswords](https://myaccount.google.com/apppasswords), give the password a name such as `Monize receipts` and click **Create**.
 3. Copy the 16 characters shown. Google shows them once; spaces are ignored.
 
+> **Advanced Protection:** app passwords are not available on an account enrolled in Google's [Advanced Protection Program](https://landing.google.com/advancedprotection/), and enrolling later revokes any app password already created, so a mailbox saved with one stops working. Use a separate Gmail account for receipts instead.
+
 If the page says app passwords are not available, the account is a Workspace account, is in Advanced Protection, or uses security keys only. Those accounts connect with Google instead (see below) or, for Workspace, ask the administrator for the Internal path.
 
 ### 2. Enter the mailbox in Monize
