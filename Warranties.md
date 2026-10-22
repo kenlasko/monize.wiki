@@ -1,6 +1,6 @@
 # Warranties
 
-Monize keeps track of **what you bought and when its warranty ends**: the purchase, the receipt, manual and photos that prove it, its serial and model numbers, any claims you made, and a reminder before the cover runs out. Most warranties start from a transaction that is already in your register, so the purchase and its proof stay together.
+Monize keeps track of **what you bought and when its warranty ends**: the purchase, the receipt, manual and photos that prove it, its serial and model numbers, any claims you made, and a reminder before the coverage runs out. Most warranties start from a transaction that is already in your register, so the purchase and its proof stay together.
 
 A warranty **never moves money**. Its purchase price is there for reference only and is never added to a balance, a report or a total.
 
@@ -28,7 +28,9 @@ A warranty **never moves money**. Its purchase price is there for reference only
 
 **Warranties** is in the **Tools** menu. The page lists every warranty with its status, days left, purchase date, price, document count and open claims. Above the list, a summary strip counts **Active**, **Expiring soon**, **Expired** and **Lifetime** warranties. You can filter by status, search by name, vendor, model or serial number, sort by expiry date, name or purchase date, and turn on **Show archived**.
 
-Click a warranty to open its detail page: the details card, the **Purchase** it was bought with, its **Documents** and its **Claims**.
+Click a warranty to open its detail page: the details card, the **Purchase** it was bought with, its **Documents** and its **Claims**. The vendor's logo shows beside its name when Monize has one for the payee.
+
+Click the **Purchase** to edit that transaction right there, in the same window the register uses. **View in register** opens the Transactions page with the purchase highlighted.
 
 **Archive** a warranty you no longer care about: it disappears from the list, the widget, the reminders and the AI assistant, but nothing is deleted and **Unarchive** brings it back. **Delete** removes the warranty together with its claims and documents.
 
@@ -45,9 +47,10 @@ Click **Add warranty** and fill in:
 | **Model number**, **Serial numbers** | Up to 10 serial numbers. |
 | **Warranty type** | Manufacturer, Extended, Store or Other. |
 | **Purchase date** | Required. |
-| **Cover ends** | **On a date**, **After a duration** (years, months and days from the purchase date; Monize shows the date it works out), or **Never** for a lifetime warranty. A lifetime warranty has no end date and no reminder. |
+| **Coverage ends** | **On a date**, **After a duration** (years, months and days from the purchase date; Monize shows the date it works out), or **Never** for a lifetime warranty. A lifetime warranty has no end date and no reminder. |
 | **Purchase price** | Optional, with its currency. |
 | **Product page**, **Notes** | Optional. |
+| **Documents** | Optional. Add or scan the receipt, manual or certificate while creating the warranty; they upload when you save it. |
 
 A duration that lands on a day the month does not have ends on the month's last day: 1 month from January 31 is February 28.
 
@@ -57,7 +60,7 @@ A duration that lands on a day the month does not have ends on the month's last 
 
 On the **Transactions** page, open the row's **Copy** dropdown (or press and hold the row on a phone, or right-click it, to open its actions) and choose **Add warranty**. The form opens pre-filled from the transaction: the name (the payee, or the description), the vendor, the purchase date, the price and the currency. A split transaction fills in its whole amount, so edit the price before saving if the warranty covers only one item. One transaction can carry several warranties (three items on one receipt are three warranties).
 
-Rows with a warranty show a **shield badge** with the count, and the action becomes **View warranties**, which opens the Warranties page filtered to that transaction. The transaction's edit form also lists its warranties, with **Add warranty**. The search box accepts `has:warranty`.
+Rows with a warranty show a **shield badge** with the count, and the action becomes **View warranties**, which opens the Warranties page filtered to that transaction. The transaction's edit form also lists its warranties, with **Add warranty**; click one to open it (a form with unsaved changes asks first). The search box accepts `has:warranty`.
 
 Deleting the transaction keeps the warranty and its own documents; the detail page then says **No linked transaction**.
 
