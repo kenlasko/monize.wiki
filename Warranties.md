@@ -78,7 +78,7 @@ Days are counted in your own timezone, and the status is worked out by the serve
 
 ## Documents and Scanning
 
-The **Documents** section works like a transaction's attachments: upload a file, or scan a paper receipt with your phone's camera, and preview images and PDFs in the app. Each document has a **Document type**: **Receipt**, **Manual**, **Photo** or **Other**. A warranty holds up to 10 documents of up to 10 MB each. A document belongs to the warranty alone: it does not appear on the linked transaction, its paperclip count or the `has:attachment` search.
+The **Documents** section works like a transaction's attachments: upload a file, or scan a paper receipt with your phone's camera, and preview images and PDFs in the app. Each document has a **Document type**: **Receipt**, **Manual**, **Photo** or **Other**. You can change a document's type later from the same section. A warranty holds up to 10 documents of up to 10 MB each. A document belongs to the warranty, and when the warranty is linked to a transaction it is one of that transaction's attachments too: it appears in the transaction's attachments (labelled with the warranty's name), in the register's paperclip count and in the `has:attachment` search, even after the warranty is archived. Deleting the warranty removes its documents everywhere.
 
 ---
 
