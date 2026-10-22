@@ -124,6 +124,7 @@ Section toggles control whether the delegate can see entire feature areas of the
 | **Budgets** | Budgets and budget tracking |
 | **Reports** | All built-in and custom reports |
 | **AI Assistant** | Natural-language queries via your configured AI provider |
+| **Warranties** | Read-only: your warranties, their documents and their claims, the Warranties link in Tools and the dashboard widget. A warranty's linked purchase appears only when its account is one the delegate can read. See [Warranties](Warranties#sharing-with-a-delegate). |
 
 Sections apply to the delegate **while acting as you**. They have no bearing on joint accounts, which live in the delegate's own context.
 

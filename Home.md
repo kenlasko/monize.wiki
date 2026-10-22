@@ -23,6 +23,7 @@ Welcome to the Monize wiki -- your comprehensive guide to managing personal fina
 - [Investments](Investments) -- Portfolio tracking, securities, and investment transactions
 - [Bills and Deposits](Bills-and-Deposits) -- Scheduled and recurring transactions
 - [Email Receipts](Email-Receipts) -- Read order confirmations from a Gmail, Microsoft 365 or any IMAP mailbox and turn them into itemized transactions
+- [Warranties](Warranties) -- Track what you bought and when its warranty ends, with its receipt, manual, photos and claims, and a reminder before it expires
 
 ### Organization and Reporting
 - [Categories and Payees](Categories-and-Payees) -- Organizing your financial data
@@ -57,6 +58,7 @@ Monize is a self-hosted, web-based personal finance management application. It p
 - **Tags** -- Flexible cross-category labels for transactions (e.g., "Vacation 2026", "Tax Deductible", "Reimbursable")
 - **Transaction Import** -- Import CSV, OFX/QFX, and QIF files with smart column auto-matching, saved presets, automatic payee matching, and full-file multi-account QIF support
 - **Email Receipts** -- Read order confirmations from a Gmail, Microsoft 365 or any IMAP mailbox and turn them into itemized transactions matched to what your bank already shows. See [Email Receipts](Email-Receipts)
+- **Warranties** -- Keep each purchase's warranty with its documents and claims, add one from a transaction, get reminded before it expires, and import from Warracker. See [Warranties](Warranties)
 - **Microsoft Money Full-File Import** -- Read a `.mny` file directly: accounts, transactions, transfers, splits, investments, price history, exchange rates and scheduled bills, with every balance reconciled against the file afterwards. See [Importing from Microsoft Money](Importing-from-Microsoft-Money)
 - **AI Assistant** -- Ask questions about your finances in plain language and get spending insights
 - **MCP Integration** -- Connect Claude Desktop or other MCP clients directly to your financial data
