@@ -8,6 +8,7 @@ This guide walks you through setting up Monize and getting your financial data o
 
 - [Prerequisites](#prerequisites)
 - [Installation](#installation)
+- [Updating Docker Images](#updating-docker-images)
 - [First-Time Setup](#first-time-setup)
 - [Creating Your First Account](#creating-your-first-account)
 - [Navigating the Application](#navigating-the-application)
@@ -115,6 +116,30 @@ docker compose up -d
 ### Using Kubernetes (Helm)
 
 Helm charts are provided in the `helm/` directory for Kubernetes deployments. Refer to the Helm README for detailed configuration options.
+
+---
+
+## Updating Docker Images
+
+Monize publishes prebuilt images to the GitHub Container Registry
+(`ghcr.io/kenlasko/monize-backend` and `ghcr.io/kenlasko/monize-frontend`). To
+update, pull the new images and recreate the containers:
+
+```bash
+docker compose -f docker-compose.prod.yml pull
+docker compose -f docker-compose.prod.yml up -d
+```
+
+Use whichever compose file you started Monize with. `up -d` only recreates the
+services whose image changed, and your data stays in the `postgres` volume.
+
+- **Database migrations run automatically.** The backend applies any pending
+  migrations each time it starts, so there is no separate upgrade step.
+- **Back up first.** Take a backup before updating (see
+  [Backup and Restore](Backup-and-Restore)), especially across several versions.
+- **Pinned tags.** If you pin an image tag instead of `latest`, edit the tag in
+  your compose file before running `pull`.
+- **Clean up.** Run `docker image prune` to remove the old, unused images.
 
 ---
 
