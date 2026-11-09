@@ -1,7 +1,7 @@
 # Monize Wiki
 
 > [!IMPORTANT]
-> **The Monize documentation is moving to [https://www.monize.net/docs](https://www.monize.net/docs).** This wiki will no longer be updated; please use the new site for the latest documentation.
+> **The Monize documentation has moved to [https://www.monize.net/docs](https://www.monize.net/docs).** This wiki is no longer be updated; please use the new site for the latest documentation.
 
 Welcome to the Monize wiki -- your comprehensive guide to managing personal finances with Monize, a modern replacement for Microsoft Money.
 
