@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> **The Monize documentation has moved to [https://www.monize.net/docs](https://www.monize.net/docs).** This wiki is no longer be updated; please use the new site for the latest documentation.
+
 # Backup and Restore
 
 Monize includes a full backup and restore system to protect your financial data. You can create manual backups on demand, schedule automatic backups with intelligent retention policies, and restore from any backup file.

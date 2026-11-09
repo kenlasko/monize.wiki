@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> **The Monize documentation has moved to [https://www.monize.net/docs](https://www.monize.net/docs).** This wiki is no longer be updated; please use the new site for the latest documentation.
+
 # Importing from Microsoft Money
 
 This is the complete guide to migrating your financial data from Microsoft Money to Monize.

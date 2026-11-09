@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> **The Monize documentation has moved to [https://www.monize.net/docs](https://www.monize.net/docs).** This wiki is no longer be updated; please use the new site for the latest documentation.
+
 # Categories and Payees
 
 Categories and payees are the organizational backbone of your financial data. Categories classify *what* the money was for, while payees track *who* the money went to or came from.

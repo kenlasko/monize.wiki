@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> **The Monize documentation has moved to [https://www.monize.net/docs](https://www.monize.net/docs).** This wiki is no longer be updated; please use the new site for the latest documentation.
+
 # Transactions
 
 Transactions are the core of your financial data in Monize. This page covers creating, searching, filtering, and managing transactions.

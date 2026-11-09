@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> **The Monize documentation has moved to [https://www.monize.net/docs](https://www.monize.net/docs).** This wiki is no longer be updated; please use the new site for the latest documentation.
+
 # Warranties
 
 Monize keeps track of **what you bought and when its warranty ends**: the purchase, the receipt, manual and photos that prove it, its serial and model numbers, any claims you made, and a reminder before the coverage runs out. Most warranties start from a transaction that is already in your register, so the purchase and its proof stay together.

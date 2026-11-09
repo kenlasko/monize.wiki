@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> **The Monize documentation has moved to [https://www.monize.net/docs](https://www.monize.net/docs).** This wiki is no longer be updated; please use the new site for the latest documentation.
+
 # Dashboard
 
 The Dashboard is your financial command center -- a single-page overview of your accounts, spending, income, net worth, and upcoming bills.

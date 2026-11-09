@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> **The Monize documentation has moved to [https://www.monize.net/docs](https://www.monize.net/docs).** This wiki is no longer be updated; please use the new site for the latest documentation.
+
 # Budgets
 
 Monize includes a full-featured budget planner that analyzes your spending history to auto-generate realistic budgets, tracks spending in real-time with velocity projections, supports flexible rollover strategies per category, and proactively alerts you before you overspend.

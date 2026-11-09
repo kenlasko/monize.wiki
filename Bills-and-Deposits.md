@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> **The Monize documentation has moved to [https://www.monize.net/docs](https://www.monize.net/docs).** This wiki is no longer be updated; please use the new site for the latest documentation.
+
 # Bills and Deposits
 
 The Bills & Deposits feature lets you schedule recurring transactions so you never miss a payment or forget about regular income.

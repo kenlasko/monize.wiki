@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> **The Monize documentation has moved to [https://www.monize.net/docs](https://www.monize.net/docs).** This wiki is no longer be updated; please use the new site for the latest documentation.
+
 # Reports
 
 Monize includes 40+ built-in reports across 10 categories, plus a custom report builder for analyzing your financial data in depth.
