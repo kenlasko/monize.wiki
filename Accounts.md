@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> **The Monize documentation has moved to [https://www.monize.net/docs](https://www.monize.net/docs).** This wiki is no longer be updated; please use the new site for the latest documentation.
+
 # Accounts
 
 Monize supports a wide variety of account types to represent your complete financial picture. This page covers creating, managing, and organizing your accounts.
